@@ -1,24 +1,18 @@
 <!DOCTYPE html>
-<html>
-<head><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="font-family:sans-serif;padding:16px">
-  <h2>Test camera HeriLand</h2>
-  <button onclick="startCam()" style="font-size:18px;padding:10px">Mở camera</button>
-  <video id="v" autoplay playsinline style="width:100%;margin-top:12px;background:#000"></video>
-  <p id="s"></p>
-<script>
-async function startCam() {
-  const out = document.getElementById('s');
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'environment' }
-    });
-    document.getElementById('v').srcObject = stream;
-    out.textContent = 'Camera OK';
-  } catch (e) {
-    out.textContent = 'Lỗi: ' + e.name + ' - ' + e.message;
-  }
-}
-</script>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F3FF">
+  <title>HeriLand – Hành trình làng gốm Thanh Hà</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    #hl-app { display: block; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe id="hl-app" title="HeriLand – Hành trình làng gốm Thanh Hà" src="index%20(3).html"></iframe>
+  <script src="track-bridge.js"></script>
 </body>
 </html>
