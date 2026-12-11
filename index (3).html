@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F4F8FF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Potta+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Potta+One&display=swap" rel="stylesheet">
 <style>
 :root{
   --deep:#0039A7;
@@ -28,6 +28,9 @@
   --shadow-sm:0 4px 14px rgba(0,57,167,.06);
   --shadow-md:0 10px 28px rgba(0,57,167,.09);
   --shadow-btn:0 6px 18px rgba(0,57,167,.22);
+  /* Bộ chữ thương hiệu: Potta One = logo HERILAND · Montserrat Bold = tiêu đề · Montserrat Regular = nội dung */
+  --f-brand:'Potta One',cursive;
+  --f-head:'Montserrat',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{min-height:100%}
@@ -82,7 +85,7 @@ body.has-dev{padding-bottom:108px}
 
 /* Typography & Header */
 .brand{
-  font-family:'Potta One',cursive;
+  font-family:var(--f-brand);
   font-weight:400;
   letter-spacing:.8px;
   color:var(--blue);
@@ -178,7 +181,7 @@ body.has-dev{padding-bottom:108px}
   border:1.8px solid var(--lav);
   background:var(--white);
   padding:0 16px;
-  font:500 14.5px 'Montserrat',sans-serif;
+  font:400 14.5px 'Montserrat',sans-serif;
   color:var(--black);
   outline:none;
   transition:border-color .15s,box-shadow .15s;
@@ -195,7 +198,7 @@ body.has-dev{padding-bottom:108px}
   padding-top:8px;
   margin-bottom:18px;
 }
-.nick-head .brand{font-size:28px;line-height:1.15;display:block}
+.nick-head .brand{font-size:34px;line-height:1.15;display:block}
 .nick-head p{
   font-size:13.5px;font-weight:700;color:var(--deep);margin-top:4px;
 }
@@ -236,7 +239,7 @@ body.has-dev{padding-bottom:108px}
   border:1px solid var(--lav);
   border-radius:12px;
   padding:9px 12px;
-  font-size:11.5px;font-weight:500;color:var(--deep);line-height:1.45;
+  font-size:11.5px;font-weight:400;color:var(--deep);line-height:1.45;
 }
 
 /* ====== SCREEN 2: HUB (2.1 & 2.6) ====== */
@@ -252,7 +255,7 @@ body.has-dev{padding-bottom:108px}
   border:1.5px solid var(--lav);
   border-radius:999px;
   padding:4px 11px 4px 6px;
-  font:600 12px 'Montserrat',sans-serif;color:var(--deep);
+  font:700 12px 'Montserrat',sans-serif;color:var(--deep);
   box-shadow:var(--shadow-sm);
   cursor:pointer;flex:none;
 }
@@ -369,7 +372,7 @@ body.has-dev{padding-bottom:108px}
   border:1px solid var(--lav);
   border-radius:14px;
   padding:10px 13px;
-  font-size:12px;font-weight:500;color:var(--deep);line-height:1.45;
+  font-size:12px;font-weight:400;color:var(--deep);line-height:1.45;
   text-align:center;
 }
 .hub-actions{margin-top:14px}
@@ -429,7 +432,7 @@ body.has-dev{padding-bottom:108px}
 .cam .off{
   position:absolute;inset:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-  color:var(--white);font-size:13px;font-weight:500;text-align:center;padding:28px;line-height:1.5;
+  color:var(--white);font-size:13px;font-weight:400;text-align:center;padding:28px;line-height:1.5;
 }
 .scan-tools{
   display:flex;gap:10px;margin-top:12px;
@@ -460,7 +463,7 @@ body.has-dev{padding-bottom:108px}
 .manual-row .inp{height:46px;border-radius:14px;font-size:14px;flex:1}
 .manual-row .btn{width:auto;padding:0 18px;height:46px;border-radius:14px;font-size:13.5px;box-shadow:none}
 .msg{
-  font-size:12.5px;line-height:1.5;font-weight:600;
+  font-size:12.5px;line-height:1.5;font-weight:700;
   margin-top:12px;min-height:18px;text-align:center;color:var(--blue);
 }
 .msg.err{
@@ -469,7 +472,7 @@ body.has-dev{padding-bottom:108px}
   border-radius:14px;padding:9px 12px;
 }
 .scan-foot-note{
-  text-align:center;font-size:11.5px;font-weight:500;color:var(--muted);
+  text-align:center;font-size:11.5px;font-weight:400;color:var(--muted);
   margin-top:10px;
 }
 
@@ -489,7 +492,7 @@ body.has-dev{padding-bottom:108px}
 }
 .q-cap{
   margin:14px 0 8px;
-  font-size:12.5px;font-weight:500;color:var(--muted);line-height:1.45;
+  font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.45;
 }
 .q-text{
   font-family:'Montserrat',sans-serif;
@@ -505,7 +508,7 @@ body.has-dev{padding-bottom:108px}
   border-radius:18px;
   padding:12px 14px;
   margin-bottom:10px;
-  font:500 13.5px/1.45 'Montserrat',sans-serif;
+  font:400 13.5px/1.45 'Montserrat',sans-serif;
   color:var(--black);
   cursor:pointer;
   min-height:54px;
@@ -528,7 +531,7 @@ body.has-dev{padding-bottom:108px}
 .opt.sel{
   background:var(--sky-soft);
   border-color:var(--blue);
-  font-weight:600;
+  font-weight:700;
   color:var(--deep);
 }
 .opt.sel i{background:var(--deep);color:var(--white)}
@@ -571,9 +574,9 @@ body.has-dev{padding-bottom:108px}
 }
 .wstep{
   display:flex;align-items:center;gap:10px;
-  font-size:12.5px;font-weight:500;color:var(--muted);
+  font-size:12.5px;font-weight:400;color:var(--muted);
 }
-.wstep.done{color:var(--deep);font-weight:600}
+.wstep.done{color:var(--deep);font-weight:700}
 .wstep.run{color:var(--blue);font-weight:700}
 .wdot{
   width:22px;height:22px;border-radius:50%;flex:none;
@@ -637,12 +640,12 @@ body.has-dev{padding-bottom:108px}
   background:var(--lav-soft);border:1px solid var(--lav);
   border-radius:12px;padding:8px 10px;
 }
-.st-mini small{display:block;font-size:10px;font-weight:600;color:var(--muted)}
+.st-mini small{display:block;font-size:10px;font-weight:700;color:var(--muted)}
 .st-mini b{display:block;font-size:12px;font-weight:700;color:var(--deep);margin-top:1px}
 
 .scard .foot{
   display:flex;align-items:center;justify-content:space-between;
-  font-size:11.5px;font-weight:600;color:var(--muted);
+  font-size:11.5px;font-weight:700;color:var(--muted);
   margin-top:14px;padding-top:10px;border-top:1px dashed var(--lav);
 }
 .saved{
@@ -709,7 +712,7 @@ body.has-dev{padding-bottom:108px}
 .prof-note{
   margin-top:14px;
   background:var(--sky-soft);border:1px solid var(--sky);border-radius:14px;
-  padding:10px 12px;font-size:11.5px;font-weight:500;color:var(--deep);line-height:1.45;
+  padding:10px 12px;font-size:11.5px;font-weight:400;color:var(--deep);line-height:1.45;
 }
 
 /* ====== MODAL / INFO SCREEN ====== */
@@ -748,7 +751,7 @@ body.has-dev{padding-bottom:108px}
 .ic{width:30px;height:30px;border-radius:50%;background:var(--lav);display:grid;place-items:center;flex:none}
 .ic::after{content:"";width:11px;height:11px;border-radius:4px;background:var(--deep)}
 .cvtxt{font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin:0 0 4px}
-.cvrow{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;padding:9px 0;border-top:1px solid var(--lav-soft)}
+.cvrow{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;padding:9px 0;border-top:1px solid var(--lav-soft)}
 .cvrow.first{border-top:0}
 .cvrow .n{width:22px;height:22px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font:700 10.5px 'Montserrat',sans-serif;flex:none;color:var(--deep)}
 .cvrow .st{margin-left:auto;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -763,14 +766,117 @@ body.has-dev{padding-bottom:108px}
 .cvinfo b{display:block;font-size:13px;font-weight:700;margin-bottom:3px;color:var(--deep)}
 .cvinfo .gy{display:inline-block;background:var(--blue);color:var(--white);border-radius:999px;padding:2px 10px;font:700 9.5px 'Montserrat',sans-serif;margin-bottom:6px}
 .cvinfo small{display:block;font-size:10.5px;color:var(--muted);margin-top:6px}
-.cvnote{font-size:11px;font-weight:500;color:var(--muted);margin:10px 4px 0}
+.cvnote{font-size:11px;font-weight:400;color:var(--muted);margin:10px 4px 0}
 .cvlink{background:none;border:0;color:var(--blue);font:700 12.5px 'Montserrat',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:10px auto;padding:6px}
 .shutter{display:grid;justify-items:center;gap:6px;margin:12px 0 2px;font-size:12px;font-weight:700}
 .shutter button{width:70px;height:70px;border-radius:50%;border:4px solid var(--deep);background:var(--white);padding:5px;cursor:pointer}
 .shutter button i{display:block;width:100%;height:100%;border-radius:50%;background:var(--deep)}
 .pbar{height:10px;border-radius:5px;background:var(--lav);overflow:hidden;margin:6px 0 4px}.pbar i{display:block;height:100%;background:var(--deep);border-radius:5px}
-.cvcnt{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}.cvcnt b{color:var(--deep)}
-.cverr{color:#B91C1C;font-size:11.5px;font-weight:600;margin-top:8px;line-height:1.45}
+.cvcnt{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}.cvcnt b{color:var(--deep)}
+.cverr{color:#B91C1C;font-size:11.5px;font-weight:700;margin-top:8px;line-height:1.45}
+
+
+/* ====== V2: AVATAR · ÂM THANH · PHÁO HOA · DANH HIỆU ====== */
+@keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes rise{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-70px)}}
+@keyframes stampIn{from{opacity:0;transform:scale(2.2) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+.avs{display:block;overflow:visible}
+.hop{animation:hop .7s ease-out 2}
+.shake{animation:shake .4s}
+#fx{position:fixed;inset:0;z-index:60;pointer-events:none}
+.plus{position:fixed;z-index:70;pointer-events:none;font:700 18px 'Montserrat',sans-serif;color:#C98A00;text-shadow:0 2px 0 #fff;transform:translateX(-50%);animation:rise 1s ease-out forwards}
+.snd{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--white);border:1.5px solid var(--lav);
+  box-shadow:var(--shadow-sm);
+  font-size:17px;cursor:pointer;flex:none;padding:0;
+  display:grid;place-items:center;
+}
+.snd:active{transform:scale(.94)}
+#s-nick{position:relative}
+#s-nick .snd{position:absolute;right:20px;top:calc(env(safe-area-inset-top,0px) + 14px)}
+.hub-right{display:flex;align-items:center;gap:8px;flex:none}
+
+/* màn đặt biệt danh: chọn avatar trước */
+.hello{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px;text-align:left}
+.bigav{flex:none;width:96px;height:106px;display:grid;place-items:end center}
+.bigav .ph{
+  width:84px;height:84px;border-radius:50%;
+  border:2.5px dashed var(--sky);background:var(--sky-soft);
+  display:grid;place-items:center;
+  font:700 34px 'Montserrat',sans-serif;color:var(--blue);
+}
+.bubble{
+  position:relative;flex:1;margin-bottom:18px;
+  background:var(--sky-soft);border:1.5px solid var(--sky);border-radius:16px;
+  padding:10px 13px;font-size:12.5px;font-weight:700;line-height:1.5;color:var(--deep);
+}
+.bubble::before{
+  content:"";position:absolute;left:-7px;bottom:14px;width:11px;height:11px;
+  background:var(--sky-soft);border-left:1.5px solid var(--sky);border-bottom:1.5px solid var(--sky);
+  transform:rotate(45deg);
+}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.avt{
+  background:var(--white);border:1.6px solid var(--lav);border-radius:16px;
+  padding:6px 2px 5px;display:grid;justify-items:center;
+  font:700 9.5px 'Montserrat',sans-serif;color:var(--deep);
+  cursor:pointer;box-shadow:var(--shadow-sm);position:relative;
+}
+.avt svg{width:46px;height:auto}
+.avt.on{background:var(--sky-soft);border-color:var(--blue);animation:pop .35s}
+.avt.on::after{
+  content:"✓";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;
+  background:var(--blue);color:var(--white);font-size:11px;
+  display:grid;place-items:center;border:2px solid var(--white);
+}
+.av-hint{font-size:11.5px;font-weight:400;color:var(--muted);margin-top:9px;text-align:center}
+.av-hint.err{color:#B91C1C;font-weight:700}
+.inp:disabled{background:var(--lav-soft);cursor:not-allowed}
+.inp.shake{border-color:#E11D48}
+
+/* avatar ở các màn khác */
+.hub-user-dot{width:30px;height:30px;background:var(--sky-soft);overflow:hidden;align-items:end;padding-top:3px}
+.hub-user-dot svg{width:24px;height:auto}
+#st-foot{display:inline-flex;align-items:center;gap:7px}
+.fav{display:inline-block;flex:none}
+.fav svg{width:24px;height:auto}
+.celeb-av{display:flex;justify-content:center;margin-top:12px;animation:hop 1.6s ease-in-out infinite}
+
+/* danh hiệu theo chặng */
+.stage-rank{
+  align-self:flex-start;margin-bottom:7px;
+  background:var(--sky-soft);border:1px solid var(--sky);border-radius:9px;
+  padding:3px 8px;font-size:10.5px;font-weight:700;line-height:1.3;color:var(--deep);
+}
+.rank-got{
+  display:none;align-items:center;gap:12px;margin-top:12px;
+  background:linear-gradient(135deg,var(--sky-soft) 0%,var(--lav-soft) 100%);
+  border:1.5px solid var(--sky);border-radius:18px;padding:11px 14px;
+}
+.rank-got.new{animation:stampIn .55s cubic-bezier(.3,1.5,.5,1)}
+.rank-ic{
+  width:48px;height:48px;border-radius:50%;flex:none;
+  background:var(--white);border:2px solid var(--sky);box-shadow:var(--shadow-sm);
+  display:grid;place-items:center;font-size:25px;
+}
+.rank-got small{display:block;font-size:10.5px;font-weight:700;color:var(--muted)}
+.rank-got b{display:block;font-size:15.5px;color:var(--deep);margin-top:1px;line-height:1.25}
+.rank-got .rd{display:block;font-size:11.5px;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.4}
+.final-rank{
+  margin-top:12px;background:#FFF1B8;border:1.5px solid #FFC83D;border-radius:14px;
+  padding:8px 12px;font-size:12.5px;font-weight:400;color:#7A4A00;
+}
+.final-rank b{font-weight:700}
+.fwbtn{
+  margin-top:12px;background:var(--white);border:1.6px solid var(--blue);color:var(--blue);
+  border-radius:999px;padding:8px 16px;font:700 12px 'Montserrat',sans-serif;cursor:pointer;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ====== DEV BAR (?dev=1) ====== */
 #dev{
@@ -790,7 +896,7 @@ body.has-dev{padding-bottom:108px}
 .ledger-box{
   width:100%;max-height:130px;overflow:auto;
   background:var(--black);color:var(--sky);border-radius:10px;padding:8px 10px;
-  font:500 10.5px/1.45 ui-monospace,Consolas,monospace;display:none;
+  font:400 10.5px/1.45 ui-monospace,Consolas,monospace;display:none;
 }
 .ledger-box.on{display:block}
 </style>
@@ -798,22 +904,31 @@ body.has-dev{padding-bottom:108px}
 <body>
 <div id="app">
 
-  <!-- 1. NHẬP BIỆT DANH -->
+  <!-- 1. CHỌN AVATAR + NHẬP BIỆT DANH -->
   <section class="screen" id="s-nick">
+    <button class="snd" type="button"></button>
     <div class="nick-head">
       <span class="brand">HERILAND</span>
       <p>Hành trình Làng gốm Thanh Hà</p>
     </div>
 
     <div class="hero-nick">
-      <div class="hero-nick-art" id="nick-art"></div>
-      <h1>Khám phá Làng gốm Thanh Hà</h1>
-      <p>Quét mã QR từng chặng trên mô hình để mở câu chuyện và nhận Story Card riêng của bé.</p>
+      <div class="hello">
+        <div class="bigav" id="nick-av"></div>
+        <div class="bubble" id="nick-say"></div>
+      </div>
+      <p>Quét mã QR từng chặng trên mô hình để mở câu chuyện và nhận Story Card cùng danh hiệu riêng của bé.</p>
     </div>
 
     <div class="nick-card">
-      <label class="lbl" for="nick">Biệt danh của bé</label>
-      <input class="inp" id="nick" maxlength="20" autocomplete="off" placeholder="Ví dụ: Gốm Nhỏ, Sóc Con...">
+      <label class="lbl">1. Chọn bạn gốm đồng hành</label>
+      <div class="avgrid" id="avgrid"></div>
+      <div class="av-hint" id="av-hint">Chọn một bạn gốm trước khi đặt biệt danh nhé!</div>
+    </div>
+
+    <div class="nick-card">
+      <label class="lbl" for="nick">2. Biệt danh của bé</label>
+      <input class="inp" id="nick" maxlength="20" autocomplete="off" placeholder="Chọn bạn gốm trước nhé" disabled>
       <div class="privacy-note">
         Chỉ dùng biệt danh vui khi tham gia hành trình, không nhập họ tên thật của bé nhé.
       </div>
@@ -831,10 +946,13 @@ body.has-dev{padding-bottom:108px}
         <span class="brand">HERILAND</span>
         <div class="hub-sub">Làng gốm Thanh Hà</div>
       </div>
-      <button type="button" class="hub-user" id="home-user" title="Đổi biệt danh">
-        <span class="hub-user-dot" id="home-avatar">B</span>
-        <span id="home-nick">Bé</span>
-      </button>
+      <div class="hub-right">
+        <button class="snd" type="button"></button>
+        <button type="button" class="hub-user" id="home-user" title="Đổi biệt danh">
+          <span class="hub-user-dot" id="home-avatar"></span>
+          <span id="home-nick">Bé</span>
+        </button>
+      </div>
     </div>
 
     <div class="prog-card">
@@ -977,6 +1095,15 @@ body.has-dev{padding-bottom:108px}
       </div>
     </div>
 
+    <div class="rank-got" id="st-rank">
+      <div class="rank-ic" id="st-rank-ic"></div>
+      <div>
+        <small id="st-rank-lbl"></small>
+        <b id="st-rank-t"></b>
+        <span class="rd" id="st-rank-d"></span>
+      </div>
+    </div>
+
     <div class="saved" id="st-saved">
       <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#16A34A"/><path d="M4.6 8.2l2.4 2.4 4.4-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Đã lưu vào Story Card của bé</span>
@@ -997,9 +1124,9 @@ body.has-dev{padding-bottom:108px}
 
     <div class="celeb-card">
       <div id="celeb-art" style="width:100%;height:164px;border-radius:18px;overflow:hidden"></div>
+      <div class="celeb-av" id="celeb-av"></div>
       <h2 id="celeb-h">Bé đã hoàn thành toàn bộ mô hình Làng gốm Thanh Hà!</h2>
       <p id="celeb-p">Bốn chặng đã xong rồi! Cùng xem câu chuyện riêng của con nhé.</p>
-      <div class="celeb-chips" id="celeb-chips"></div>
     </div>
 
     <div class="spacer"></div>
@@ -1071,8 +1198,6 @@ body.has-dev{padding-bottom:108px}
 <div id="dev"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/js-aruco2@2.0.0/src/cv.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/js-aruco2@2.0.0/src/aruco.js" defer></script>
 <script>
 /* ============ CẤU HÌNH — chỉnh ở đây ============ */
 const CONFIG={
@@ -1086,20 +1211,15 @@ const CONFIG={
   IDLE_MAX_MS:120000,       // Ngưỡng không tương tác 120s
   MIN_WAIT_MS:1500,         // Thời gian tối thiểu màn Đang xử lý để bé nhìn đủ 3 bước
   GEMINI_TIMEOUT_MS:20000,
-  CV:{
+  CV:{                      // Kiểm tra mô hình bằng camera (bản rút gọn: mở camera → chụp → xác nhận). Chỉ chặng 2 chạy
     ENABLED:true,
-    DICT:'ARUCO',
-    MODELS:{
+    MODELS:{                // ids rỗng = chặng đó tự bỏ qua bước kiểm tra
       1:{ids:[],baseId:null},
       2:{ids:[12,27,31],baseId:null},
       3:{ids:[],baseId:null},
       4:{ids:[],baseId:null}
     },
-    BRIGHT_MIN:50,BRIGHT_MAX:225,
-    BLUR_MIN:30,
-    CHECK_ROTATION:true,ROT_TOL:35,
-    CHECK_ORDER:true,
-    MAX_SIDE:1280
+    MAX_SIDE:1280           // cạnh dài tối đa của ảnh chụp (px)
   }
 };
 
@@ -1112,72 +1232,13 @@ const DIR_META={
 };
 
 const DATA={
-  "1":{
-    name:"Xưởng gốm",
-    teaser:"Bước vào nơi người thợ làm việc.",
-    qs:[
-      {cap:"Bé bước vào xưởng gốm và thấy các nghệ nhân đang làm việc.",q:"Nếu được bước vào xưởng gốm, con muốn tìm hiểu điều gì trước?",opts:[{k:"A",t:"Người thợ gốm làm nghề như thế nào?",id:"Q1A",c:"C01"},{k:"B",t:"Đất sét được chuẩn bị như thế nào?",id:"Q1B",c:"C02"},{k:"C",t:"Làng gốm này hình thành từ bao giờ?",id:"Q1C",c:"C03"},{k:"D",t:"Không gian làng gốm có gì đặc biệt?",id:"Q1D",c:"C04"}]},
-      {cap:"Bé nhìn quanh xưởng và thấy những sản phẩm gốm được bày ra.",q:"Nhìn những sản phẩm gốm trong xưởng, con tò mò điều gì nhất?",opts:[{k:"A",t:"Ai là người làm ra những sản phẩm này?",id:"Q2A",c:"C01"},{k:"B",t:"Trước khi nặn, đất sét phải qua những việc gì?",id:"Q2B",c:"C02"},{k:"C",t:"Ai đã mang nghề gốm đến làng này?",id:"Q2C",c:"C03"},{k:"D",t:"Các xưởng gốm nằm trong ngôi làng thế nào?",id:"Q2D",c:"C04"}]}
-    ],
-    story:{
-      A:{tag:"Con người",title:"Gia đình làm gốm",body:"Ở Thanh Hà, xưởng gốm thường là xưởng của từng gia đình. Nghề được truyền qua nhiều thế hệ. Lớp nghệ nhân cao tuổi làm việc cùng thợ trẻ, nhờ vậy kỹ thuật cổ vẫn được giữ mà việc làm gốm vẫn bắt kịp những hướng đi mới. Trong xưởng, mỗi người có thể giữ một phần việc riêng, chẳng hạn chuốt đất, đẩy bàn xoay hoặc chỉnh sản phẩm."},
-      B:{tag:"Quy trình",title:"Chuẩn bị đất sét",body:"Trước khi lên bàn xoay, đất sét phải được xử lý kỹ. Đất được băm nhỏ, ngâm nước, nhào nhuyễn và đạp nhiều lần cho mịn. Người thợ còn nhồi đất để đất đồng đều và không còn bọt khí, vì bọt khí có thể làm sản phẩm nứt hoặc thủng khi vào lò nung. Theo một người dân làng, đất phải nhuyễn mịn và không lẫn tạp chất thì mới tạo hình được."},
-      C:{tag:"Lịch sử",title:"Làng gốm ra đời",body:"Theo sử cũ được kể lại, vào khoảng thế kỷ 16, một số dòng họ từ Thanh Hóa và Nghệ An vào lập làng Thanh Hà bên sông Thu Bồn và bắt đầu làm gốm. Người lớn tuổi trong làng kể rằng những lò gốm đầu tiên được dựng gần sông để thuận tiện lấy đất sét. Làng hình thành khi Hội An là một thương cảng sầm uất."},
-      D:{tag:"Kiến trúc và Không gian",title:"Làng gốm bên sông Thu Bồn",body:"Làng gốm Thanh Hà nằm sát bờ sông Thu Bồn, cách phố cổ Hội An vài cây số. Các xưởng gốm là xưởng của từng gia đình, và trong làng có nhiều con ngõ nhỏ quanh co. Trên đường vào làng, sản phẩm gốm thô còn nguyên màu đất được xếp ngay ngắn hai bên đường để hong khô. Vì vậy không gian làm nghề hòa vào đời sống thường ngày của làng."},
-      X:{tag:"Khám phá",title:"Làng gốm Thanh Hà",body:"Làng gốm Thanh Hà nằm bên sông Thu Bồn, gần phố cổ Hội An. Gốm truyền thống của làng được làm hoàn toàn bằng tay, không dùng khuôn và không tráng men. Mỗi gia đình làm gốm thường có xưởng riêng, nơi đất sét được xử lý, tạo hình, phơi và đưa đi nung. Năm 2019, nghề gốm Thanh Hà được đưa vào danh mục di sản văn hóa phi vật thể quốc gia."}
-    }
-  },
-  "2":{
-    name:"Bàn xoay tạo hình",
-    teaser:"Nơi đất sét thành hình chiếc bình.",
-    qs:[
-      {cap:"Bé vừa lắp xong bàn xoay và ngồi xuống bên cạnh.",q:"Con vừa lắp xong bàn xoay. Con muốn biết điều gì trước?",opts:[{k:"A",t:"Ai cùng làm việc bên bàn xoay?",id:"Q3A",c:"C05"},{k:"B",t:"Cục đất được tạo hình như thế nào?",id:"Q3B",c:"C06"},{k:"C",t:"Ngày xưa gốm được đưa đi bán thế nào?",id:"Q3C",c:"C07"},{k:"D",t:"Ngày nay du khách làm gì bên bàn xoay?",id:"Q3D",c:"C08"}]},
-      {cap:"Bé nhìn người thợ đang chuốt gốm trên bàn xoay.",q:"Nhìn người thợ đang chuốt gốm, con tò mò điều gì nhất?",opts:[{k:"A",t:"Người đẩy bàn xoay làm việc gì?",id:"Q4A",c:"C05"},{k:"B",t:"Nặn xong rồi, gốm được làm gì tiếp?",id:"Q4B",c:"C06"},{k:"C",t:"Nghề gốm từng gặp khó khăn gì?",id:"Q4C",c:"C07"},{k:"D",t:"Xưởng gốm còn là nơi để làm gì?",id:"Q4D",c:"C08"}]}
-    ],
-    story:{
-      A:{tag:"Con người",title:"Làm việc theo cặp bên bàn xoay",body:"Ở bàn xoay Thanh Hà, người ta có thể làm việc theo cặp. Thợ chuốt tạo hình khối đất trên bàn xoay, còn thợ đẩy quay bàn xoay cùng lúc. Với bàn xoay truyền thống của làng, bàn xoay quay hoàn toàn bằng sức đẩy của đôi chân. Một người lo hình dáng của sản phẩm, một người lo nhịp quay của bàn."},
-      B:{tag:"Quy trình",title:"Từ khối đất thành hình",body:"Khi đất đã nhồi kỹ, người thợ tạo hình trên bàn xoay hoàn toàn bằng tay, không dùng khuôn. Sản phẩm vừa tạo hình được đem phơi nắng. Khi gốm khô đến mức se mặt, một người thợ khác xem lại và chỉnh sản phẩm lần cuối. Bước này ít chỗ cho sai sót, vì khi đất khô quá mức đó thì hình dáng không thể thay đổi nữa."},
-      C:{tag:"Lịch sử",title:"Thăng trầm của nghề gốm",body:"Nghề gốm Thanh Hà từng có thời hưng thịnh, khi thương lái dùng thuyền chở gốm đi bán ở những chợ xa. Đến những thập niên cuối thế kỷ 20, đồ gia dụng bằng nhôm và nhựa cạnh tranh khiến nghề gốm thu hẹp. Một số thợ chuyển sang làm gạch ngói, số khác tìm cách tạo hình những sản phẩm mới."},
-      D:{tag:"Kiến trúc và Không gian",title:"Du khách bên bàn xoay",body:"Ở nhiều xưởng gốm Thanh Hà hiện nay, du khách có thể ngồi bên bàn xoay để tự tay nặn bình hoa hay những món đồ nhỏ bằng đất sét. Nhiều gia đình trong làng mở cửa đón khách, giới thiệu lịch sử làng nghề và quy trình làm gốm. Với người trẻ trong làng, các xưởng gốm giờ đây cũng là nơi để học nghề."},
-      X:{tag:"Khám phá",title:"Bàn xoay tạo hình",body:"Bàn xoay là nơi khối đất sét được tạo hình thành sản phẩm. Ở Thanh Hà, người thợ vuốt nặn trên bàn xoay rồi đem phơi trước khi nung, và các công đoạn đều làm thủ công. Bàn xoay truyền thống của làng quay bằng sức đẩy của đôi chân. Vì không dùng khuôn, mỗi sản phẩm được tạo hình bằng tay."}
-    }
-  },
-  "3":{
-    name:"Lò nung",
-    teaser:"Nơi gốm được nung chín.",
-    qs:[
-      {cap:"Bé bước vào khu lò nung và thấy một bác thợ đang canh lửa.",q:"Nếu được gặp người thợ canh lò, con muốn hỏi điều gì đầu tiên?",opts:[{k:"A",t:"Làm sao bác biết gốm đã chín?",id:"Q5A",c:"C09"},{k:"B",t:"Một mẻ gốm được nung như thế nào?",id:"Q5B",c:"C10"},{k:"C",t:"Lò nung ngày xưa và bây giờ có gì khác?",id:"Q5C",c:"C11"},{k:"D",t:"Chiếc lò nung trông như thế nào?",id:"Q5D",c:"C12"}]},
-      {cap:"Các bình gốm được xếp ngay ngắn vào lò nung.",q:"Nhìn những chiếc bình trong lò, con tò mò điều gì nhất?",opts:[{k:"A",t:"Người thợ canh lửa bằng cách nào?",id:"Q6A",c:"C09"},{k:"B",t:"Gốm được xếp và đốt lò ra sao?",id:"Q6B",c:"C10"},{k:"C",t:"Củi và lò nung đã đổi thay ra sao?",id:"Q6C",c:"C11"},{k:"D",t:"Lò có những cửa và lỗ nào?",id:"Q6D",c:"C12"}]}
-    ],
-    story:{
-      A:{tag:"Con người",title:"Người thợ canh lửa",body:"Ở Thanh Hà, người thợ nung gốm bằng kinh nghiệm và cảm nhận về ngọn lửa, không dùng dụng cụ đo nhiệt. Người làm nghề lâu năm chỉ cần nghe tiếng lửa réo, cảm nhận hơi nóng của lò và tính thời gian đốt là biết gốm đã chín hay chưa. Khi thợ lò thấy khói trong suốt thoát ra, họ đoán rằng lửa đã rất nóng và gốm đã thành phẩm."},
-      B:{tag:"Quy trình",title:"Một mẻ gốm vào lò",body:"Gốm được đưa vào lò qua cửa đút củi, xếp từ trong ra ngoài, từ dưới lên trên cho chặt và kín lò mà không dùng bao nung. Việc đốt lò trải qua hai bước. Bước un là sưởi ấm lò. Bước chụm thắt là tăng lửa lớn để phôi gốm thành sản phẩm. Mỗi đợt nung gốm cần khoảng 5 đến 7 mét khối củi."},
-      C:{tag:"Lịch sử",title:"Lò nung xưa và nay",body:"Trước đây, thợ lò đốt bằng củi rừng; ngày nay họ dùng củi dương liễu. Làng từng có lò xanh để nung đồ sành, nhưng từ những năm 1980, đồ sành ít người mua nên loại lò này dần biến mất. Gần đây, có gia đình đầu tư lò nung điện, một điều còn mới ở ngôi làng vốn quen với lò củi."},
-      D:{tag:"Kiến trúc và Không gian",title:"Lò bầu của làng gốm",body:"Gốm và sành ở Thanh Hà được nung trong lò bầu. Lò nung sành gọi là lò xanh, lò nung gốm gọi là lò đỏ và nhỏ hơn. Lò xanh có hình chữ nhật, thành bằng gạch, mái uốn cong bằng đất sét. Phía trước có hai cửa để đun củi, phía sau có ba cửa thông gió, trên mái có ba lỗ thông hơi."},
-      X:{tag:"Khám phá",title:"Khi đất sét gặp lửa",body:"Lò nung là nơi đất sét đã tạo hình và phơi khô gặp lửa để trở thành đồ gốm. Ở Thanh Hà, gốm truyền thống được xếp vào lò rồi nung bằng củi. Người thợ phải theo dõi ngọn lửa và thời gian đốt. Sau khi nung, sản phẩm mang những sắc màu mộc mạc như vàng, đỏ gạch hay nâu, dù không phủ lớp men nào."}
-    }
-  },
-  "4":{
-    name:"Gian trưng bày",
-    teaser:"Nơi sản phẩm đến với mọi người.",
-    qs:[
-      {cap:"Các món gốm đã được bày ra trong gian trưng bày.",q:"Các món gốm đã được bày ra. Con muốn khám phá điều gì trước?",opts:[{k:"A",t:"Người làng gốm đón khách như thế nào?",id:"Q7A",c:"C13"},{k:"B",t:"Một món gốm đi qua những bước nào?",id:"Q7B",c:"C14"},{k:"C",t:"Ngày xưa làng làm những món đồ gì?",id:"Q7C",c:"C15"},{k:"D",t:"Công trình trưng bày gốm trông thế nào?",id:"Q7D",c:"C16"}]},
-      {cap:"Bé dừng lại trước kệ và nhìn một chiếc bình.",q:"Nhìn một chiếc bình trên kệ, con tò mò điều gì nhất?",opts:[{k:"A",t:"Người thợ làm quà gốm bằng cách nào?",id:"Q8A",c:"C13"},{k:"B",t:"Chiếc bình có màu ấy nhờ đâu?",id:"Q8B",c:"C14"},{k:"C",t:"Đồ gốm xưa và nay khác nhau ra sao?",id:"Q8C",c:"C15"},{k:"D",t:"Bên trong nơi trưng bày có những khu nào?",id:"Q8D",c:"C16"}]}
-    ],
-    story:{
-      A:{tag:"Con người",title:"Mở cửa đón khách",body:"Ngày nay, nhiều gia đình làm gốm ở Thanh Hà mở cửa đón khách, giới thiệu lịch sử làng nghề và quy trình làm gốm. Du khách có thể tự tay nhào nặn đất sét. Người thợ còn làm quà lưu niệm mang hình mười hai con giáp, nặn hoàn toàn bằng tay, không qua khuôn đúc, để giới thiệu những hình ảnh gần gũi của văn hóa Việt với du khách."},
-      B:{tag:"Quy trình",title:"Hành trình một món gốm",body:"Một món gốm Thanh Hà truyền thống đi qua nhiều bước: làm đất, tạo hình bằng bàn xoay, sửa lại, phơi rồi nung. Gốm truyền thống không tráng men và được nung bằng lò củi. Sau khi nung, sản phẩm mang nhiều sắc màu khác nhau như vàng, đỏ gạch, nâu, hồng hoặc đen. Vì vậy mỗi món gốm giữ vẻ mộc mạc của đất và lửa."},
-      C:{tag:"Lịch sử",title:"Gốm xưa và nay",body:"Đồ gốm truyền thống của Thanh Hà gắn với đời sống hằng ngày, như chum, vại, niêu và ngói âm dương. Khi đồ nhôm và nhựa được dùng nhiều, nghề gốm gặp khó khăn. Ngày nay, bên cạnh đồ gia dụng, người thợ còn làm đèn, bình hoa, tượng và quà lưu niệm cho du khách. Một số xưởng cũng thử phủ men để gốm có diện mạo mới."},
-      D:{tag:"Kiến trúc và Không gian",title:"Công viên Đất nung Thanh Hà",body:"Trong làng có Công viên Đất nung Thanh Hà. Hai tòa nhà chính lấy hình hai loại lò nung của làng là lò úp và lò ngửa. Tòa lò úp trưng bày lịch sử và hiện vật cổ của làng gốm. Tòa lò ngửa trưng bày, triển lãm gốm Thanh Hà và một số làng nghề khác. Công viên còn có khu thế giới thu nhỏ với các công trình làm bằng đất nung."},
-      X:{tag:"Khám phá",title:"Nơi gốm đến với mọi người",body:"Gian trưng bày là nơi những món gốm đến với mọi người. Ở làng Thanh Hà, du khách có thể ngắm đồ gia dụng quen thuộc, bình hoa và quà lưu niệm làm từ đất nung. Nhiều gia đình còn giới thiệu cách làm gốm và để khách tự tay nặn đất. Mỗi sản phẩm gợi lại hành trình từ đất sét, qua bàn tay người thợ đến lò lửa."}
-    }
-  }
+"1":{"name":"Xưởng gốm","teaser":"Bước vào nơi người thợ làm việc.","qs":[{"cap":"Bé bước vào xưởng gốm và thấy các nghệ nhân đang làm việc.","q":"Nếu được bước vào xưởng gốm, con muốn tìm hiểu điều gì trước?","opts":[{"k":"A","t":"Người thợ gốm làm nghề như thế nào?","id":"Q1A","c":"C01"},{"k":"B","t":"Đất sét được chuẩn bị như thế nào?","id":"Q1B","c":"C02"},{"k":"C","t":"Làng gốm này hình thành từ bao giờ?","id":"Q1C","c":"C03"},{"k":"D","t":"Không gian làng gốm có gì đặc biệt?","id":"Q1D","c":"C04"}]},{"cap":"Bé nhìn quanh xưởng và thấy những sản phẩm gốm được bày ra.","q":"Nhìn những sản phẩm gốm trong xưởng, con tò mò điều gì nhất?","opts":[{"k":"A","t":"Ai là người làm ra những sản phẩm này?","id":"Q2A","c":"C01"},{"k":"B","t":"Trước khi nặn, đất sét phải qua những việc gì?","id":"Q2B","c":"C02"},{"k":"C","t":"Ai đã mang nghề gốm đến làng này?","id":"Q2C","c":"C03"},{"k":"D","t":"Các xưởng gốm nằm trong ngôi làng thế nào?","id":"Q2D","c":"C04"}]}],"story":{"A":{"tag":"Con người","title":"Gia đình làm gốm","body":"Ở Thanh Hà, xưởng gốm thường là xưởng của từng gia đình. Nghề được truyền qua nhiều thế hệ. Lớp nghệ nhân cao tuổi làm việc cùng thợ trẻ, nhờ vậy kỹ thuật cổ vẫn được giữ mà việc làm gốm vẫn bắt kịp những hướng đi mới. Trong xưởng, mỗi người có thể giữ một phần việc riêng, chẳng hạn chuốt đất, đẩy bàn xoay hoặc chỉnh sản phẩm.","src":["Thanh Hòa, “500 năm làng gốm cổ Thanh Hà vẫn đỏ lửa”, Báo ảnh Việt Nam (TTXVN), 06/04/2026","Nguyễn Lê, “‘Vũ điệu’ làng gốm”, Báo Nhân Dân điện tử, 11/02/2022","Lê Việt Dũng (VNS), “Thanh Hà’s timeless craftsmanship”, Viet Nam News, 03/09/2023"]},"B":{"tag":"Quy trình","title":"Chuẩn bị đất sét","body":"Trước khi lên bàn xoay, đất sét phải được xử lý kỹ. Đất được băm nhỏ, ngâm nước, nhào nhuyễn và đạp nhiều lần cho mịn. Người thợ còn nhồi đất để đất đồng đều và không còn bọt khí, vì bọt khí có thể làm sản phẩm nứt hoặc thủng khi vào lò nung. Theo một người dân làng, đất phải nhuyễn mịn và không lẫn tạp chất thì mới tạo hình được.","src":["Hoàng Hương, “Hồn đất sét bên dòng Thu Bồn”, Báo Văn hóa, 21/05/2025","Lê Việt Dũng (VNS), “Thanh Hà’s timeless craftsmanship”, Viet Nam News, 03/09/2023"]},"C":{"tag":"Lịch sử","title":"Làng gốm ra đời","body":"Theo sử cũ được kể lại, vào khoảng thế kỷ 16, một số dòng họ từ Thanh Hóa và Nghệ An vào lập làng Thanh Hà bên sông Thu Bồn và bắt đầu làm gốm. Người lớn tuổi trong làng kể rằng những lò gốm đầu tiên được dựng gần sông để thuận tiện lấy đất sét. Làng hình thành khi Hội An là một thương cảng sầm uất.","src":["Thanh Hòa, “500 năm làng gốm cổ Thanh Hà vẫn đỏ lửa”, Báo ảnh Việt Nam (TTXVN), 06/04/2026","Hoàng Hương, “Hồn đất sét bên dòng Thu Bồn”, Báo Văn hóa, 21/05/2025","Lê Việt Dũng (VNS), “Thanh Hà’s timeless craftsmanship”, Viet Nam News, 03/09/2023"]},"D":{"tag":"Kiến trúc và Không gian","title":"Làng gốm bên sông Thu Bồn","body":"Làng gốm Thanh Hà nằm sát bờ sông Thu Bồn, cách phố cổ Hội An vài cây số. Các xưởng gốm là xưởng của từng gia đình, và trong làng có nhiều con ngõ nhỏ quanh co. Trên đường vào làng, sản phẩm gốm thô còn nguyên màu đất được xếp ngay ngắn hai bên đường để hong khô. Vì vậy không gian làm nghề hòa vào đời sống thường ngày của làng.","src":["Thanh Hòa, “500 năm làng gốm cổ Thanh Hà vẫn đỏ lửa”, Báo ảnh Việt Nam (TTXVN), 06/04/2026","Nguyễn Lê, “‘Vũ điệu’ làng gốm”, Báo Nhân Dân điện tử, 11/02/2022"]},"X":{"tag":"Khám phá","title":"Làng gốm Thanh Hà","body":"Làng gốm Thanh Hà nằm bên sông Thu Bồn, gần phố cổ Hội An. Gốm truyền thống của làng được làm hoàn toàn bằng tay, không dùng khuôn và không tráng men. Mỗi gia đình làm gốm thường có xưởng riêng, nơi đất sét được xử lý, tạo hình, phơi và đưa đi nung. Năm 2019, nghề gốm Thanh Hà được đưa vào danh mục di sản văn hóa phi vật thể quốc gia.","src":["Thanh Hòa, “500 năm làng gốm cổ Thanh Hà vẫn đỏ lửa”, Báo ảnh Việt Nam (TTXVN), 06/04/2026","Nguyễn Lê, “‘Vũ điệu’ làng gốm”, Báo Nhân Dân điện tử, 11/02/2022","Hoàng Hương, “Hồn đất sét bên dòng Thu Bồn”, Báo Văn hóa, 21/05/2025"]}}},
+"2":{"name":"Bàn xoay tạo hình","teaser":"Nơi đất sét thành hình chiếc bình.","qs":[{"cap":"Bé vừa lắp xong bàn xoay và ngồi xuống bên cạnh.","q":"Con vừa lắp xong bàn xoay. Con muốn biết điều gì trước?","opts":[{"k":"A","t":"Ai cùng làm việc bên bàn xoay?","id":"Q3A","c":"C05"},{"k":"B","t":"Cục đất được tạo hình như thế nào?","id":"Q3B","c":"C06"},{"k":"C","t":"Ngày xưa gốm được đưa đi bán thế nào?","id":"Q3C","c":"C07"},{"k":"D","t":"Ngày nay du khách làm gì bên bàn xoay?","id":"Q3D","c":"C08"}]},{"cap":"Bé nhìn người thợ đang chuốt gốm trên bàn xoay.","q":"Nhìn người thợ đang chuốt gốm, con tò mò điều gì nhất?","opts":[{"k":"A","t":"Người đẩy bàn xoay làm việc gì?","id":"Q4A","c":"C05"},{"k":"B","t":"Nặn xong rồi, gốm được làm gì tiếp?","id":"Q4B","c":"C06"},{"k":"C","t":"Nghề gốm từng gặp khó khăn gì?","id":"Q4C","c":"C07"},{"k":"D","t":"Xưởng gốm còn là nơi để làm gì?","id":"Q4D","c":"C08"}]}],"story":{"A":{"tag":"Con người","title":"Làm việc theo cặp bên bàn xoay","body":"Ở bàn xoay Thanh Hà, người ta có thể làm việc theo cặp. Thợ chuốt tạo hình khối đất trên bàn xoay, còn thợ đẩy quay bàn xoay cùng lúc. Với bàn xoay truyền thống của làng, bàn xoay quay hoàn toàn bằng sức đẩy của đôi chân. Một người lo hình dáng của sản phẩm, một người lo nhịp quay của bàn.","src":["Lê Việt Dũng (VNS), “Thanh Hà’s timeless craftsmanship”, Viet Nam News, 03/09/2023","Thanh Phong, “Đặc sắc lễ hội làng gốm Thanh Hà 500 năm tuổi”, Vietnam+, 22/08/2026"]},"B":{"tag":"Quy trình","title":"Từ khối đất thành hình","body":"Khi đất đã nhồi kỹ, người thợ tạo hình trên bàn xoay hoàn toàn bằng tay, không dùng khuôn. Sản phẩm vừa tạo hình được đem phơi nắng. Khi gốm khô đến mức se mặt, một người thợ khác xem lại và chỉnh sản phẩm lần cuối. Bước này ít chỗ cho sai sót, vì khi đất khô quá mức đó thì hình dáng không thể thay đổi nữa.","src":["Thanh Hòa, “500 năm làng gốm cổ Thanh Hà vẫn đỏ lửa”, Báo ảnh Việt Nam (TTXVN), 06/04/2026","Nguyễn Lê, “‘Vũ điệu’ làng gốm”, Báo Nhân Dân điện tử, 11/02/2022","Lê Việt Dũng (VNS), “Thanh Hà’s timeless craftsmanship”, Viet Nam News, 03/09/2023"]},"C":{"tag":"Lịch sử","title":"Thăng trầm của nghề gốm","body":"Theo một bài báo năm 2023, nghề gốm Thanh Hà từng có thời hưng thịnh, khi thương lái dùng thuyền chở gốm đi bán ở những chợ xa. Đến những thập niên cuối thế kỷ 20, đồ gia dụng bằng nhôm và nhựa cạnh tranh khiến nghề gốm thu hẹp. Một số thợ chuyển sang làm gạch ngói, số khác tìm cách tạo hình những sản phẩm mới.","src":["Thanh Hòa, “500 năm làng gốm cổ Thanh Hà vẫn đỏ lửa”, Báo ảnh Việt Nam (TTXVN), 06/04/2026","Lê Việt Dũng (VNS), “Thanh Hà’s timeless craftsmanship”, Viet Nam News, 03/09/2023"]},"D":{"tag":"Kiến trúc và Không gian","title":"Du khách bên bàn xoay","body":"Ở nhiều xưởng gốm Thanh Hà hiện nay, du khách có thể ngồi bên bàn xoay để tự tay nặn bình hoa hay những món đồ nhỏ bằng đất sét. Nhiều gia đình trong làng mở cửa đón khách, giới thiệu lịch sử làng nghề và quy trình làm gốm. Với người trẻ trong làng, các xưởng gốm giờ đây cũng là nơi để học nghề.","src":["Hoàng Hương, “Hồn đất sét bên dòng Thu Bồn”, Báo Văn hóa, 21/05/2025","Thanh Ba, “Những thợ trẻ hồi sinh làng gốm cổ 500 năm tuổi”, VTC News, 22/07/2026"]},"X":{"tag":"Khám phá","title":"Bàn xoay tạo hình","body":"Bàn xoay là nơi khối đất sét được tạo hình thành sản phẩm. Ở Thanh Hà, người thợ vuốt nặn trên bàn xoay rồi đem phơi trước khi nung, và các công đoạn đều làm thủ công. Bàn xoay truyền thống của làng quay bằng sức đẩy của đôi chân. Vì không dùng khuôn, mỗi sản phẩm được tạo hình bằng tay.","src":["Thanh Hòa, “500 năm làng gốm cổ Thanh Hà vẫn đỏ lửa”, Báo ảnh Việt Nam (TTXVN), 06/04/2026","Nguyễn Lê, “‘Vũ điệu’ làng gốm”, Báo Nhân Dân điện tử, 11/02/2022","Thanh Phong, “Đặc sắc lễ hội làng gốm Thanh Hà 500 năm tuổi”, Vietnam+, 22/08/2026"]}}},
+"3":{"name":"Lò nung","teaser":"Nơi gốm được nung chín.","qs":[{"cap":"Bé bước vào khu lò nung và thấy một bác thợ đang canh lửa.","q":"Nếu được gặp người thợ canh lò, con muốn hỏi điều gì đầu tiên?","opts":[{"k":"A","t":"Làm sao bác biết gốm đã chín?","id":"Q5A","c":"C09"},{"k":"B","t":"Một mẻ gốm được nung như thế nào?","id":"Q5B","c":"C10"},{"k":"C","t":"Lò nung ngày xưa và bây giờ có gì khác?","id":"Q5C","c":"C11"},{"k":"D","t":"Chiếc lò nung trông như thế nào?","id":"Q5D","c":"C12"}]},{"cap":"Các bình gốm được xếp ngay ngắn vào lò nung.","q":"Nhìn những chiếc bình trong lò, con tò mò điều gì nhất?","opts":[{"k":"A","t":"Người thợ canh lửa bằng cách nào?","id":"Q6A","c":"C09"},{"k":"B","t":"Gốm được xếp và đốt lò ra sao?","id":"Q6B","c":"C10"},{"k":"C","t":"Củi và lò nung đã đổi thay ra sao?","id":"Q6C","c":"C11"},{"k":"D","t":"Lò có những cửa và lỗ nào?","id":"Q6D","c":"C12"}]}],"story":{"A":{"tag":"Con người","title":"Người thợ canh lửa","body":"Trong quá trình nung, người thợ gốm Thanh Hà nghe tiếng lửa réo, hơi nóng của lò phả ra và nhìn màu khói để biết độ chín của gốm. Công việc này đòi hỏi sự kiên nhẫn và kinh nghiệm truyền đời, vì một sai sót nhỏ cũng có thể làm mẻ gốm nứt vỡ. Họ thức canh lửa nhiều giờ, tiếp củi giữ nhiệt để gìn giữ nghề thủ công của làng.","src":["S7","S9 (Bài 3)"]},"B":{"tag":"Quy trình","title":"Một mẻ gốm vào lò","body":"Trước khi nhóm lửa, thợ xếp sản phẩm từ trong ra ngoài, từ dưới lên trên cho kín lò mà không cần bao nung. Quá trình đốt trải qua hai chặng: “un” để sưởi ấm lò từ từ, rồi “chụm thắt” tăng lửa lớn cho gốm chín. Mỗi mẻ dùng củi dương liễu, nung liên tục từ một đến vài ngày tùy kích thước đồ vật. Người thợ tiếp củi đều tay để giữ nhiệt, giúp gốm ra lò có màu hài hòa.","src":["S7","S8"]},"C":{"tag":"Lịch sử","title":"Lò nung xưa và nay","body":"Từ thế kỷ XVI-XVII, khi thương cảng Hội An sầm uất, lò nung Thanh Hà đỏ lửa để cung cấp gốm, sành và gạch ngói cho miền Trung. Trong sử liệu xưa, gốm Thanh Hà từng được ghi nhận là thổ sản đặc trưng của vùng Quảng Nam. Tuy nhiên, khi đồ nhôm, nhựa xuất hiện, nhiều lò từng tắt lửa. Nhưng nhờ du lịch và việc nghề được đưa vào danh mục di sản văn hóa phi vật thể quốc gia năm 2019, lửa lò dần bừng trở lại.","src":["S7","S10","S9 (Bài 2)"]},"D":{"tag":"Kiến trúc và Không gian","title":"Lò bầu của làng gốm","body":"Lò bầu truyền thống ở Thanh Hà có hai loại chính: lò xanh nung sành (kích thước lớn hơn) và lò đỏ nung gốm (nhỏ gọn hơn). Lò xây thành bằng gạch, mái uốn bầu bằng đất sét; phía trước có cửa lửa, phía sau và trên mái có lỗ thông gió. Không gian quanh lò ấm hơi lửa và thoang thoảng mùi khói củi, tạo nên nét đặc trưng của làng gốm bên sông Thu Bồn.","src":["S7","S8"]},"X":{"tag":"Khám phá","title":"Khi đất sét gặp lửa","body":"Lò nung là nơi đất sét trải qua sức nóng của lửa để thành đồ gốm bền chắc. Người Thanh Hà vẫn giữ cách nung bằng lò củi truyền thống và không tráng men. Sự hòa quyện giữa đất phù sa và khói lửa giúp mỗi mẻ nung có sắc màu mộc mạc - vàng, đỏ gạch, nâu hay đen. Khoảnh khắc mở cửa lò đón thành quả mang vẻ đẹp riêng của gốm Thanh Hà.","src":["S7","S9 (Bài 2)"]}}},
+"4":{"name":"Gian trưng bày","teaser":"Nơi sản phẩm đến với mọi người.","qs":[{"cap":"Các món gốm đã được bày ra trong gian trưng bày.","q":"Các món gốm đã được bày ra. Con muốn khám phá điều gì trước?","opts":[{"k":"A","t":"Người làng gốm đón khách như thế nào?","id":"Q7A","c":"C13"},{"k":"B","t":"Một món gốm đi qua những bước nào?","id":"Q7B","c":"C14"},{"k":"C","t":"Ngày xưa làng làm những món đồ gì?","id":"Q7C","c":"C15"},{"k":"D","t":"Công trình trưng bày gốm trông thế nào?","id":"Q7D","c":"C16"}]},{"cap":"Bé dừng lại trước kệ và nhìn một chiếc bình.","q":"Nhìn một chiếc bình trên kệ, con tò mò điều gì nhất?","opts":[{"k":"A","t":"Người thợ làm quà gốm bằng cách nào?","id":"Q8A","c":"C13"},{"k":"B","t":"Chiếc bình có màu ấy nhờ đâu?","id":"Q8B","c":"C14"},{"k":"C","t":"Đồ gốm xưa và nay khác nhau ra sao?","id":"Q8C","c":"C15"},{"k":"D","t":"Bên trong nơi trưng bày có những khu nào?","id":"Q8D","c":"C16"}]}],"story":{"A":{"tag":"Con người","title":"Mở cửa đón khách","body":"Ở gian trưng bày làng nghề, du khách thường gặp nghệ nhân ngồi chuốt gốm bên bàn xoay và hướng dẫn khách tự tay nặn đất. Họ không chỉ làm sản phẩm để bán mà còn mở không gian trải nghiệm để truyền kỹ thuật và câu chuyện nghề. Với người dân Thanh Hà, việc giới thiệu từng món đồ chính là cách giữ gìn hồn nghề mộc mạc bên sông Thu Bồn.","src":["S12 (Bài 1)","S12 (Bài 2)","S13 (Bài 2)"]},"B":{"tag":"Quy trình","title":"Những món gốm lên kệ","body":"Trước khi đưa ra gian trưng bày, sản phẩm được chọn lọc kỹ. Bên cạnh đồ gia dụng quen thuộc như nồi, niêu, bình hoa, người thợ còn làm tượng, đèn lồng, phù điêu và đồ lưu niệm. Một số cơ sở thử nghiệm gốm tráng men nung nhiệt độ cao, nhưng phần lớn làng nghề vẫn giữ nét gốm mộc không men từ đất và lửa.","src":["S12 (Bài 1)","S12 (Bài 3)"]},"C":{"tag":"Lịch sử","title":"Gần năm thế kỷ đất và lửa","body":"Gian trưng bày hôm nay là dấu ấn của hành trình gần năm thế kỷ. Từ khi lưu dân vùng Thanh-Nghệ mang nghề vào lập làng, gốm Thanh Hà phát triển cùng thương cảng Hội An, rồi có lúc mai một khi vật liệu hiện đại xuất hiện. Năm 2015, Công viên - Bảo tàng Đất nung Thanh Hà khánh thành, trở thành điểm tái hiện câu chuyện đất và lửa.","src":["S12 (Bài 1)","S12 (Bài 3)"]},"D":{"tag":"Kiến trúc và Không gian","title":"Công viên Đất nung Thanh Hà","body":"Công viên Đất nung Thanh Hà do một kiến trúc sư lớn lên tại làng nghề thiết kế và xây dựng. Hai khối nhà chính mang dáng lò úp và lò ngửa truyền thống, dựng bằng gạch đất nung mộc mạc hòa với cảnh quan. Bên trong có bảo tàng làng nghề, khu Thế giới thu nhỏ trưng bày mô hình kiến trúc bằng gốm, khu triển lãm và không gian trải nghiệm.","src":["S11","S2","S13 (Bài 1)"]},"X":{"tag":"Khám phá","title":"Nơi gốm đến với mọi người","body":"Gian trưng bày là điểm kết nối gốm Thanh Hà với du khách. Từ nồi đất mộc mạc đến mô hình kiến trúc thu nhỏ, tất cả được tạo nên từ nguồn đất sét dẻo vùng Điện Bàn, Duy Xuyên qua bàn tay khéo léo của người thợ. Khách đến đây không chỉ xem thành quả mà còn có thể ngồi bên bàn xoay tự tay nặn gốm, cảm nhận chất đất trước khi hóa bền qua lửa lò.","src":["S11","S12 (Bài 3)","S13 (Bài 2)"]}}}
 };
 
-const TOTAL_FALLBACK=()=>[
-  "Làng gốm Thanh Hà nằm bên sông Thu Bồn ở Hội An và hình thành từ khoảng thế kỷ 16. Gốm truyền thống của làng được làm hoàn toàn bằng tay, không dùng khuôn và không tráng men, sản phẩm mang màu đỏ gạch, vàng nâu hoặc đỏ sẫm tự nhiên.",
-  "Từ đất sét, qua bàn tay người thợ trên bàn xoay và lửa của lò bầu, những khối đất trở thành chum, vại, niêu, ngói và nhiều vật dụng thân quen. Hằng năm vào ngày 10 tháng 7 âm lịch, người làng tổ chức lễ giỗ Tổ nghề để tri ân tiền nhân. Năm 2019, nghề gốm Thanh Hà được công nhận là di sản văn hóa phi vật thể quốc gia."
-];
+const TOTAL_FALLBACK=()=>"Làng gốm Thanh Hà nằm bên sông Thu Bồn ở Hội An và hình thành từ khoảng thế kỷ 16. Gốm truyền thống của làng được làm hoàn toàn bằng tay, không dùng khuôn và không tráng men, sản phẩm mang màu đỏ gạch, vàng nâu hoặc đỏ sẫm tự nhiên. Từ đất sét, qua bàn tay người thợ và lửa của lò nung, những khối đất trở thành chum, vại, niêu, ngói và nhiều vật dụng khác. Hằng năm vào ngày 10 tháng 7 âm lịch, người làng tổ chức lễ giỗ Tổ nghề để tri ân tiền nhân. Năm 2019, nghề gốm Thanh Hà được đưa vào danh mục di sản văn hóa phi vật thể quốc gia.";
 
 /* ============ MINH HỌA SVG ĐÚNG BẢNG MÀU THƯƠNG HIỆU ============ */
 function brandEmblemSVG(){
@@ -1262,6 +1323,148 @@ const save=()=>store.set('state',S);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const dirName=k=>DIR[k];
 
+/* ============ AVATAR · ÂM THANH · PHÁO HOA (lấy từ index 4) ============ */
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const shade=(h,p)=>{const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*(1+p))));return '#'+[n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
+const AV=[{n:'Mầm',c:'#98E0FF',a:'sprout'},{n:'Mèo Gốm',c:'#FFC2D4',a:'cat'},{n:'Thỏ Đất',c:'#D9CCFF',a:'bunny'},{n:'Vua Gốm',c:'#FFE08A',a:'crown'},
+          {n:'Bác Học',c:'#B7F0D6',a:'glasses'},{n:'Nơ Hồng',c:'#FFC9A8',a:'bow'},{n:'Hoa Nhỏ',c:'#A9C2FF',a:'flower'},{n:'Nón Lá',c:'#F7E3B0',a:'non'}];
+function avatar(i,size){
+  const a=AV[((i||0)%AV.length+AV.length)%AV.length],c=a.c,d=shade(c,-.14),ink='#0B1F52';let back='',front='',extra='';
+  switch(a.a){
+    case 'sprout':front='<path d="M50 34V18" stroke="#2E9E5B" stroke-width="3.4" stroke-linecap="round"/><path d="M50 21C41 8 28 11 30 20 38 25 46 25 50 21Z" fill="#3BC27A"/><path d="M50 18C59 3 73 7 71 17 63 22 55 22 50 18Z" fill="#52D68E"/>';break;
+    case 'cat':back='<path d="M25 46L22 14 47 34Z" fill="'+c+'"/><path d="M75 46L78 14 53 34Z" fill="'+c+'"/><path d="M28 36L27 24 38 33Z" fill="#FF8FB1"/><path d="M72 36L73 24 62 33Z" fill="#FF8FB1"/>';
+      extra='<path d="M20 70H32M21 77L32 73M80 70H68M79 77L68 73" stroke="'+ink+'" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>';break;
+    case 'bunny':back='<g transform="rotate(-10 36 34)"><ellipse cx="36" cy="18" rx="8" ry="20" fill="'+c+'"/><ellipse cx="36" cy="20" rx="4" ry="13" fill="#FF8FB1"/></g><g transform="rotate(10 64 34)"><ellipse cx="64" cy="18" rx="8" ry="20" fill="'+c+'"/><ellipse cx="64" cy="20" rx="4" ry="13" fill="#FF8FB1"/></g>';break;
+    case 'crown':front='<path d="M32 38L30 16 41 26 50 10 59 26 70 16 68 38Z" fill="#FFC83D" stroke="#E0A100" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="30" r="3" fill="#FF7A9C"/><circle cx="38" cy="32" r="2.2" fill="#2FCB9B"/><circle cx="62" cy="32" r="2.2" fill="#175CDD"/>';break;
+    case 'glasses':extra='<circle cx="39" cy="66" r="9.5" fill="#fff" fill-opacity=".35" stroke="'+ink+'" stroke-width="2.4"/><circle cx="61" cy="66" r="9.5" fill="#fff" fill-opacity=".35" stroke="'+ink+'" stroke-width="2.4"/><path d="M48.5 66H51.5" stroke="'+ink+'" stroke-width="2.4"/>';break;
+    case 'bow':front='<path d="M26 34L9 23V45Z" fill="#FF7A9C"/><path d="M26 34L43 23V45Z" fill="#FF7A9C"/><circle cx="26" cy="34" r="5" fill="#E5527A"/>';break;
+    case 'flower':{let p='';for(let k=0;k<5;k++){const t=k*72*Math.PI/180;p+='<circle cx="'+(68+Math.sin(t)*8).toFixed(1)+'" cy="'+(30-Math.cos(t)*8).toFixed(1)+'" r="6" fill="#FF7A9C"/>'}front=p+'<circle cx="68" cy="30" r="5" fill="#FFC83D"/>';break}
+    case 'non':front='<path d="M50 3L90 40Q50 50 10 40Z" fill="#F6DC9A" stroke="#D9B45A" stroke-width="1.8" stroke-linejoin="round"/><path d="M50 3L33 45M50 3V47M50 3L67 45" stroke="#D9B45A" stroke-width="1.2" fill="none"/><path d="M22 42Q24 58 32 64M78 42Q76 58 68 64" stroke="#FF7A9C" stroke-width="2.4" fill="none" stroke-linecap="round"/>';break;
+  }
+  return '<svg class="avs" width="'+size+'" height="'+Math.round(size*1.1)+'" viewBox="0 0 100 110" role="img" aria-label="'+esc(a.n)+'">'
+   +'<ellipse cx="50" cy="104" rx="28" ry="4" fill="#0B1F52" opacity=".12"/>'+back
+   +'<path d="M23 40C6 56 10 96 50 98 90 96 94 56 77 40Z" fill="'+c+'"/>'
+   +'<path d="M24 58C20 68 22 80 28 88" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".55"/>'
+   +'<ellipse cx="50" cy="40" rx="29" ry="9" fill="'+d+'"/><ellipse cx="50" cy="40" rx="23" ry="5.5" fill="#0B1F52" opacity=".2"/>'
+   +'<g class="eyes"><circle cx="39" cy="66" r="4.8" fill="'+ink+'"/><circle cx="61" cy="66" r="4.8" fill="'+ink+'"/><circle cx="40.6" cy="64.3" r="1.5" fill="#fff"/><circle cx="62.6" cy="64.3" r="1.5" fill="#fff"/></g>'
+   +'<ellipse cx="29" cy="75" rx="5.5" ry="3.4" fill="#FF8FB1" opacity=".7"/><ellipse cx="71" cy="75" rx="5.5" ry="3.4" fill="#FF8FB1" opacity=".7"/>'
+   +'<path d="M43 75Q50 83 57 75" fill="none" stroke="'+ink+'" stroke-width="2.6" stroke-linecap="round"/>'+extra+front+'</svg>';
+}
+
+/* ---- âm thanh (WebAudio, không cần file) ---- */
+const SFX=(()=>{let ctx=null,on=store.get('snd',true);
+  function init(){if(!on)return;if(ctx===null){try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){ctx=false}}if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})}
+  function tone(f,t0,d,type,v){const t=ctx.currentTime+t0,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.03)}
+  const lib={
+    tap:()=>tone(520,0,.07,'sine',.06),
+    pick:()=>{tone(660,0,.09,'triangle',.1);tone(880,.07,.12,'triangle',.08)},
+    send:()=>{tone(523,0,.1,'triangle',.1);tone(784,.09,.18,'triangle',.1)},
+    oops:()=>{tone(330,0,.15,'sine',.08);tone(262,.12,.2,'sine',.08)},
+    win:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.09,.24,'triangle',.1)),
+    boom:()=>{const n=ctx.sampleRate*.5|0,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);
+      const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const g=ctx.createGain();g.gain.value=.3;s.connect(f);f.connect(g);g.connect(ctx.destination);s.start()}
+  };
+  return{init,get on(){return on},play(n){if(!on)return;init();if(!ctx)return;try{lib[n]&&lib[n]()}catch(e){}},toggle(){on=!on;store.set('snd',on);if(on)init();return on}}
+})();
+
+/* ---- pháo hoa và confetti (canvas) ---- */
+const FX=(()=>{
+  const cvs=document.createElement('canvas');cvs.id='fx';cvs.setAttribute('aria-hidden','true');document.body.appendChild(cvs);
+  const g=cvs.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)');let W=0,H=0,P=[],R=[],raf=0,last=0,timers=[];
+  const COL=['#FF7A9C','#FFC83D','#2FCB9B','#175CDD','#6FD0FF','#8F6BFF','#FF9A62'],rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[(Math.random()*a.length)|0];
+  function size(){const r=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cvs.width=W*r;cvs.height=H*r;g.setTransform(r,0,0,r,0,0)}
+  size();addEventListener('resize',size);
+  const add=p=>{if(P.length<700)P.push(p)};
+  function kick(){if(!raf){last=0;raf=requestAnimationFrame(frame)}}
+  function confetti(x,y,n,o){o=o||{};n=RM.matches?Math.ceil(n/4):n;const base=o.ang==null?-Math.PI/2:o.ang,sp=o.spread==null?Math.PI*1.2:o.spread;
+    for(let i=0;i<n;i++){const a=base+rnd(-sp/2,sp/2),v=rnd(4,11),r=Math.random();
+      add({k:r<.25?'star':r<.6?'rect':'dot',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.22,d:.985,r:rnd(3,6),rot:rnd(0,6.28),vr:rnd(-.3,.3),c:pick(COL),life:rnd(70,120),age:0})}
+    kick()}
+  function explode(x,y,style){const c1=pick(COL),c2=pick(COL),n=style==='heart'?46:64;
+    for(let i=0;i<n;i++){let vx,vy;
+      if(style==='heart'){const t=i/n*Math.PI*2;vx=16*Math.pow(Math.sin(t),3)*.28;vy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.28}
+      else if(style==='ring'){const a=i/n*Math.PI*2;vx=Math.cos(a)*4.4;vy=Math.sin(a)*4.4}
+      else{const a=rnd(0,6.283),v=rnd(1.2,5.6);vx=Math.cos(a)*v;vy=Math.sin(a)*v}
+      add({k:'spark',x,y,px:x,py:y,vx,vy,g:.055,d:.975,r:2.4,c:i%3?c1:c2,life:rnd(55,85),age:0})}
+    SFX.play('boom');kick()}
+  const rocket=(tx,ty,style)=>{R.push({sx:tx+rnd(-40,40),sy:H+10,tx,ty,age:0,dur:rnd(38,52),style});kick()};
+  function star(r){g.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?r*.45:r;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill()}
+  function frame(t){
+    const dt=last?Math.min(3,(t-last)/16.67):1;last=t;g.clearRect(0,0,W,H);
+    for(let i=R.length-1;i>=0;i--){const r=R[i];r.age+=dt;const k=Math.min(1,r.age/r.dur),e=1-Math.pow(1-k,2);r.x=r.sx+(r.tx-r.sx)*e;r.y=r.sy+(r.ty-r.sy)*e;
+      add({k:'spark',x:r.x,y:r.y,px:r.x,py:r.y,vx:rnd(-.3,.3),vy:rnd(.5,1.2),g:.02,d:.95,r:2,c:'#FFC83D',life:14,age:0});if(k>=1){explode(r.tx,r.ty,r.style);R.splice(i,1)}}
+    for(let i=P.length-1;i>=0;i--){const p=P[i];p.age+=dt;if(p.age>p.life){P.splice(i,1);continue}
+      const dr=Math.pow(p.d,dt);p.vx*=dr;p.vy=p.vy*dr+p.g*dt;const a=1-p.age/p.life;
+      if(p.k==='spark'){p.px=p.x;p.py=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;g.globalAlpha=Math.max(0,a);g.strokeStyle=p.c;g.lineWidth=p.r;g.lineCap='round';g.beginPath();g.moveTo(p.px,p.py);g.lineTo(p.x,p.y);g.stroke()}
+      else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;g.globalAlpha=a>.25?1:a*4;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.rot);
+        if(p.k==='rect')g.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2);else if(p.k==='dot'){g.beginPath();g.arc(0,0,p.r*.8,0,6.283);g.fill()}else star(p.r*1.6);g.restore()}}
+    g.globalAlpha=1;
+    if(P.length||R.length)raf=requestAnimationFrame(frame);else{raf=0;g.clearRect(0,0,W,H)}
+  }
+  function clear(){timers.forEach(clearTimeout);timers=[];P=[];R=[];g.clearRect(0,0,W,H)}
+  function celebrate(){confetti(W/2,H*.32,70,{spread:Math.PI*2});timers.push(setTimeout(()=>{confetti(0,H*.75,30,{ang:-.9,spread:.7});confetti(W,H*.75,30,{ang:-2.24,spread:.7})},180))}
+  function show(){timers.forEach(clearTimeout);timers=[];const n=RM.matches?2:8;
+    timers.push(setTimeout(()=>{confetti(0,H*.85,45,{ang:-.95,spread:.8});confetti(W,H*.85,45,{ang:-2.19,spread:.8})},100));
+    for(let i=0;i<n;i++)timers.push(setTimeout(()=>rocket(rnd(.12,.88)*W,rnd(.14,.5)*H,pick(['peony','peony','ring','heart'])),250+i*520))}
+  const pop=(x,y)=>{explode(x,y,pick(['peony','ring','heart']));confetti(x,y,14,{spread:Math.PI*2})};
+  return{confetti,explode,rocket,celebrate,show,clear,pop}
+})();
+function floatPlus(r){const e=document.createElement('div');e.className='plus';e.textContent='+'+CONFIG.POINT+' ⭐';e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top-10)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)}
+
+/* ---- danh hiệu của bé sau mỗi chặng ---- */
+const FINAL_RANK='Nhà khám phá nhí làng gốm';
+function footHTML(txt){return '<span class="fav">'+avatar(S.avatar||0,24)+'</span><span>'+esc(txt)+'</span>'}
+function showFinalRank(){
+  const box=$('st-rank');
+  $('st-rank-ic').textContent='🏆';
+  $('st-rank-lbl').textContent='Chúc mừng '+S.nick+'! Danh hiệu cao nhất của con';
+  $('st-rank-t').textContent=FINAL_RANK;
+  $('st-rank-d').textContent='Con đã đi qua đủ bốn chặng của làng gốm Thanh Hà.';
+  box.style.display='flex';
+  box.classList.remove('new');void box.offsetWidth;box.classList.add('new');
+}
+
+/* ---- nút loa + hiệu ứng chạm ---- */
+function refreshSnd(){document.querySelectorAll('.snd').forEach(b=>{b.textContent=SFX.on?'🔊':'🔇';b.setAttribute('aria-label',SFX.on?'Tắt âm thanh':'Bật âm thanh')})}
+document.addEventListener('click',e=>{const b=e.target.closest('.snd');if(b){SFX.toggle();refreshSnd();SFX.play('pick')}});
+document.addEventListener('pointerdown',e=>{
+  if(SFX.on)SFX.init();
+  const b=e.target.closest('button');
+  if(b&&!b.disabled&&!b.classList.contains('snd'))SFX.play('tap');
+  if(window.__fw&&!b)FX.pop(e.clientX,e.clientY);
+},{passive:true});
+
+/* ---- màn chọn avatar (bắt buộc) rồi đặt biệt danh ---- */
+const hasAv=()=>Number.isInteger(S.avatar)&&S.avatar>=0&&S.avatar<AV.length;
+const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+let paintNick=()=>{};
+function buildNick(){
+  const g=$('avgrid'),inp=$('nick');
+  g.innerHTML=AV.map((a,i)=>'<button type="button" class="avt" data-i="'+i+'" aria-pressed="false" aria-label="'+esc(a.n)+'">'+avatar(i,46)+'<span>'+esc(a.n)+'</span></button>').join('');
+  paintNick=(popBig)=>{
+    const ok=hasAv(),v=inp.value.trim();
+    [...g.children].forEach(b=>{const on=ok&&+b.dataset.i===S.avatar;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    const big=$('nick-av');
+    if(ok){big.innerHTML=avatar(S.avatar,96);if(popBig){big.classList.remove('hop');void big.offsetWidth;big.classList.add('hop')}}
+    else big.innerHTML='<span class="ph">?</span>';
+    inp.disabled=!ok;
+    inp.placeholder=ok?'Ví dụ: Gốm Nhỏ, Sóc Con...':'Chọn bạn gốm trước nhé';
+    $('av-hint').className='av-hint';
+    $('av-hint').textContent=ok?'Bạn gốm của con là '+AV[S.avatar].n+'!':'Chọn một bạn gốm trước khi đặt biệt danh nhé!';
+    $('nick-say').textContent=!ok?'Chào bạn nhỏ! Hãy chọn một bạn gốm đồng hành nhé.':v?'Chào '+v+'! Mình đi thôi!':'Mình là '+AV[S.avatar].n+'! Con đặt biệt danh cho mình nhé.';
+  };
+  g.onclick=e=>{
+    const b=e.target.closest('.avt');if(!b)return;
+    const r=b.getBoundingClientRect();
+    S.avatar=+b.dataset.i;save();
+    SFX.play('pick');vib(12);
+    paintNick(true);
+    FX.confetti(r.left+r.width/2,r.top+r.height/2,16,{spread:Math.PI*2});
+  };
+  inp.addEventListener('input',()=>paintNick(false));
+  paintNick(false);
+}
+
 function renderArt(box,key,src,overlay){
   const ov=overlay||'';
   const fallback=stageArtSVG(key);
@@ -1337,6 +1540,7 @@ function closeCard(){
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
   scrollTo(0,0);
+  if(id!=='story'){window.__fw=false;FX.clear()}
   if(id!=='scan')stopCam();
   if(id!=='cv')stopCvCam();
 }
@@ -1353,7 +1557,7 @@ function info(h,p,after){
 function goHome(){
   const total=4,pct=Math.round((S.done/total)*100);
   $('home-nick').textContent=S.nick;
-  $('home-avatar').textContent=(S.nick[0]||'B').toUpperCase();
+  $('home-avatar').innerHTML=avatar(S.avatar||0,24);
   $('home-pct').textContent=pct+'%';
   $('home-bar').style.width=pct+'%';
   $('home-prog').textContent='Đã hoàn thành '+S.done+'/'+total+' chặng';
@@ -1556,16 +1760,17 @@ function renderQ(){
     `<button type="button" class="opt" data-k="${o.k}"><i>${'ABCD'[i]}</i><span>${esc(o.t)}</span><span class="chk">${checkSVG}</span></button>`
   ).join('');
   [...$('q-opts').children].forEach(b=>b.onclick=()=>{
-    cur.sel=b.dataset.k;
+    cur.sel=b.dataset.k;SFX.play('pick');vib(12);
     [...$('q-opts').children].forEach(x=>x.classList.toggle('sel',x===b));
     $('q-send').disabled=false;
   });
   $('q-send').textContent='Gửi lựa chọn';
   $('q-send').disabled=true;
+  $('q-opts').style.pointerEvents='';
   show('q');
 }
 
-$('q-send').onclick=()=>{
+function sendPick(){
   if(!cur||!cur.sel)return;
   const {n,k}=cur;
   cur.picks.push(cur.sel);
@@ -1575,6 +1780,14 @@ $('q-send').onclick=()=>{
   const op=cur.qs[k].opts.find(o=>o.k===cur.sel)||{};
   track('choice',{chang:n,cau:k+1,lua_chon:cur.sel,huong:dirName(cur.sel),ma_phuong_an:op.id||'',ma_muc:op.c||'',vi_tri:'ABCD'[(cur.order||[]).indexOf(cur.sel)]||''});
   if(k+1<cur.qs.length){cur.k++;renderQ()}else finishChang();
+}
+let sending=false;
+$('q-send').onclick=()=>{
+  if(!cur||!cur.sel||sending)return;
+  sending=true;$('q-opts').style.pointerEvents='none';
+  const r=$('q-send').getBoundingClientRect();
+  FX.confetti(r.left+r.width/2,r.top,28,{spread:Math.PI*.9});floatPlus(r);SFX.play('send');vib(15);
+  setTimeout(()=>{sending=false;sendPick()},380);
 };
 
 /* ============ MÀN 5: ĐANG XỬ LÝ -> STORY CARD NGẮN ============ */
@@ -1704,7 +1917,8 @@ function showStory(n,review,viaScan){
   $('st-h').textContent=injectNicknameInTitle(c.title,S.nick,false);
   $('st-body').innerHTML=renderParagraphs(c.body);
   $('st-extra').innerHTML='';
-  $('st-foot').textContent='Story Card của '+S.nick;
+  $('st-foot').innerHTML=footHTML('Story Card của '+S.nick);
+  $('st-rank').style.display='none';
   $('st-mode-tag').textContent=c.gemini?'AI kể chuyện':'Làng gốm Thanh Hà';
   $('st-saved').style.display='inline-flex';
   $('st-sec').style.display='none';
@@ -1718,13 +1932,14 @@ function showStory(n,review,viaScan){
     $('st-next').onclick=()=>{closeCard();goHome()};
   }
   show('story');
+  if(!review){FX.celebrate();SFX.play('win');vib([20,40,20])}   // xong chặng: tung bông + nhạc chúc mừng
 }
 
 /* ============ MÀN 7: HOÀN THÀNH (3.1), STORY CARD TỔNG (3.2) & HỒ SƠ (3.3) ============ */
 function showComplete(){
   $('celeb-art').innerHTML=stageArtSVG('total');
+  $('celeb-av').innerHTML=avatar(S.avatar||0,84);
   $('celeb-h').textContent=S.nick+' đã hoàn thành toàn bộ mô hình Làng gốm Thanh Hà!';
-  $('celeb-chips').innerHTML=[1,2,3,4].map(n=>`<span class="pill mint">✓ ${esc(DATA[n].name)}</span>`).join('');
   $('celeb-go').onclick=()=>{track('cta_click',{chang:'complete',nut:'xem_story_tong'});showTotal()};
   show('complete');
 }
@@ -1757,8 +1972,11 @@ function renderTotalCard(p){
     <div style="margin-top:14px;font-size:12px;font-weight:700;color:var(--deep)">Bốn chặng con đã đi qua</div>
     <div class="st-four-grid">
       ${[1,2,3,4].map(n=>`<div class="st-mini"><small>Chặng ${n}</small><b>${esc(DATA[n].name)}</b></div>`).join('')}
-    </div>`;
-  $('st-foot').textContent='Story Card tổng của '+S.nick;
+    </div>
+    <button class="fwbtn" id="fw-again" type="button">🎆 Bắn pháo hoa nữa</button>`;
+  $('fw-again').onclick=()=>{FX.show();SFX.play('win')};
+  $('st-foot').innerHTML=footHTML('Story Card tổng của '+S.nick);
+  showFinalRank();
   $('st-mode-tag').textContent=S.total.gemini?'AI tổng hợp':'Di sản Thanh Hà';
   $('st-saved').style.display='inline-flex';
   $('st-next').textContent='Xem hồ sơ khám phá';
@@ -1767,6 +1985,7 @@ function renderTotalCard(p){
   $('st-sec').textContent='Về trang chủ';
   $('st-sec').onclick=()=>{track('cta_click',{chang:'tong',nut:'ve_trang_chu'});closeCard();goHome()};
   show('story');
+  window.__fw=true;FX.show();SFX.play('win');vib([30,50,30,50,60]);   // xong tổng: pháo hoa
 }
 
 function showTotal(){
@@ -1791,7 +2010,7 @@ function showProfile(){
   const p=profile();
   if(p.empty)return info('Hồ sơ chưa sẵn sàng','Con hãy khám phá ít nhất một chặng để mở hồ sơ nhé!');
   const m=DIR_META[p.main];
-  $('prof-art').innerHTML=brandEmblemSVG();
+  $('prof-art').innerHTML=avatar(S.avatar||0,76);
   $('prof-badge').textContent=p.mixed?'Danh hiệu của bé: Nhà Khám phá Đa tài':'Danh hiệu của bé: '+m.badge;
   $('prof-title').textContent=S.nick+' · '+DIR[p.main];
   $('prof-desc').textContent=p.mixed
@@ -1808,11 +2027,13 @@ function showProfile(){
   show('profile');
 }
 
-/* ============ KIỂM TRA MÔ HÌNH BẰNG COMPUTER VISION (GIỮ NGUYÊN LOGIC) ============ */
-const CVC=CONFIG.CV, CV_SIM=/[?&]cv=sim/.test(location.search), CV_KQ=(new URLSearchParams(location.search).get('kq'))||'demo';
+/* ============ KIỂM TRA MÔ HÌNH BẰNG CAMERA — BẢN RÚT GỌN ============
+   Luồng: giới thiệu → mở camera → chụp → xác nhận ảnh → đọc thẻ.
+   Chỉ chặng có MODELS[n].ids khác rỗng (hiện là chặng 2) mới chạy; các chặng còn lại tự bỏ qua. */
+const CVC=CONFIG.CV;
 let cv=null,cvStream=null,cvUid=0;
 const SIMPOS=[[82,184],[175,148],[264,196]],SIMBASE=[48,236];
-function cvIds(n){const m=CVC.MODELS[n];if(m&&m.ids&&m.ids.length)return m.ids;return CV_SIM?[12,27,31]:null}
+function cvIds(n){const m=CVC.MODELS[n];return m&&m.ids&&m.ids.length?m.ids:null}
 function mkr(id,x,y,s){let g='<rect x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'" fill="#0B0B0B"/>';const c=s/5;
   for(let i=0;i<3;i++)for(let j=0;j<3;j++)if((id*31+i*7+j*13)%5<2)g+='<rect x="'+(x-s/2+c*(j+1))+'" y="'+(y-s/2+c*(i+1))+'" width="'+c+'" height="'+c+'" fill="#fff"/>';return g}
 function modelSVG(H,ids,o){o=o||{};const s=H/340,tx=(342-342*s)/2,ty=(H-340*s)/2,gid='g'+(++cvUid);
@@ -1823,59 +2044,7 @@ function modelSVG(H,ids,o){o=o||{};const s=H/340,tx=(342-342*s)/2,ty=(H-340*s)/2
    +(o.arrow?'<path d="M296 98c26 10 34 40 24 72" fill="none" stroke="#98E0FF" stroke-width="3" stroke-linecap="round"/><path d="M312 160l8 12 9-12" fill="none" stroke="#98E0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g></svg>'}
 const OKSVG='<svg viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-function cvGray(d){const n=d.length/4,g=new Uint8Array(n);for(let i=0;i<n;i++)g[i]=(d[4*i]*299+d[4*i+1]*587+d[4*i+2]*114)/1000;return g}
-function cvLapVar(g,w,h){let s=0,s2=0,c=0;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,v=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w];s+=v;s2+=v*v;c++}const m=s/c;return s2/c-m*m}
-function cvMean(g){let s=0;for(let i=0;i<g.length;i++)s+=g[i];return s/g.length}
-function cvAngle(c){return Math.atan2(c[1].y-c[0].y,c[1].x-c[0].x)*180/Math.PI}
-function cvMedian(a){const b=a.slice().sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2}
-function cvJudge(ids,shots,opt){
-  const res={};ids.forEach(id=>res[id]={id,flag:'missing'});
-  for(const sh of shots){
-    const pcs=sh.markers.filter(m=>ids.includes(m.id));if(!pcs.length)continue;
-    const base=opt.baseId!=null?sh.markers.find(m=>m.id===opt.baseId):null;
-    const canRot=opt.checkRotation&&(base||pcs.length>=3),ref=base?base.ang:cvMedian(pcs.map(m=>m.ang));
-    const wrong=new Set();
-    if(opt.checkOrder&&sh.goc===1&&pcs.length>=2){
-      const ux=Math.cos(ref*Math.PI/180),uy=Math.sin(ref*Math.PI/180);
-      const act=pcs.slice().sort((a,b)=>(a.cx*ux+a.cy*uy)-(b.cx*ux+b.cy*uy)).map(m=>m.id),exp=ids.filter(id=>pcs.some(m=>m.id===id));
-      act.forEach((id,i)=>{if(id!==exp[i])wrong.add(id)});
-    }
-    for(const m of pcs){
-      const dev=Math.abs(((m.ang-ref+540)%360)-180),bad=(canRot&&dev>opt.tol)||wrong.has(m.id),f=bad?'maybe':'ok',r=res[m.id];
-      if(r.flag==='missing'||(r.flag==='maybe'&&f==='ok'))r.flag=f;
-    }
-  }
-  const rows=ids.map(id=>res[id]);return{rows,ok:rows.filter(r=>r.flag==='ok').length,missing:rows.filter(r=>r.flag==='missing'),maybe:rows.filter(r=>r.flag==='maybe')};
-}
-const cvOpt=()=>({baseId:(CVC.MODELS[cv.n]||{}).baseId==null?null:CVC.MODELS[cv.n].baseId,checkRotation:CVC.CHECK_ROTATION,tol:CVC.ROT_TOL,checkOrder:CVC.CHECK_ORDER});
-
-let cvDet=null;
-function cvAnalyze(cnv){
-  const w=cnv.width,h=cnv.height,sc=Math.min(1,320/Math.max(w,h)),sw=Math.max(8,Math.round(w*sc)),sh=Math.max(8,Math.round(h*sc));
-  const sm=document.createElement('canvas');sm.width=sw;sm.height=sh;const sx=sm.getContext('2d',{willReadFrequently:true});sx.drawImage(cnv,0,0,sw,sh);
-  const g=cvGray(sx.getImageData(0,0,sw,sh).data),bright=cvMean(g),sharp=cvLapVar(g,sw,sh),reasons=[];
-  if(bright<CVC.BRIGHT_MIN)reasons.push('dark');if(bright>CVC.BRIGHT_MAX)reasons.push('bright');if(sharp<CVC.BLUR_MIN)reasons.push('blur');
-  let markers=[];
-  if(!reasons.length){
-    if(!window.AR){reasons.push('lib')}
-    else{try{cvDet=cvDet||new AR.Detector({dictionaryName:CVC.DICT});
-      markers=cvDet.detect(cnv.getContext('2d').getImageData(0,0,w,h)).map(m=>({id:m.id,corners:m.corners,ang:cvAngle(m.corners),cx:m.corners.reduce((a,p)=>a+p.x,0)/4,cy:m.corners.reduce((a,p)=>a+p.y,0)/4}));
-      if(!markers.length)reasons.push('nomarker')}catch(e){reasons.push('lib')}}
-  }
-  return{ok:!reasons.length,reasons,markers,bright:Math.round(bright),sharp:Math.round(sharp),w,h,img:cnv.toDataURL('image/jpeg',.7)};
-}
-const SIMS={
-  demo:[{fail:['dark','blur']},{found:[0,1]},{found:[0,1]},{found:[0,1,2]}],
-  full:[{found:[0,1,2]}],hint:[{found:[0,1,2],rot:{2:90}}],more:[{found:[0,1]},{found:[0,1]},{found:[0,1,2]}],fail:[{fail:['dark','blur','nomarker']}]
-};
-function cvSimShot(){
-  const list=SIMS[CV_KQ]||SIMS.demo,o=list[Math.min(cv.simI++,list.length-1)];
-  if(o.fail)return{ok:false,reasons:o.fail,markers:[],img:null,w:342,h:340};
-  return{ok:true,reasons:[],img:null,w:342,h:340,markers:o.found.map(i=>({id:cv.ids[i],cx:SIMPOS[i][0],cy:SIMPOS[i][1],ang:(o.rot&&o.rot[i])||0,corners:[]}))};
-}
 const $cv=id=>$(id);
-const REASON={dark:'Ánh sáng hơi tối, thử bật thêm đèn',bright:'Ánh sáng hơi chói, thử tránh ánh nắng hắt vào mô hình',blur:'Ảnh bị mờ, giữ yên tay khi chụp',nomarker:'Chưa thấy rõ dấu định vị trên mảnh',lib:'Chưa tải được bộ nhận diện. Con kiểm tra mạng rồi thử lại nhé'};
-const GOC={1:'Góc 1/2 · Chụp chính diện',2:'Góc 2/2 · Chụp chéo từ bên trái',3:'Góc 3 · Chụp thêm từ bên phải'};
 function cvReset(h){const b=$cv('cvbox');b.style.height=h+'px';b.style.aspectRatio='auto';$cv('cvvid').style.display='none';$cv('cvimg').style.display='none';$cv('cvov').innerHTML='';
   ['cv-head','cv-card','cv-info','cv-note'].forEach(i=>$cv(i).style.display='none');['cv-link','cv-shutter','cv-btn'].forEach(i=>$cv(i).style.display='none');$cv('cv-btn').disabled=false}
 function setBox(html){$cv('cvov').innerHTML=html}
@@ -1886,7 +2055,7 @@ function lnk(txt,fn){const l=$cv('cv-link');l.textContent=txt;l.onclick=fn;l.sty
 const brackets=c=>'<i class="br tl '+c+'"></i><i class="br tr '+c+'"></i><i class="br bl '+c+'"></i><i class="br brr '+c+'"></i>';
 function cvStart(n,done){
   const ids=cvIds(n);if(!CVC.ENABLED||!ids)return done();
-  cv={n,ids,goc:1,shots:[],done,simI:0,t0:Date.now()};track('cv_start',{chang:n});$cv('cv-pill').textContent='Chặng '+n;
+  cv={n,ids,done,shot:null};track('cv_start',{chang:n});$cv('cv-pill').textContent='Chặng '+n;
   $cv('cv-back').onclick=()=>cvFinish('back');cvIntro();
 }
 function cvFinish(how){
@@ -1894,110 +2063,59 @@ function cvFinish(how){
   if(how!=='xong'){track('cv_skip',{chang:c.n,o:how})}
   c.done();
 }
+function cvBox(){const b=$cv('cvbox');b.style.aspectRatio='1/1';b.style.height='auto';b.style.display=''}
 function cvIntro(){
   cvReset(164);art(modelSVG(164,cv.ids));$cv('cvbox').style.display='';
-  sec('cv-head','<div class="cvh2">Kiểm tra mô hình vừa lắp</div><div class="cvp">Dùng camera để đối chiếu các mảnh có dấu định vị với thiết kế chuẩn của chặng '+cv.n+'.</div>');
-  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Cách thực hiện</b></div><div class="cvrow first"><i class="n">1</i><span>Chụp mô hình từ 2 góc theo gợi ý</span></div><div class="cvrow"><i class="n">2</i><span>Hệ thống đối chiếu các mảnh có dấu</span></div><div class="cvrow"><i class="n">3</i><span>Xem mảnh nào khớp và gợi ý điều chỉnh</span></div>');
+  sec('cv-head','<div class="cvh2">Chụp mô hình vừa lắp</div><div class="cvp">Chụp một tấm ảnh mô hình chặng '+cv.n+' để lưu lại thành quả của con.</div>');
+  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Cách thực hiện</b></div><div class="cvrow first"><i class="n">1</i><span>Mở camera</span></div><div class="cvrow"><i class="n">2</i><span>Đặt cả mô hình vào khung rồi chụp</span></div><div class="cvrow"><i class="n">3</i><span>Xem ảnh và xác nhận</span></div>');
   sec('cv-info','<b>Bước này là tùy chọn, có thể bỏ qua.</b>Kết quả không ảnh hưởng việc mở thẻ đọc.');
-  lnk('Bỏ qua, tiếp tục đọc thẻ',()=>cvFinish('intro'));btn('Bắt đầu chụp',()=>cvCamera(1));show('cv');
+  lnk('Bỏ qua, tiếp tục đọc thẻ',()=>cvFinish('intro'));btn('Mở camera',()=>cvCamera());show('cv');
 }
 async function startCvCam(){
-  if(CV_SIM)return true;if(cvStream)return true;
+  if(cvStream)return true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NoMedia'};
   cvStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
   const v=$cv('cvvid');v.srcObject=cvStream;await v.play();return true;
 }
 function stopCvCam(){if(cvStream){cvStream.getTracks().forEach(t=>t.stop());cvStream=null}const v=$cv('cvvid');if(v)v.srcObject=null}
-async function cvCamera(goc,errMsg){
-  cv.goc=goc;cvReset(340);$cv('cvbox').style.aspectRatio='1/1';$cv('cvbox').style.height='auto';
-  const lead=goc>1?'Chụp thêm một góc để thấy rõ tất cả các mảnh. ':'';
-  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Cho phép dùng camera</b></div><div class="cvtxt">'+lead+'Dùng camera điện thoại để chụp mô hình sau khi lắp xong chặng. Chụp 2 góc là đủ.</div>'+(errMsg?'<div class="cverr">'+esc(errMsg)+'</div>':''));
-  show('cv');
-  if(CV_SIM){art(modelSVG(340,cv.ids));}
-  setBox($cv('cvov').innerHTML+'<div class="ovpill">'+GOC[goc]+'</div>'+brackets('')+'<div class="ovpill bot">Đặt cả mô hình vào trong khung</div>');
-  $cv('cv-shutter').style.display='';lnk('Bỏ qua bước này',()=>cvFinish('camera'));$cv('cv-btn').style.display='none';
-  try{await startCvCam();if(!CV_SIM)$cv('cvvid').style.display='block'}
-  catch(e){$cv('cv-card').innerHTML='<div class="cvh"><i class="ic"></i><b>Cho phép dùng camera</b></div><div class="cvtxt">Con cần bấm “Cho phép” để dùng camera.</div><div class="cverr">'+((e&&e.name==='NotAllowedError')?'Chưa có quyền dùng camera. Bấm “Thử lại” và chọn Cho phép nhé.':'Chưa bật được camera trên thiết bị này.')+'</div>';
-    $cv('cv-shutter').style.display='none';btn('Thử lại',()=>cvCamera(goc))}
+async function cvCamera(){
+  cvReset(340);cvBox();
+  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Chụp mô hình</b></div><div class="cvtxt">Đặt cả mô hình vào trong khung rồi chạm nút tròn để chụp.</div>');
+  setBox('<div class="ovpill">Chụp chính diện</div>'+brackets('')+'<div class="ovpill bot">Đặt cả mô hình vào trong khung</div>');
+  $cv('cv-shutter').style.display='';lnk('Bỏ qua bước này',()=>cvFinish('camera'));show('cv');
+  try{await startCvCam();$cv('cvvid').style.display='block'}
+  catch(e){
+    $cv('cv-card').innerHTML='<div class="cvh"><i class="ic"></i><b>Cho phép dùng camera</b></div><div class="cvtxt">Con cần bấm “Cho phép” để dùng camera.</div><div class="cverr">'+((e&&e.name==='NotAllowedError')?'Chưa có quyền dùng camera. Bấm “Thử lại” và chọn Cho phép nhé.':'Chưa bật được camera trên thiết bị này.')+'</div>';
+    $cv('cv-shutter').style.display='none';btn('Thử lại',()=>cvCamera());
+  }
 }
 $('cv-shot').onclick=()=>{
-  if(!cv)return;let shot;
-  if(CV_SIM)shot=cvSimShot();
-  else{const v=$cv('cvvid');if(!v.videoWidth)return;const sc=Math.min(1,CVC.MAX_SIDE/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);shot=cvAnalyze(c)}
-  shot.goc=cv.goc;track('cv_photo',{chang:cv.n,goc:cv.goc,dat:shot.ok,ly_do:shot.reasons.join('|'),sang:shot.bright,net:shot.sharp,so_dau:shot.markers.length});
-  shot.ok?cvScan(shot):cvFail(shot);
+  if(!cv)return;const v=$cv('cvvid');if(!v.videoWidth)return;
+  const sc=Math.min(1,CVC.MAX_SIDE/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');
+  c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);
+  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  cv.shot=c.toDataURL('image/jpeg',.7);stopCvCam();SFX.play('pick');vib(12);cvConfirm();
 };
-function showPhoto(shot,dim){
-  const im=$cv('cvimg');if(shot.img){im.src=shot.img;im.style.display='block';im.style.filter=dim?'brightness(.9)':'none'}else{im.style.display='none';art(modelSVG(340,cv.ids))}
+function cvConfirm(){
+  cvReset(340);cvBox();
+  const im=$cv('cvimg');im.src=cv.shot;im.style.display='block';
+  setBox('<div class="ovpill light">Ảnh vừa chụp</div>'+brackets('lt'));
+  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Con xem lại ảnh nhé</b></div><div class="cvtxt">Thấy rõ cả mô hình chưa? Nếu ảnh bị mờ hoặc thiếu mảnh, hãy chụp lại.</div>');
+  lnk('Chụp lại',()=>cvCamera());btn('Xác nhận ảnh',()=>cvDone());show('cv');
 }
-function cvFail(shot){
-  cvReset(340);$cv('cvbox').style.aspectRatio='1/1';$cv('cvbox').style.height='auto';showPhoto(shot,true);
-  setBox($cv('cvov').innerHTML+'<div class="ovpill light">'+GOC[cv.goc].split(' · ')[0]+' · Ảnh chưa đạt</div><div class="dashframe"></div>');
-  const list=shot.reasons.length?shot.reasons:['nomarker'];
-  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Ảnh chưa đủ rõ</b></div>'+list.map((r,i)=>'<div class="cvrow'+(i?'':' first')+'"><i class="warn">!</i><span>'+REASON[r]+'</span></div>').join(''));
-  sec('cv-note','Hệ thống chưa đưa ra kết luận về mô hình.');btn('Chụp lại',()=>cvCamera(cv.goc));show('cv');
-}
-function overlayMarkers(shot){
-  const b=$cv('cvbox'),W=b.clientWidth,H=b.clientHeight;let h='';
-  const sc=Math.max(W/shot.w,H/shot.h),ox=(W-shot.w*sc)/2,oy=(H-shot.h*sc)/2,baseId=(CVC.MODELS[cv.n]||{}).baseId;
-  shot.markers.forEach(m=>{
-    let x0,y0,x1,y1;
-    if(m.corners&&m.corners.length){const xs=m.corners.map(p=>p.x),ys=m.corners.map(p=>p.y);x0=Math.min(...xs);x1=Math.max(...xs);y0=Math.min(...ys);y1=Math.max(...ys)}
-    else{const s=m.id===cv.ids[1]?40:34;x0=m.cx-s/2;x1=m.cx+s/2;y0=m.cy-s/2;y1=m.cy+s/2}
-    const k=m.corners&&m.corners.length?sc:W/342,px=m.corners&&m.corners.length?ox:0,py=m.corners&&m.corners.length?oy:0;
-    const lab=cv.ids.includes(m.id)?'ID '+m.id:(m.id===baseId?'ID góc':null);if(!lab)return;
-    h+='<div class="mk" style="left:'+(x0*k+px-3)+'px;top:'+(y0*k+py-3)+'px;width:'+((x1-x0)*k+6)+'px;height:'+((y1-y0)*k+6)+'px"></div><div class="mkl" style="left:'+(x0*k+px)+'px;top:'+(y0*k+py-4)+'px">'+lab+'</div>';
-  });return h;
-}
-function cvScan(shot){
-  cvReset(340);$cv('cvbox').style.aspectRatio='1/1';$cv('cvbox').style.height='auto';showPhoto(shot,false);show('cv');
-  setBox($cv('cvov').innerHTML+'<div class="ovpill">Đang phân tích ảnh '+(cv.goc===3?'3':cv.goc+'/2')+'</div>'+brackets('lt')+'<div class="scanline"></div>'+overlayMarkers(shot));
-  const steps=['Kiểm tra độ sáng và độ nét ảnh','Nhận diện dấu định vị trên các mảnh','Đối chiếu với thiết kế chuẩn của chặng'];
-  const draw=st=>sec('cv-card','<div class="cvh"><i class="ic"></i><b>Hệ thống đang kiểm tra</b></div>'+steps.map((s,i)=>'<div class="cvrow'+(i?'':' first')+(st[i]==='run'?' run':st[i]==='todo'?' todo':'')+'"><i class="sc '+st[i]+'">'+(st[i]==='done'?OKSVG.replace('<svg','<svg width="12" height="12"'):'')+'</i>'+(st[i]==='run'?'<b>'+s+'</b>':'<span>'+s+'</span>')+'</div>').join('')+'<div class="cvnote" style="margin:6px 0 0">Vui lòng giữ yên điện thoại trong giây lát.</div>');
-  draw(['done','run','todo']);btn('Đang kiểm tra...',null,true);
-  const me=cv;setTimeout(()=>{if(cv!==me)return;draw(['done','done','run']);setTimeout(()=>{if(cv!==me)return;draw(['done','done','done']);setTimeout(()=>{if(cv===me)cvAfter(shot)},350)},1000)},1300);
-}
-function cvAfter(shot){
-  cv.shots.push(shot);const v=cvJudge(cv.ids,cv.shots,cvOpt());
-  if(!v.missing.length||cv.goc>=3)return cvResult();
-  if(cv.goc===1)return cvCamera(2);
-  cvNeedMore(v);
-}
-function cvNeedMore(v){
-  cvReset(340);$cv('cvbox').style.aspectRatio='1/1';$cv('cvbox').style.height='auto';art(modelSVG(340,cv.ids,{arrow:true}));
-  setBox($cv('cvov').innerHTML+'<div class="ovpill">'+GOC[3]+'</div>'+brackets(''));
-  const row=(r,i)=>{const k=cv.ids.indexOf(r.id)+1;return '<div class="cvrow'+(i?'':' first')+'"><span>Mảnh số '+k+' · ID '+r.id+'</span><b class="st" style="color:var(--blue2)">Chưa thấy rõ <i class="warn">!</i></b></div>'};
-  const ks=v.missing.map(r=>cv.ids.indexOf(r.id)+1).join(', ');
-  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Cần chụp thêm một góc</b></div><div class="cvtxt">Chưa đủ hình ảnh hợp lệ để kiểm tra mảnh số '+ks+'.</div>'+v.missing.map(row).join(''));
-  sec('cv-note','Hệ thống chưa đưa ra kết luận về mô hình này.');lnk('Bỏ qua, tiếp tục đọc thẻ',()=>cvFinish('need_more'));btn('Chụp thêm góc 3',()=>cvCamera(3));show('cv');
-}
-function cvResult(){
-  const v=cvJudge(cv.ids,cv.shots,cvOpt()),tot=cv.ids.length,all=v.ok===tot;
-  S.cv=S.cv||{};S.cv[cv.n]={khop:v.ok,tong:tot,t:Date.now()};save();
-  track('cv_result',{chang:cv.n,khop:v.ok,tong:tot,chi_tiet:v.rows.map(r=>r.id+':'+r.flag).join(','),so_anh:cv.shots.length,giay:Math.round((Date.now()-cv.t0)/1000)});
-  const best=cv.shots.filter(s=>s.img).sort((a,b)=>b.markers.length-a.markers.length)[0];
-  cvReset(150);const bx=$cv('cvbox');bx.style.aspectRatio='auto';bx.style.height='150px';
-  if(best){const im=$cv('cvimg');im.src=best.img;im.style.display='block'}else art(modelSVG(150,cv.ids));
-  const row=(r,i)=>{const k=cv.ids.indexOf(r.id)+1,st=r.flag==='ok'?'Đã khớp <i class="okc">'+OKSVG+'</i>':r.flag==='maybe'?'Có thể chưa khớp':'Chưa thấy rõ <i class="warn">!</i>';
-    return '<div class="cvrow'+(i?'':' first')+(r.flag==='ok'?'':' hl')+'"><span style="color:var(--muted)">Mảnh số '+k+' · ID '+r.id+'</span><b class="st">'+st+'</b></div>'};
-  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Kết quả kiểm tra</b></div><div class="cvcnt"><span>Mảnh được kiểm tra đã khớp</span><b>'+(all?v.ok+'/'+tot:'')+'</b></div><div class="pbar"><i style="width:'+(v.ok/tot*100)+'%"></i></div>'+v.rows.map(row).join(''));
-  const retry=()=>{cv.shots=[];cvCamera(1)};
-  if(all){
-    sec('cv-info','<b>Mô hình chặng '+cv.n+' trông khá ổn!</b>Các mảnh có dấu định vị đều khớp với thiết kế. Con có thể sang bước đọc thẻ tiếp theo.<small>Chỉ kiểm tra các mảnh có gắn dấu định vị.</small>');
-    lnk('Chụp lại để kiểm tra',retry);btn('Tiếp tục đọc thẻ',()=>cvFinish('xong'));
-  }else{
-    const w=v.maybe[0]||v.missing[0],k=cv.ids.indexOf(w.id)+1;
-    sec('cv-info','<span class="gy">Gợi ý</span><b>Kiểm tra lại mảnh số '+k+'</b>'+(w.flag==='maybe'?'Mảnh này có thể đặt sai vị trí hoặc sai hướng. Thử xoay mảnh cho mặt có dấu hướng ra ngoài, rồi chụp lại nhé.':'Mình chưa thấy rõ dấu định vị trên mảnh này. Thử chụp ở chỗ sáng hơn và đưa cả mô hình vào khung nhé.'));
-    lnk('Bỏ qua, tiếp tục đọc thẻ',()=>cvFinish('result'));btn('Chụp lại để kiểm tra',retry);
-  }
-  show('cv');
+function cvDone(){
+  if(!cv)return;
+  S.cv=S.cv||{};S.cv[cv.n]={xong:true,t:Date.now()};save();
+  track('cv_photo',{chang:cv.n,xac_nhan:true});
+  SFX.play('send');cvFinish('xong');
 }
 
 /* ============ KHỞI ĐỘNG & DEV TOOLS (?dev=1) ============ */
-$('nick-art').innerHTML=stageArtSVG('total');
+buildNick();refreshSnd();
 $('nick-go').onclick=()=>{
+  if(!hasAv()){shake($('avgrid'));$('av-hint').className='av-hint err';SFX.play('oops');return}
   const v=$('nick').value.trim();
-  if(!v){$('nick').focus();return}
+  if(!v){const i=$('nick');i.focus();shake(i);SFX.play('oops');return}
   S.nick=v;save();boot();
 };
 $('nick').addEventListener('keydown',e=>{if(e.key==='Enter')$('nick-go').click()});
@@ -2009,7 +2127,7 @@ function updateDevLedger(){
 
 function boot(){
   const n=parseInt(new URLSearchParams(location.search).get('chang'),10);
-  if(!S.nick){show('nick');return}
+  if(!S.nick||!hasAv()){$('nick').value=S.nick||'';paintNick(false);show('nick');return}
   goHome();
   if(n>=1&&n<=4){history.replaceState(null,'',location.pathname);handleScan(n,'link')}
 }
