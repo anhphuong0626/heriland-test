@@ -1350,7 +1350,7 @@ body.has-dev{padding-bottom:108px}
 <script>
 /* ============ CẤU HÌNH — chỉnh ở đây ============ */
 const CONFIG={
-  EXEC_URL:"",              // Dán link Apps Script /exec của Khoa. Để trống = chạy offline bằng nội dung dự phòng
+  EXEC_URL:"https://script.google.com/macros/s/AKfycbym7vBE_OYxa2KNWcq5BMXsNYRK--nL-IefqBQenAlWBykd9huUWxb_lEG7_qX4YBTE/exec",              // Dán link Apps Script /exec của Khoa. Để trống = chạy offline bằng nội dung dự phòng
   USE_LOCAL_IMAGES:false,   // Bật true khi đã đặt các ảnh C1_Q1.png, C1_Anh.png, Tong_Anh.png vào thư mục images/
   BO:"lang-gom-thanh-ha",
   Q_PER_CHANG:2,            // MV-10: mỗi chặng 2 câu (8 lượt chọn)
@@ -1359,7 +1359,10 @@ const CONFIG={
   MIXED_GAP:0.3,            // Hỗn hợp khi 10*(S1-S2) < 3*T
   IDLE_MAX_MS:120000,       // Ngưỡng không tương tác 120s
   MIN_WAIT_MS:1500,         // Thời gian tối thiểu màn Đang xử lý để bé nhìn đủ 3 bước
-  GEMINI_TIMEOUT_MS:20000,
+  GEMINI_TIMEOUT_MS:20000,  // Timeout cho các lệnh ghi sổ
+  STORY_TIMEOUT_MS:45000,   // Timeout riêng cho taoThe: server có thể gọi Gemini tối đa SO_LAN_TOI_DA lần (có nghỉ giữa lần)
+  MA_BO:"K01",              // maBo gửi cho Api.gs (cùng giá trị với ghiSuKien). Phải khớp cột maBo trong kho nội dung
+  ACTION_STORY:"taoThe",    // Tên action của doPost trỏ tới taoThe(yc). XÁC NHẬN lại với Api.gs của Khoa
   CV:{                      // Kiểm tra mô hình bằng camera (bản rút gọn: mở camera → chụp → xác nhận). Chỉ chặng 2 chạy
     ENABLED:true,
     MODELS:{                // ids rỗng = chặng đó tự bỏ qua bước kiểm tra
@@ -1644,20 +1647,41 @@ function injectNicknameInTitle(rawTitle,nick,isTotal){
 /* ============ SỰ KIỆN -> SỔ (MV-12) ============ */
 let queue=store.get('queue',[]);
 let ledgerLog=store.get('ledger_log',[]);
-async function post(payload){
+async function post(payload,timeoutMs){
   if(!CONFIG.EXEC_URL)return false;
   const ctl=new AbortController();
-  const t=setTimeout(()=>ctl.abort(),CONFIG.GEMINI_TIMEOUT_MS);
+  const t=setTimeout(()=>ctl.abort(),timeoutMs||CONFIG.GEMINI_TIMEOUT_MS);
   try{
     const r=await fetch(CONFIG.EXEC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal});
     return await r.json();
   }catch(e){return null}
   finally{clearTimeout(t)}
 }
+/* Chuyển một dòng sự kiện của app sang đúng định dạng ghiSuKien của Api.gs (Khoa). Trả null nếu loại sự kiện không nằm trong sổ. */
+const SERVER_EVENTS=['scan','card_open','card_close','choice','total_open','consent_change','cta_click'];
+function toServerEvent(r){
+  if(!SERVER_EVENTS.includes(r.event)||r.event==='consent_change')return null;
+  const clean=v=>String(v==null?'':v).replace(/[^\p{L}\p{N} _=:.,-]/gu,'').trim();
+  const skip=['t','session','nick','bo','event','chang','loai','lua_chon'];
+  const detail=Object.keys(r).filter(k=>!skip.includes(k)&&r[k]!==''&&r[k]!=null)
+    .map(k=>clean(k)+'='+clean(r[k]).replace(/,/g,'+')).join(',').slice(0,100);
+  const isTotal=r.loai==='tong'||r.chang==='tong';
+  const out={action:'ghiSuKien',maPhien:r.session,bietDanh:r.nick,maBo:CONFIG.MA_BO,loaiSuKien:r.event,chiTiet:detail};
+  if(isTotal)out.loaiThe='tong';
+  else{
+    const n=Number(r.chang);
+    if(n>=1&&n<=4){out.chang=n;if(r.event==='card_open'||r.event==='card_close')out.loaiThe='chang'+n}
+  }
+  if(r.event==='choice')out.luaChon=r.lua_chon;
+  return out;
+}
 async function flush(){
   while(queue.length&&CONFIG.EXEC_URL&&navigator.onLine){
-    const r=await post({action:'event',...queue[0]});
-    if(!r)break;
+    const payload=toServerEvent(queue[0]);
+    if(!payload){queue.shift();store.set('queue',queue);continue}   // loại sự kiện sổ không nhận: giữ ở nhật ký cục bộ
+    const r=await post(payload);
+    if(!r)break;                                                      // mất mạng hoặc quá giờ: giữ lại thử sau
+    if(!r.ok)console.warn('[ghiSuKien] server từ chối',r.loi,payload); // lỗi dữ liệu: bỏ dòng này để không chặn hàng đợi
     queue.shift();store.set('queue',queue);
   }
 }
@@ -2040,26 +2064,23 @@ function finishChang(){
   closeCard();
   S.emph=S.emph||{};S.emph[n]={main:emp.main,hint:emp.hint,muc:emp.muc};save();
 
-  let pendingPromise=getStory({
-    type:'chang',chang:n,emphasis:emp.main,hint:emp.hint,muc:emp.muc,
-    trang_thai:emp.stable?(emp.mixed?'on_dinh_hon_hop':'on_dinh'):'dang_hinh_thanh',
-    choices:picks
-  });
+  const req={type:'chang',chang:n,emphasis:emp.main,hint:emp.hint,muc:emp.muc};
+  let pendingPromise=getStory(req);
 
   const startWaiting=()=>{
     $('wait-pill').textContent='Chặng '+n+'/4';
     runProcessingAnimation(
       'Đang chọn và biên tập câu chuyện…',
-      ()=>{const p=pendingPromise;pendingPromise=getStory({type:'chang',chang:n,emphasis:emp.main,hint:emp.hint,muc:emp.muc,trang_thai:emp.stable?(emp.mixed?'on_dinh_hon_hop':'on_dinh'):'dang_hinh_thanh',choices:picks});return p},
+      ()=>{const p=pendingPromise;pendingPromise=getStory(req);return p},
       (res)=>{
         const fb=DATA[n].story[emp.main]||DATA[n].story.X;
         S.stories[n]={
           ax:emp.main,tag:DIR[emp.main],
           title:injectNicknameInTitle(res.title||fb.title,S.nick,false),
-          body:res.body,gemini:true
+          body:res.body,challenge:res.challenge,gemini:res.gemini
         };
         S.done=n;save();
-        track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:false});
+        track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:!res.gemini,nguon:res.nguon,lan_thu:res.lanThu});
         showStory(n,false);
       },
       ()=>{
@@ -2067,10 +2088,10 @@ function finishChang(){
         S.stories[n]={
           ax:emp.main,tag:fb.tag,
           title:injectNicknameInTitle(fb.title,S.nick,false),
-          body:fb.body,gemini:false
+          body:fb.body,challenge:'',gemini:false
         };
         S.done=n;save();
-        track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:true});
+        track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:true,nguon:'client_offline'});
         showStory(n,false);
       }
     );
@@ -2078,11 +2099,33 @@ function finishChang(){
   cvStart(n,startWaiting);
 }
 
-/* Gọi Gemini qua Apps Script /exec (KHÔNG gửi tên thật hay biệt danh cho Gemini) */
+/* Gọi taoThe(yc) của Gemini.gs qua Apps Script /exec.
+   KHÔNG gửi tên thật hay biệt danh (backend cũng bỏ qua bietDanh). Biệt danh được chèn vào tiêu đề ở client.
+   Mã hướng: app dùng A/B/C/D, backend dùng CN/QT/LS/KT.
+   Trả về {title, body, challenge, nguon, lanThu, gemini} hoặc null nếu lỗi mạng/timeout/server từ chối.
+   gemini=false khi nguon==='du_phong' (nội dung dự phòng do nhóm viết, server đã ghi nhật ký). */
+const HUONG_SV={A:'CN',B:'QT',C:'LS',D:'KT'};
 async function getStory(req){
   if(!CONFIG.EXEC_URL)return null;
-  const r=await post({action:'story',session:S.session,bo:CONFIG.BO,...req});
-  return r&&r.ok&&r.body?r:null;
+  const tong=req.type==='tong';
+  const yc={action:CONFIG.ACTION_STORY,maBo:CONFIG.MA_BO,maPhien:S.session,loai:tong?'tong':'ngan',huongNhan:HUONG_SV[req.emphasis]};
+  if(!tong)yc.chang=req.chang;
+  const nhac=tong?req.second:req.hint;
+  if(nhac)yc.huongNhac=HUONG_SV[nhac];
+  if(req.muc&&req.muc.length)yc.maMuc=req.muc;
+  const r=await post(yc,CONFIG.STORY_TIMEOUT_MS);
+  if(!r||!r.ok){if(r)console.warn('[taoThe] server từ chối',r.loi||r.ma||r,yc);return null}
+  const root=r.the?r:(r.data||r.ketQua||r);
+  const the=root.the;
+  if(!the||!the.story)return null;
+  const nguon=root.nguon||'gemini';
+  return {title:the.title||'',body:the.story,challenge:the.challenge||'',nguon:nguon,lanThu:root.lanThu||0,gemini:nguon!=='du_phong'};
+}
+
+/* Câu hỏi mở (challenge) do backend trả kèm story */
+function challengeHTML(q){
+  if(!q)return '';
+  return `<div style="margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(23,92,221,.07)"><div style="font-size:12px;font-weight:700;color:var(--deep)">Câu hỏi cho con</div><p style="margin:6px 0 0">${esc(q)}</p></div>`;
 }
 
 /* ============ MÀN 6: HIỂN THỊ STORY CARD (2.5 & 3.2) ============ */
@@ -2101,7 +2144,7 @@ function showStory(n,review,viaScan){
   $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(c.tag)}</span><span class="chip stage">${esc(DATA[n].name)}</span>`;
   $('st-h').textContent=injectNicknameInTitle(c.title,S.nick,false);
   $('st-body').innerHTML=renderParagraphs(c.body);
-  $('st-extra').innerHTML='';
+  $('st-extra').innerHTML=challengeHTML(c.challenge);
   $('st-foot').innerHTML=footHTML('Story Card của '+S.nick);
   $('st-mode-tag').textContent=c.gemini?'AI kể chuyện':'Làng gốm Thanh Hà';
   $('st-saved').style.display='inline-flex';
@@ -2159,7 +2202,7 @@ function renderTotalCard(p){
     <div class="st-four-grid">
       ${[1,2,3,4].map(n=>`<div class="st-mini"><small>Chặng ${n}</small><b>${esc(DATA[n].name)}</b></div>`).join('')}
     </div>
-`;
+`+challengeHTML(S.total.challenge);
   $('st-foot').innerHTML=footHTML('Story Card tổng của '+S.nick);
   $('st-mode-tag').textContent=S.total.gemini?'AI tổng hợp':'Di sản Thanh Hà';
   $('st-saved').style.display='none';
@@ -2176,13 +2219,13 @@ function showTotal(){
   $('wait-pill').textContent='Tổng kết';
   runProcessingAnimation(
     'Đang viết Story Card tổng cho con…',
-    ()=>getStory({type:'tong',emphasis:p.main,second:p.second,mixed:p.mixed,muc:tongMuc(),scores:S.scores,choices:S.choices}),
+    ()=>getStory({type:'tong',emphasis:p.main,second:p.second,muc:tongMuc()}),
     (res)=>{
-      S.total={tag:DIR[p.main],title:injectNicknameInTitle(res.title,S.nick,true),body:res.body,muc:tongMuc(),gemini:true};
+      S.total={tag:DIR[p.main],title:injectNicknameInTitle(res.title,S.nick,true),body:res.body,challenge:res.challenge,muc:tongMuc(),gemini:res.gemini,nguon:res.nguon};
       save();renderTotalCard(p);
     },
     ()=>{
-      S.total={tag:DIR[p.main],title:injectNicknameInTitle('',S.nick,true),body:TOTAL_FALLBACK(),muc:tongMuc(),gemini:false};
+      S.total={tag:DIR[p.main],title:injectNicknameInTitle('',S.nick,true),body:TOTAL_FALLBACK(),challenge:'',muc:tongMuc(),gemini:false,nguon:'client_offline'};
       save();renderTotalCard(p);
     }
   );
