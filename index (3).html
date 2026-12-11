@@ -1668,6 +1668,7 @@ function renderArt(box,key,src,overlay){
 }
 
 /* Chèn biệt danh của bé vào tiêu đề Story Card ở phía client (sau khi Gemini trả nội dung) */
+const isGenericTitle=t=>/^câu chuyện của (chặng \d|cả hành trình)\s*$/i.test((t||'').trim());
 function injectNicknameInTitle(rawTitle,nick,isTotal){
   const cleanTitle=(rawTitle||'').trim();
   const cleanNick=(nick||'Bé').trim();
@@ -2111,7 +2112,7 @@ function finishChang(){
         const fb=DATA[n].story[emp.main]||DATA[n].story.X;
         S.stories[n]={
           ax:emp.main,tag:DIR[emp.main],
-          title:injectNicknameInTitle(res.title||fb.title,S.nick,false),
+          title:injectNicknameInTitle(isGenericTitle(res.title)?fb.title:(res.title||fb.title),S.nick,false),
           body:res.body,challenge:res.challenge,gemini:res.gemini
         };
         S.done=n;save();
