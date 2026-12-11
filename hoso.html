@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeriLand · Hồ sơ khám phá (bản thử nghiệm)</title>
+<style>
+  body { margin: 0; padding: 20px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #fff; color: #1f2937; }
+  @media (prefers-color-scheme: dark) { body { background: #111827; color: #e5e7eb; } input, button.tim { background: #1f2937; color: #e5e7eb; border-color: #374151; } }
+  h1 { font-size: 18px; margin: 0 0 4px; } .nho { color: #6b7280; font-size: 13px; margin: 0 0 14px; }
+  form { display: flex; gap: 8px; margin-bottom: 16px; max-width: 520px; }
+  input { flex: 1; padding: 8px 10px; font: inherit; border: 1px solid #d1d5db; border-radius: 8px; }
+  button.tim { white-space: nowrap; padding: 8px 16px; font: inherit; border: 1px solid #d1d5db; border-radius: 8px; cursor: pointer; background: #fff; }
+</style></head><body>
+<h1>Hồ sơ khám phá</h1>
+<p class="nho">Bản thử nghiệm: dữ liệu đọc từ sổ sự kiện, chưa có xác thực người dùng. Nhập biệt danh của bé để xem.</p>
+<form id="f"><input id="bd" placeholder="Biệt danh, ví dụ An" maxlength="20" autocomplete="off"><button class="tim" type="submit">Xem hồ sơ</button></form>
+
+<!-- HoSoKhamPha.html (MV-14): khối "Hồ sơ khám phá" cho Dashboard. Dán vào trang chi tiết bộ, hoặc <?!= include('HoSoKhamPha'); ?>.
+     Cách dùng:  HoSoKhamPha.datUrl('https://script.google.com/macros/s/.../exec');   (chỉ cần khi trang KHÔNG do Apps Script phát ra, ví dụ GitHub Pages)
+     HoSoKhamPha.tai(document.getElementById('hskp'), 'BietDanh');   (gọi hành động layHoSoKhamPha)
+     Hoặc, nếu đã có dữ liệu từ layDuLieuDashboard:  HoSoKhamPha.ve(el, du.hoSoKhamPha);
+     Màu và chữ lấy từ biến CSS của Dashboard nếu có (--hk-...), nếu không dùng giá trị mặc định bên dưới. -->
+<style>
+  .hskp { --hk-chu: #1f2937; --hk-phu: #6b7280; --hk-nen: #f3f4f6; --hk-vien: #d1d5db; --hk-chinh: #2563eb; --hk-phu-mau: #93b4f0; --hk-khac: #d1d5db;
+          font-family: inherit; color: var(--hk-chu); max-width: 520px; }
+  @media (prefers-color-scheme: dark) { .hskp { --hk-chu: #e5e7eb; --hk-phu: #9ca3af; --hk-nen: #1f2937; --hk-vien: #374151; --hk-chinh: #60a5fa; --hk-phu-mau: #3b5f99; --hk-khac: #4b5563; } }
+  .hskp * { box-sizing: border-box; }
+  .hskp-tieude { font-weight: 600; margin: 0 0 8px; }
+  .hskp-chang { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .hskp-chang button { border: 1px solid var(--hk-vien); background: transparent; color: inherit; border-radius: 16px; padding: 4px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+  .hskp-chang button[aria-pressed="true"] { background: var(--hk-chinh); border-color: var(--hk-chinh); color: #fff; }
+  .hskp-chang button:disabled { opacity: .45; cursor: default; }
+  .hskp-nhan { display: inline-block; font-size: 13px; padding: 2px 10px; border-radius: 12px; background: var(--hk-nen); border: 1px solid var(--hk-vien); margin-bottom: 8px; }
+  .hskp-hang { display: grid; grid-template-columns: 112px 1fr 52px; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+  .hskp-hang .ten small { display: block; color: var(--hk-phu); font-size: 12px; }
+  .hskp-nen { height: 14px; background: var(--hk-nen); border-radius: 7px; overflow: hidden; }
+  .hskp-cot { height: 100%; background: var(--hk-khac); border-radius: 7px; transition: width .4s; min-width: 0; }
+  .hskp-hang.chinh .hskp-cot { background: var(--hk-chinh); }
+  .hskp-hang.phu .hskp-cot { background: var(--hk-phu-mau); }
+  .hskp-hang .so { text-align: right; font-variant-numeric: tabular-nums; }
+  .hskp-loinhan { margin: 10px 0 4px; font-size: 14px; line-height: 1.5; }
+  .hskp-ghichu { color: var(--hk-phu); font-size: 12px; margin: 0; }
+  .hskp-trong { color: var(--hk-phu); font-size: 14px; }
+</style>
+
+<section class="hskp" id="hskp" aria-label="Hồ sơ khám phá"></section>
+
+<script>
+var HoSoKhamPha = (function () {
+  var TEN = { CN: 'Con người', QT: 'Quy trình', LS: 'Lịch sử', KT: 'Kiến trúc và Không gian' };
+  var THU_TU = ['CN', 'QT', 'LS', 'KT'];
+  var NHAN = { dang_hinh_thanh: 'Đang hình thành', on_dinh: 'Ổn định', hon_hop: 'Hỗn hợp' };
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function vn(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
+
+  function ve(goc, du) {
+    goc.textContent = '';
+    goc.appendChild(el('p', 'hskp-tieude', 'Hồ sơ khám phá'));
+    var ds = (du && du.theoChang) || [];
+    if (!ds.length) { goc.appendChild(el('p', 'hskp-trong', 'Hồ sơ sẽ hiện sau khi con hoàn thành chặng đầu tiên.')); return; }
+
+    var thanh = el('div', 'hskp-chang'), vung = el('div');
+    thanh.setAttribute('role', 'group'); thanh.setAttribute('aria-label', 'Chọn chặng');
+    var nut = [];
+    for (var ch = 1; ch <= 4; ch++) (function (ch) {
+      var b = el('button', null, 'Chặng ' + ch); b.type = 'button';
+      var s = ds[ch - 1];
+      if (!s) b.disabled = true; else b.onclick = function () { chon(ch); };
+      nut.push(b); thanh.appendChild(b);
+    })(ch);
+    goc.appendChild(thanh); goc.appendChild(vung);
+    var ghi = el('p', 'hskp-ghichu', du.ghiChu || ''); 
+
+    function chon(ch) {
+      var s = ds[ch - 1]; vung.textContent = '';
+      nut.forEach(function (b, i) { b.setAttribute('aria-pressed', i === ch - 1 ? 'true' : 'false'); });
+      vung.appendChild(el('span', 'hskp-nhan', NHAN[s.trangThai] + ' · ' + s.soLuot + ' lượt chọn'));
+      var bang = el('div'); bang.setAttribute('role', 'img');
+      bang.setAttribute('aria-label', THU_TU.map(function (h) { return TEN[h] + ' ' + vn(s.phanTram[h]) + '%'; }).join(', '));
+      THU_TU.forEach(function (h) {
+        var vaiTro = h === s.nhanChinh ? 'chinh' : (h === s.nhanPhu ? 'phu' : '');
+        var hang = el('div', 'hskp-hang ' + vaiTro), ten = el('div', 'ten', TEN[h]);
+        if (vaiTro) ten.appendChild(el('small', null, (s.laTam ? 'đang nổi: ' : '') + (vaiTro === 'chinh' ? 'hướng chính' : 'hướng phụ')));
+        var nen = el('div', 'hskp-nen'), cot = el('div', 'hskp-cot'); cot.style.width = s.phanTram[h] + '%'; nen.appendChild(cot);
+        hang.appendChild(ten); hang.appendChild(nen); hang.appendChild(el('div', 'so', vn(s.phanTram[h]) + '%'));
+        bang.appendChild(hang);
+      });
+      vung.appendChild(bang);
+      vung.appendChild(el('p', 'hskp-loinhan', s.loiNhan));
+    }
+    chon(ds.length);
+    goc.appendChild(ghi);
+  }
+
+  var URL_APP = '';   // Dán địa chỉ web app (kết thúc bằng /exec) khi dùng ngoài Apps Script, ví dụ trên GitHub Pages
+
+  function tai(goc, bietDanh) {
+    var loi = function () { goc.textContent = 'Chưa tải được hồ sơ khám phá.'; };
+    var xong = function (r) { if (r && r.ok) ve(goc, r.hoSoKhamPha); else loi(); };
+    if (typeof google !== 'undefined' && google.script && google.script.run) {   // trang do Apps Script phát ra
+      google.script.run.withSuccessHandler(xong).withFailureHandler(loi).xuLyYeuCau({ action: 'layHoSoKhamPha', bietDanh: bietDanh });
+      return;
+    }
+    if (!URL_APP) { goc.textContent = 'Chưa cấu hình địa chỉ máy chủ (HoSoKhamPha.datUrl).'; return; }
+    fetch(URL_APP + '?action=layHoSoKhamPha&bietDanh=' + encodeURIComponent(bietDanh))   // GET đơn giản, không gây preflight
+      .then(function (r) { return r.json(); }).then(xong).catch(loi);
+  }
+  function datUrl(u) { URL_APP = String(u || ''); }
+  return { ve: ve, tai: tai, datUrl: datUrl };
+})();
+</script>
+
+
+<script>
+  HoSoKhamPha.datUrl('https://script.google.com/macros/s/AKfycbym7vBE_OYxa2KNWcq5BMXsNYRK--nL-IefqBQenAlWBykd9huUWxb_lEG7_qX4YBTE/exec');
+  var bdUrl = new URLSearchParams(location.search).get('bd');
+  function xem(bd) { if (bd) HoSoKhamPha.tai(document.getElementById('hskp'), bd); }
+  document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); xem(document.getElementById('bd').value.trim()); });
+  if (bdUrl) { document.getElementById('bd').value = bdUrl; xem(bdUrl); }
+</script>
+</body></html>
