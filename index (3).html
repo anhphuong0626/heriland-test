@@ -1502,7 +1502,18 @@ function avatar(i,size){
 
 /* ---- âm thanh (WebAudio, không cần file) ---- */
 const SFX=(()=>{let ctx=null,on=store.get('snd',true);
-  function init(){if(!on)return;if(ctx===null){try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){ctx=false}}if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{})}
+  let unlocked=false,silent=null;
+  /* Điện thoại chỉ cho phát âm sau cú chạm thật (touchend/click) -> mở khoá ở đó, và phát 1 đoạn câm để iOS không tắt tiếng theo công tắc im lặng */
+  function unlock(){
+    if(unlocked||!ctx)return;
+    try{const b=ctx.createBuffer(1,1,22050),sr=ctx.createBufferSource();sr.buffer=b;sr.connect(ctx.destination);sr.start(0)}catch(e){}
+    try{
+      if(!silent){silent=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=');silent.loop=true;silent.setAttribute('playsinline','');}
+      const pr=silent.play();if(pr&&pr.catch)pr.catch(()=>{});
+    }catch(e){}
+    if(ctx.state==='running')unlocked=true;
+  }
+  function init(){if(!on)return;if(ctx===null){try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){ctx=false}}if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{});unlock()}
   function tone(f,t0,d,type,v){const t=ctx.currentTime+t0,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.03)}
   const lib={
     tap:()=>tone(520,0,.07,'sine',.06),
@@ -1513,7 +1524,7 @@ const SFX=(()=>{let ctx=null,on=store.get('snd',true);
     boom:()=>{const n=ctx.sampleRate*.5|0,b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);
       const s=ctx.createBufferSource();s.buffer=b;const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const g=ctx.createGain();g.gain.value=.3;s.connect(f);f.connect(g);g.connect(ctx.destination);s.start()}
   };
-  return{init,get on(){return on},play(n){if(!on)return;init();if(!ctx)return;try{lib[n]&&lib[n]()}catch(e){}},toggle(){on=!on;store.set('snd',on);if(on)init();return on}}
+  return{init,get on(){return on},play(n){if(!on)return;init();if(!ctx)return;const go=()=>{try{lib[n]&&lib[n]()}catch(e){}};if(ctx.state==='running')go();else ctx.resume().then(go).catch(()=>{})},toggle(){on=!on;store.set('snd',on);if(on)init();return on}}
 })();
 
 /* ---- pháo hoa và confetti (canvas) ---- */
@@ -1567,6 +1578,7 @@ function footHTML(txt){return '<span class="fav">'+avatar(S.avatar||0,24)+'</spa
 /* ---- nút loa + hiệu ứng chạm ---- */
 function refreshSnd(){document.querySelectorAll('.snd').forEach(b=>{b.textContent=SFX.on?'🔊':'🔇';b.setAttribute('aria-label',SFX.on?'Tắt âm thanh':'Bật âm thanh')})}
 document.addEventListener('click',e=>{const b=e.target.closest('.snd');if(b){SFX.toggle();refreshSnd();SFX.play('pick')}});
+['touchend','click','pointerup'].forEach(ev=>document.addEventListener(ev,()=>{if(SFX.on)SFX.init()},{passive:true}));
 document.addEventListener('pointerdown',e=>{
   if(SFX.on)SFX.init();
   const b=e.target.closest('button');
