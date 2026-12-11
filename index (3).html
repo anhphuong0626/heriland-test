@@ -1043,6 +1043,29 @@ body.has-dev{padding-bottom:108px}
 .modal-box .btn,.modal-box .btn.ghost{height:46px;font-size:14px;margin-top:0}
 .btn.ghost:hover:not(:disabled),.btn.ghost:active:not(:disabled),.btn.ghost:focus{background:var(--white);color:var(--deep)}
 .btn.ghost:active:not(:disabled){background:var(--lav-soft)}
+
+/* ====== MV-10b: MÀN TRẠNG THÁI LỖI CỦA LUỒNG BÉ ====== */
+#s-err .top{justify-content:space-between}
+#s-err .top .brand{font-size:24px}
+#s-err .top .gap{width:40px;flex:none}
+.err-card{margin:auto 0;text-align:center}
+.err-art{position:relative;width:230px;height:230px;margin:0 auto 24px;display:grid;place-items:center}
+.err-art::before{content:"";position:absolute;inset:0;border-radius:50%;border:14px solid var(--sky);border-top-color:var(--lav);border-bottom-color:var(--lav)}
+.err-art::after{content:"";position:absolute;inset:34px;border-radius:50%;background:linear-gradient(160deg,var(--lav-soft),var(--lav));border:3px solid #fff;box-shadow:var(--shadow-md)}
+.err-art #err-av{position:relative;z-index:1;width:130px;height:140px;display:grid;place-items:end center}
+.err-badge{position:absolute;z-index:2;right:14px;bottom:18px;width:62px;height:62px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:var(--shadow-md);display:grid;place-items:center;animation:errBob 2.4s ease-in-out infinite}
+.err-badge svg{width:32px;height:32px}
+@keyframes errBob{50%{transform:translateY(-4px)}}
+.err-card h2{font-family:'Montserrat',system-ui,sans-serif;font-size:24px;font-weight:700;line-height:1.3;color:var(--deep);margin-bottom:8px;letter-spacing:0}
+.err-card .sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0 6px 22px}
+.err-note{background:#fff;border:1.5px solid #E7E3FB;border-radius:20px;padding:14px 16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:12px;text-align:left;font-size:13px;font-weight:700;color:var(--deep);line-height:1.4}
+.err-note .ni{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--sky-soft);border:1.5px solid var(--sky)}
+.err-note small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.err-note.steps{display:grid;gap:10px}
+#s-err .btn.ghost{margin-top:10px}
+.net-chip{display:none;align-items:center;gap:8px;background:var(--lav-soft);border:1.5px solid var(--lav);color:var(--deep);border-radius:14px;padding:8px 12px;font-size:12px;font-weight:700;margin-bottom:10px}
+.net-chip.on{display:flex}
+.net-chip svg{flex:none}
 </style>
 </head>
 <body>
@@ -1189,6 +1212,7 @@ body.has-dev{padding-bottom:108px}
       <span class="pill" id="q-pill">Câu 1/2</span>
     </div>
 
+    <div class="net-chip" id="q-net"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg><span>Mạng đang nghỉ · lựa chọn của con vẫn được giữ trên máy</span></div>
     <div class="q-steps" id="q-steps"></div>
     <div class="art-box" id="q-img" style="height:176px"></div>
     <div class="q-cap" id="q-cap"></div>
@@ -1332,6 +1356,27 @@ body.has-dev{padding-bottom:108px}
     </div>
     <div class="spacer"></div>
     <button class="btn" id="info-ok">Đã hiểu</button>
+    <div class="homebar"></div>
+  </section>
+
+  <!-- 8. MÀN TRẠNG THÁI LỖI CỦA LUỒNG BÉ (MV-10b): dùng chung khung, 5 trường hợp -->
+  <section class="screen" id="s-err">
+    <div class="top">
+      <button class="back" data-go="home" aria-label="Về trang chủ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0039A7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <span class="brand">HERILAND</span>
+      <span class="gap"></span>
+    </div>
+    <div class="err-card">
+      <div class="err-art"><div id="err-av"></div><span class="err-badge" id="err-badge"></span></div>
+      <h2 id="err-h"></h2>
+      <p class="sub" id="err-p"></p>
+      <div class="err-note" id="err-note"></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="err-main"></button>
+    <button class="btn ghost" id="err-sec"></button>
     <div class="homebar"></div>
   </section>
 </div>
@@ -1694,6 +1739,8 @@ async function post(payload,timeoutMs){
   finally{clearTimeout(t)}
 }
 /* Chuyển một dòng sự kiện của app sang đúng định dạng ghiSuKien của Api.gs (Khoa). Trả null nếu loại sự kiện không nằm trong sổ. */
+const DEV={fail:false,off:false};                       // công tắc giả lập lỗi (?dev=1)
+const isOffline=()=>DEV.off||!navigator.onLine;
 const SERVER_EVENTS=['scan','card_open','card_close','choice','total_open','consent_change','cta_click'];
 function toServerEvent(r){
   if(!SERVER_EVENTS.includes(r.event)||r.event==='consent_change')return null;
@@ -1712,7 +1759,7 @@ function toServerEvent(r){
   return out;
 }
 async function flush(){
-  while(queue.length&&CONFIG.EXEC_URL&&navigator.onLine){
+  while(queue.length&&CONFIG.EXEC_URL&&!isOffline()){
     const payload=toServerEvent(queue[0]);
     if(!payload){queue.shift();store.set('queue',queue);continue}   // loại sự kiện sổ không nhận: giữ ở nhật ký cục bộ
     const r=await post(payload);
@@ -1972,8 +2019,8 @@ function parseChang(text){
 /* ============ XỬ LÝ MỘT LẦN QUÉT (MV-10b) ============ */
 function handleScan(n,via){
   track('scan',{chang:n,via});
-  if(n<=S.done)return showStory(n,true,true); // Quét lại chặng đã xong: xem lại thẻ, không cộng điểm
-  if(n>S.done+1)return info('Con hãy làm chặng '+(S.done+1)+' trước nhé','Đi lần lượt từng chặng, con sẽ ghép được câu chuyện trọn vẹn hơn. Chặng '+(S.done+1)+' là “'+DATA[S.done+1].name+'”.',goHome);
+  if(n<=S.done)return errReplay(n);                 // trường hợp 3: quét lại chặng đã xong
+  if(n>S.done+1)return errOrder(n);                  // trường hợp 2: quét sai thứ tự
   startChang(n);
 }
 
@@ -1981,11 +2028,17 @@ function handleScan(n,via){
 let cur=null;
 function startChang(n){
   const qs=DATA[n].qs.slice(0,CONFIG.Q_PER_CHANG);
+  if(S.choices[n]&&S.choices[n].length>=qs.length&&!S.stories[n]){   // đã trả lời đủ nhưng chưa nhận thẻ: tạo thẻ tiếp, không cộng điểm lần hai
+    cur={n,qs,k:qs.length,picks:S.choices[n].slice(),sel:null};
+    return finishChang();
+  }
   const savedPicks=S.choices[n]&&S.choices[n].length<qs.length?S.choices[n].slice():[];
   cur={n,qs,k:savedPicks.length,picks:savedPicks,sel:null};
   openCard('chang',n);
   renderQ();
 }
+/* Chặng làm dở (trường hợp 5): đã có lựa chọn nhưng chưa nhận thẻ */
+function pendingChang(){const n=S.done+1;return n<=4&&S.choices[n]&&S.choices[n].length>0&&!S.stories[n]?n:0}
 function shuffle(a){
   const r=a.slice();
   for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}
@@ -2010,6 +2063,7 @@ function renderQ(){
     $('q-send').disabled=false;
   });
   $('q-send').textContent='Gửi lựa chọn';
+  $('q-net').classList.toggle('on',isOffline());
   $('q-send').disabled=true;
   $('q-opts').style.pointerEvents='';
   show('q');
@@ -2034,6 +2088,90 @@ $('q-send').onclick=()=>{
   FX.confetti(r.left+r.width/2,r.top,28,{spread:Math.PI*.9});floatPlus(r);SFX.play('send');vib(15);
   setTimeout(()=>{sending=false;sendPick()},380);
 };
+
+/* ============ MV-10b: 5 MÀN TRẠNG THÁI LỖI (khung chung #s-err) ============
+   Giọng văn: ngắn, thân thiện, không nói "lỗi". Mọi màn đều có nút quay lại (mũi tên góc trái → trang chủ) và ít nhất một nút đi tiếp. */
+const ERR_IC={
+  clock:'<svg viewBox="0 0 32 32" fill="none" stroke="#175CDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l4.5 3"/></svg>',
+  order:'<svg viewBox="0 0 32 32" fill="none" stroke="#175CDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 25V7M7 8h16l-3.5 5L23 18H7"/></svg>',
+  replay:'<svg viewBox="0 0 32 32" fill="none" stroke="#175CDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1M6 5v5h5"/><path d="M12.5 16.5l2.5 2.5 5-5.5"/></svg>',
+  wifi:'<svg viewBox="0 0 32 32" fill="none" stroke="#175CDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a18 18 0 0 1 26 0M7.5 16.8a12 12 0 0 1 17 0M12 21.4a6 6 0 0 1 8 0"/><path d="M5 5l22 22"/></svg>',
+  back:'<svg viewBox="0 0 32 32" fill="none" stroke="#175CDD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h14v22l-7-5-7 5z"/></svg>'
+};
+let errKind=null,errOnline=null,errTimer=null;
+function showErr(o){
+  clearTimeout(errTimer);
+  errKind=o.kind;errOnline=o.onOnline||null;
+  $('err-av').innerHTML=avatar(S.avatar||0,112);
+  $('err-badge').innerHTML=ERR_IC[o.icon];
+  $('err-h').textContent=o.h;
+  $('err-p').textContent=o.p;
+  const nt=$('err-note');
+  nt.className='err-note'+(o.steps?' steps':'');
+  nt.innerHTML=o.steps||`<span class="ni">${o.ni||''}</span><span>${o.note}${o.small?'<small>'+o.small+'</small>':''}</span>`;
+  const m=$('err-main'),sc=$('err-sec');
+  m.textContent=o.main[0];m.onclick=()=>{errKind=null;o.main[1]()};
+  sc.style.display=o.sec?'':'none';
+  if(o.sec){sc.textContent=o.sec[0];sc.onclick=()=>{errKind=null;o.sec[1]()}}
+  show('err');
+  if(o.auto)errTimer=setTimeout(()=>{if(errKind===o.kind){errKind=null;o.auto()}},o.autoMs||2600);
+}
+const NI_OK='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4" fill="none" stroke="#0039A7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NI_STAR='<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#0039A7"/></svg>';
+
+/* (1) Gemini chậm hoặc hết hạn mức: lần đầu cho Thử lại; thử lại vẫn lỗi → tự mở nội dung dự phòng */
+function errGemini(attempt,retry,fallback){
+  if(attempt<1)return showErr({kind:'gemini',icon:'clock',
+    h:'Câu chuyện đang đến hơi chậm',
+    p:'Mình cần thêm một chút xíu để viết Story Card cho '+S.nick+'. Con thử lại nhé!',
+    note:'Lựa chọn của con vẫn an toàn',ni:NI_OK,
+    main:['Thử lại',retry],sec:['Đọc ngay câu chuyện có sẵn',fallback]});
+  showErr({kind:'gemini2',icon:'clock',
+    h:'Mình mở câu chuyện có sẵn nhé!',
+    p:'Câu chuyện này vẫn dành riêng cho '+S.nick+' đó.',
+    note:'Đang mở Story Card…',ni:NI_STAR,
+    main:['Đọc câu chuyện',fallback],auto:fallback,autoMs:2600});
+}
+/* (2) Quét sai thứ tự chặng: không cộng điểm, chỉ nhắc */
+function errOrder(n){
+  const next=S.done+1;
+  showErr({kind:'order',icon:'order',
+    h:'Mình đi từng chặng một nhé!',
+    p:'Con hãy hoàn thành chặng '+next+' trước, rồi mới mở chặng '+n+' nha.',
+    note:'Chặng '+next+' · '+DATA[next].name,small:'Quét mã ở chặng này là được',ni:NI_STAR,
+    main:['Quét chặng '+next,()=>startScan()]});
+}
+/* (3) Quét lại chặng đã xong: xem lại thẻ, không cộng điểm lần hai */
+function errReplay(n){
+  showErr({kind:'replay',icon:'replay',
+    h:'Chặng này con đi rồi!',
+    p:'Con xem lại Story Card thoải mái nhé. Điểm của chặng này đã có rồi, nên mình không cộng thêm.',
+    note:'Chặng '+n+' · '+DATA[n].name,small:'✓ Hoàn thành',ni:NI_OK,
+    main:['Xem lại thẻ',()=>showStory(n,true,true)],sec:['Quét chặng khác',()=>startScan()]});
+}
+/* (4) Mất mạng giữa chừng: lựa chọn nằm sẵn trên máy (hàng đợi), có mạng lại thì tự gửi tiếp */
+function errOffline(retry,fallback){
+  const k=queue.length;
+  const resume=()=>{if(isOffline())return false;flush();retry();return true};
+  showErr({kind:'offline',icon:'wifi',
+    h:'Mạng đang nghỉ một chút',
+    p:'Đừng lo nhé, mọi lựa chọn của '+S.nick+' đang được giữ trên máy. Có mạng lại là mình đi tiếp.',
+    note:'Đã giữ trên máy'+(k?' · '+k+' mục chờ gửi':''),small:'Mình sẽ tự gửi khi có mạng',ni:NI_OK,
+    main:['Thử lại',()=>{if(!resume()){shake($('err-main'));SFX.play('oops')}else errKind=null}],
+    sec:['Đọc ngay câu chuyện có sẵn',fallback],onOnline:resume});
+}
+/* (5) Thoát giữa chừng rồi quay lại: giữ tiến độ, mời đi tiếp từ chỗ cũ */
+function errResume(n){
+  const qs=DATA[n].qs.slice(0,CONFIG.Q_PER_CHANG),done=(S.choices[n]||[]).length;
+  const steps='<div class="wstep done"><span class="wdot">✓</span><span>'+S.done+' chặng đã xong</span></div>'
+    +qs.map((_,i)=>'<div class="wstep '+(i<done?'done':i===done?'run':'')+'"><span class="wdot">'+(i<done?'✓':i===done?'':'•')+'</span><span>Chặng '+n+' · Câu '+(i+1)+'/'+qs.length+'</span></div>').join('');
+  showErr({kind:'resume',icon:'back',
+    h:'Chào mừng '+S.nick+' quay lại!',
+    p:'Mình đã giữ tiến độ của con ở chặng '+DATA[n].name+'. Đi tiếp từ chỗ cũ nhé!',
+    steps,main:['Tiếp tục chặng '+n,()=>startChang(n)]});
+}
+addEventListener('online',()=>{$('q-net').classList.remove('on');if(errKind==='offline'&&errOnline)errOnline()});
+addEventListener('offline',()=>{if($('s-q').classList.contains('on'))$('q-net').classList.add('on')});
 
 /* ============ MÀN 5: ĐANG XỬ LÝ -> STORY CARD NGẮN ============ */
 const ORDER=['A','B','C','D'];
@@ -2060,7 +2198,10 @@ function drawWaitSteps(states){
   }).join('');
 }
 
-async function runProcessingAnimation(titleText,fetcher,onSuccess,onFallback){
+async function runProcessingAnimation(titleText,fetcher,onSuccess,onFallback,attempt){
+  attempt=attempt||0;
+  const again=()=>runProcessingAnimation(titleText,fetcher,onSuccess,onFallback,attempt+1);
+  if(isOffline())return errOffline(()=>runProcessingAnimation(titleText,fetcher,onSuccess,onFallback,attempt),onFallback);  // trường hợp 4
   $('wait-h').textContent=titleText;
   $('wait-sub').textContent='Mình đang tạo Story Card riêng cho '+S.nick+', chờ một chút xíu nhé!';
   $('wait-emblem').innerHTML=avatar(S.avatar||0,112);
@@ -2071,25 +2212,15 @@ async function runProcessingAnimation(titleText,fetcher,onSuccess,onFallback){
   const t1=setTimeout(()=>drawWaitSteps(['done','done','run']),550);
   const [res]=await Promise.all([fetcher(),wait(CONFIG.MIN_WAIT_MS)]);
   clearTimeout(t1);
-  drawWaitSteps(['done','done','done']);
 
   if(res&&res.body){
+    drawWaitSteps(['done','done','done']);
     await wait(260);
     return onSuccess(res);
   }
-  // Nếu đã cấu hình EXEC_URL nhưng mạng/Gemini lỗi -> hiện lựa chọn thử lại hoặc dùng dự phòng (MV-10b case 1)
   if(CONFIG.EXEC_URL){
-    $('wait-err').style.display='block';
-    $('wait-err').innerHTML=`
-      <b>Kết nối tới Gemini hơi chậm</b>
-      <p>Con có thể bấm Thử lại hoặc mở ngay Story Card dự phòng để tiếp tục nhé.</p>
-      <div class="btn-row">
-        <button type="button" class="btn ghost" id="w-retry" style="margin-top:0">Thử lại</button>
-        <button type="button" class="btn" id="w-fb" style="height:48px;font-size:14px;box-shadow:none">Đọc ngay</button>
-      </div>`;
-    $('w-retry').onclick=()=>runProcessingAnimation(titleText,fetcher,onSuccess,onFallback);
-    $('w-fb').onclick=()=>onFallback();
-    return;
+    if(isOffline())return errOffline(()=>runProcessingAnimation(titleText,fetcher,onSuccess,onFallback,attempt),onFallback);  // mất mạng giữa chừng
+    return errGemini(attempt,again,onFallback);     // trường hợp 1: Gemini chậm / hết hạn mức
   }
   await wait(240);
   onFallback();
@@ -2142,7 +2273,7 @@ function finishChang(){
    gemini=false khi nguon==='du_phong' (nội dung dự phòng do nhóm viết, server đã ghi nhật ký). */
 const HUONG_SV={A:'CN',B:'QT',C:'LS',D:'KT'};
 async function getStory(req){
-  if(!CONFIG.EXEC_URL)return null;
+  if(!CONFIG.EXEC_URL||DEV.fail||isOffline())return null;
   const tong=req.type==='tong';
   const yc={action:CONFIG.ACTION_STORY,maBo:CONFIG.MA_BO,maPhien:S.session,loai:tong?'tong':'ngan',huongNhan:HUONG_SV[req.emphasis]};
   if(!tong)yc.chang=req.chang;
@@ -2393,6 +2524,7 @@ function boot(){
   if(!S.nick||!hasAv()){$('nick').value=S.nick||'';paintNick(false);show('nick');return}
   goHome();
   if(n>=1&&n<=4){history.replaceState(null,'',location.pathname);handleScan(n,'link')}
+  else if(pendingChang())errResume(pendingChang());   // trường hợp 5
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 
@@ -2402,12 +2534,25 @@ if(/[?&]dev=1/.test(location.search)){
   d.innerHTML='<b>DEV</b>'
     +[1,2,3,4].map(n=>'<button type="button" data-n="'+n+'">Quét chặng '+n+'</button>').join('')
     +'<button type="button" id="dev-log-btn">Xem sổ sự kiện</button>'
+    +'<button type="button" data-err="1">Lỗi 1 Gemini</button><button type="button" data-err="1b">Lỗi 1 (lần 2)</button><button type="button" data-err="2">Lỗi 2 Sai thứ tự</button><button type="button" data-err="3">Lỗi 3 Quét lại</button><button type="button" data-err="4">Lỗi 4 Mất mạng</button><button type="button" data-err="5">Lỗi 5 Quay lại</button>'
+    +'<button type="button" id="dev-fail">Giả lập Gemini lỗi: tắt</button><button type="button" id="dev-off">Giả lập mất mạng: tắt</button>'
     +'<button type="button" id="rs">Xóa tiến độ</button>'
     +'<pre class="ledger-box" id="dev-ledger"></pre>';
   updateDevLedger();
   d.onclick=e=>{
     const b=e.target;
     if(b.id==='rs'){localStorage.clear();location.href=location.pathname+'?dev=1'}
+    else if(b.id==='dev-fail'){DEV.fail=!DEV.fail;b.textContent='Giả lập Gemini lỗi: '+(DEV.fail?'BẬT':'tắt')}
+    else if(b.id==='dev-off'){DEV.off=!DEV.off;b.textContent='Giả lập mất mạng: '+(DEV.off?'BẬT':'tắt');if(!DEV.off){$('q-net').classList.remove('on');if(errKind==='offline'&&errOnline)errOnline();flush()}else if($('s-q').classList.contains('on'))$('q-net').classList.add('on')}
+    else if(b.dataset.err){
+      if(!S.nick){alert('Nhập biệt danh trước');return}
+      const e=b.dataset.err,nx=Math.min(S.done+1,4),nop=()=>goHome();
+      if(e==='1')errGemini(0,nop,nop);else if(e==='1b')errGemini(1,nop,nop);
+      else if(e==='2')errOrder(Math.min(nx+2,4)>nx?Math.min(nx+2,4):4);
+      else if(e==='3')errReplay(Math.max(S.done,1));
+      else if(e==='4')errOffline(nop,nop);
+      else if(e==='5'){const sv=S.choices[nx];S.choices[nx]=sv&&sv.length?sv:['A'];errResume(nx)}
+    }
     else if(b.id==='dev-log-btn'){$('dev-ledger').classList.toggle('on');updateDevLedger()}
     else if(b.dataset.n){
       if(!S.nick){alert('Nhập biệt danh trước');return}
