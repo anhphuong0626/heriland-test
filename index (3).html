@@ -1758,7 +1758,11 @@ function toServerEvent(r){
   if(r.event==='choice')out.luaChon=r.lua_chon;
   return out;
 }
+let flushing=false;   // chỉ một vòng flush chạy tại một thời điểm, nếu không hai vòng cùng gửi queue[0]
 async function flush(){
+  if(flushing)return;
+  flushing=true;
+  try{
   while(queue.length&&CONFIG.EXEC_URL&&!isOffline()){
     const payload=toServerEvent(queue[0]);
     if(!payload){queue.shift();store.set('queue',queue);continue}   // loại sự kiện sổ không nhận: giữ ở nhật ký cục bộ
@@ -1767,6 +1771,7 @@ async function flush(){
     if(!r.ok)console.warn('[ghiSuKien] server từ chối',r.loi,payload); // lỗi dữ liệu: bỏ dòng này để không chặn hàng đợi
     queue.shift();store.set('queue',queue);
   }
+  }finally{flushing=false}
 }
 /* event: scan | card_open | card_close | choice | story_gen | total_open | total_gen | cta_click */
 function track(event,extra){
@@ -2238,7 +2243,7 @@ function finishChang(){
     $('wait-pill').textContent='Chặng '+n+'/4';
     runProcessingAnimation(
       'Đang chọn và biên tập câu chuyện…',
-      ()=>{const p=pendingPromise;pendingPromise=getStory(req);return p},
+      ()=>{if(pendingPromise){const p=pendingPromise;pendingPromise=null;return p}return getStory(req)},   // lần đầu dùng yêu cầu đã gửi; chỉ gửi lại khi thử lại
       (res)=>{
         const fb=DATA[n].story[emp.main]||DATA[n].story.X;
         S.stories[n]={
