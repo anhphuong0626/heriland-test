@@ -129,6 +129,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
   var NHAN = { dang_hinh_thanh: 'Đang hình thành', on_dinh: 'Ổn định', hon_hop: 'Hỗn hợp' };
   var GOI_Y_BAT_SAN = false;   // false: ô gợi ý bộ không tick sẵn (đúng DB-01). Đổi true nếu nhóm chốt bật sẵn
   var QS = new URLSearchParams(location.search), NEXT = /^[\w.-]+\.html$/.test(QS.get('next') || '') ? QS.get('next') : 'index.html';
+  var NEXT_OK = NEXT + '?dongy=ok';   // quay lại app SAU khi đã đồng ý; Quay lại bình thường dùng NEXT (không có dongy=ok)
   var S = { bd: '', rows: [], phien: '', kq: null, dy: null, hs: null, chonChang: 0, last: 0 };
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -157,7 +158,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
       (bd ? '' : '<input class="inp" id="bd" maxlength="20" placeholder="Biệt danh của bé" autocomplete="off" style="margin-top:12px">') + '</div>' +
       '<button class="cta" id="ok">Xác nhận</button><button class="lnk" id="ql">Quay lại</button>' +
       '<div class="adult"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0039A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Khu vực này chỉ dành cho người lớn</div></div>', true);
-    var go = function () { location.href = 'index.html'; };
+    var go = function () { location.href = NEXT; };
     document.getElementById('bk').onclick = go; document.getElementById('ql').onclick = go;
     var kq = document.getElementById('kq'); kq.focus();
     var xong = function () {
@@ -181,7 +182,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
       var ms = S.rows.filter(function (x) { return x.maPhien === S.phien; }).map(function (x) { return new Date(String(x.thoiDiem).replace(' ', 'T')).getTime(); });
       S.last = ms.length ? Math.max.apply(null, ms) : 0;
       S.hs = null;
-      if (QS.get('view') === 'dongy') { if (S.dy.thoiDiemDoi) location.href = NEXT; else dongYKichHoat(); } else danhSach();
+      if (QS.get('view') === 'dongy') { if (S.dy.thoiDiemDoi) location.href = NEXT_OK; else dongYKichHoat(); } else danhSach();
       get('action=layHoSoKhamPha&bietDanh=' + encodeURIComponent(S.bd)).then(function (h) { if (h && h.ok) S.hs = h.hoSoKhamPha; }).catch(function () {});
     }).catch(function (e) {
       frame(FR.d41, '<div class="card" style="margin-top:80px"><h3 style="color:var(--navy)">Chưa tải được dữ liệu</h3><p class="note">' + (e && e.message === 'BIET_DANH_KHONG_HOP_LE' ? 'Biệt danh chưa hợp lệ. Dùng chữ và số, không dùng tên thật.' : 'Kiểm tra kết nối mạng rồi thử lại.') + '</p></div><button class="cta" id="lai">Thử lại</button>', true);
@@ -293,7 +294,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
     document.getElementById('tc').onclick = function () {
       var b = this; b.disabled = true;
       post({ action: 'luuDongY', bietDanh: S.bd, maPhien: S.phien || 'dongy', quyenAI: document.getElementById('ai').checked ? 'Bat' : 'Tat', quyenGoiY: document.getElementById('gy').checked ? 'Bat' : 'Tat' })
-        .then(function (r) { if (!r || !r.ok) throw 0; S.dy.quyenAI = document.getElementById('ai').checked ? 'Bat' : 'Tat'; location.href = NEXT; })
+        .then(function (r) { if (!r || !r.ok) throw 0; S.dy.quyenAI = document.getElementById('ai').checked ? 'Bat' : 'Tat'; location.href = NEXT_OK; })
         .catch(function () { toast('Chưa lưu được, thử lại sau.'); b.disabled = false; });
     };
   }

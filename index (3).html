@@ -2352,12 +2352,9 @@ $('nick-go').onclick=()=>{
   if(!hasAv()){shake($('avgrid'));$('av-hint').className='av-hint err';SFX.play('oops');return}
   const v=$('nick').value.trim();
   if(!v){const i=$('nick');i.focus();shake(i);SFX.play('oops');return}
-  S.nick=v;save();
   /* Bước kích hoạt: mở màn 4.4 (đồng ý dữ liệu) trên Dashboard, xong quay lại index.html. Chỉ chuyển 1 lần mỗi máy. */
-  let seen=false;try{seen=localStorage.getItem('hl_dongy_seen')==='1'}catch(e){}
-  if(!seen){try{localStorage.setItem('hl_dongy_seen','1')}catch(e){}
-    window.top.location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&view=dongy&next=index.html';return}
-  boot();
+  S.pendNick=v;save();   /* chưa gán S.nick: chỉ gán sau khi Ba Mẹ qua cổng và đồng ý ở 4.4 */
+  window.top.location.href='dashboard.html?bd='+encodeURIComponent(v)+'&view=dongy&next=index.html';return;
 };
 $('nick').addEventListener('keydown',e=>{if(e.key==='Enter')$('nick-go').click()});
 
@@ -2367,6 +2364,8 @@ function updateDevLedger(){
 }
 
 function boot(){
+  const q0=new URLSearchParams(location.search);
+  if(q0.get('dongy')==='ok'&&S.pendNick){S.nick=S.pendNick;delete S.pendNick;save();history.replaceState(null,'',location.pathname)}
   const n=parseInt(new URLSearchParams(location.search).get('chang'),10);
   if(!S.nick||!hasAv()){$('nick').value=S.nick||'';paintNick(false);show('nick');return}
   goHome();
