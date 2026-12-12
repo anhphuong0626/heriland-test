@@ -183,9 +183,9 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
       S.kq = S.phien ? H.tinhDashboard(S.rows, S.phien) : null;
       var ms = S.rows.filter(function (x) { return x.maPhien === S.phien; }).map(function (x) { return new Date(String(x.thoiDiem).replace(' ', 'T')).getTime(); });
       S.last = ms.length ? Math.max.apply(null, ms) : 0;
-      S.hs = null;
+      S.hs = (r.hoSoKhamPha && r.hoSoKhamPha.theoChang && r.hoSoKhamPha.theoChang.length) ? r.hoSoKhamPha : null;   // dự phòng: lấy luôn hồ sơ khám phá máy chủ trả kèm trong cùng lượt gọi
       if (QS.get('view') === 'dongy') { if (S.dy.thoiDiemDoi) dongYXong(); else dongYKichHoat(); } else danhSach();
-      get('action=layHoSoKhamPha&bietDanh=' + encodeURIComponent(S.bd)).then(function (h) { if (h && h.ok) S.hs = h.hoSoKhamPha; }).catch(function () {});
+      get('action=layHoSoKhamPha&bietDanh=' + encodeURIComponent(S.bd)).then(function (h) { if (h && h.ok && h.hoSoKhamPha && h.hoSoKhamPha.theoChang && h.hoSoKhamPha.theoChang.length) { S.hs = h.hoSoKhamPha; lamMoiHoSo(); } }).catch(function () {});
     }).catch(function (e) {
       frame(FR.d41, '<div class="card" style="margin-top:80px"><h3 style="color:var(--navy)">Chưa tải được dữ liệu</h3><p class="note">' + (e && e.message === 'BIET_DANH_KHONG_HOP_LE' ? 'Biệt danh chưa hợp lệ. Dùng chữ và số, không dùng tên thật.' : 'Kiểm tra kết nối mạng rồi thử lại.') + '</p></div><button class="cta" id="lai">Thử lại</button>', true);
       document.getElementById('lai').onclick = function () { gate(); };
@@ -325,12 +325,19 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
       '<span class="pill">' + (NHAN[s.trangThai] || '') + (s.kieu ? ' · ' + (NHAN[s.kieu] || esc(s.kieu)) : '') + '</span> <span class="sub" style="margin-left:6px">' + s.soLuot + ' lượt chọn</span>' +
       '<div class="hs-b">' + bars + '</div><p class="say">' + esc(s.loiNhan || '') + '</p><p class="note" style="margin-top:10px">Đây là lựa chọn trong một bộ, không phải kết luận về sở thích của con.</p>';
   }
+  // Vẽ lại khối Hồ sơ khám phá nếu đang mở (dữ liệu về sau khi trang đã vẽ xong)
+  function lamMoiHoSo() {
+    var el = document.getElementById('hs');
+    if (!el) return;
+    el.innerHTML = hoSoHtml();
+    Array.prototype.forEach.call(el.querySelectorAll('.chip'), function (b) { b.onclick = function () { S.chonChang = +b.getAttribute('data-c'); lamMoiHoSo(); }; });
+  }
   function chiTiet() {
     var k = S.kq, g = k.giayTheoThe, pct = Math.round(k.tienDo / k.tongChang * 100), rows = '', kc = '';
     for (var i = 1; i <= 4; i++) rows += '<div class="row"><span>Chặng ' + i + '</span><b>' + (g['chang' + i] ? mmss(g['chang' + i]) : '—') + '</b></div>';
     rows += '<div class="row"><span>Story Card tổng</span><b>' + (g.tong ? mmss(g.tong) : '—') + '</b></div>';
-    var gap = k.khoangCach || [];
-    for (var j = 0; j < 3; j++) kc += '<div class="row"><span>' + (gap[j] ? 'Chặng ' + gap[j].tu + ' đến chặng ' + gap[j].den : 'Lần quét ' + (j + 1) + ' đến ' + (j + 2)) + '</span><b>' + (gap[j] ? khoang(gap[j].giay) : 'Chưa quét') + '</b></div>';
+    var gap = {}; k.khoangCach.forEach(function (x) { gap[x.chang] = x.giay; });
+    for (var j = 2; j <= 4; j++) kc += '<div class="row"><span>Chặng ' + (j - 1) + ' đến ' + j + '</span><b>' + (gap[j] != null ? khoang(gap[j]) : 'Chưa quét') + '</b></div>';
     var bat = S.dy.quyenGoiY === 'Bat', top = S.hs && S.hs.theoChang && S.hs.theoChang.length ? S.hs.theoChang[Math.min(S.chonChang || 99, S.hs.theoChang.length) - 1] : null;
     var goi = bat
       ? '<div class="card goi"><span class="tag">Định hướng phát triển</span><h3>Bí ẩn gạch nung - Tháp Chàm Mỹ Sơn</h3><p>' + (top && top.nhanChinh ? 'Con đang chú ý nhiều tới ' + TEN[top.nhanChinh] + '. Bộ này có nhiều nội dung về hướng đó.' : 'Dựa trên các lựa chọn của con trong bộ này, HeriLand gợi ý bộ tiếp theo.') + '</p><button class="cta" id="cta">Xem thông tin bộ kit trên Gian hàng <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>'
@@ -339,7 +346,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
       '<div style="display:flex;gap:12px;align-items:center;margin:-4px 0 16px"><div style="width:52px;height:72px;flex:none">' + FR.mas + '</div><div><h1 class="brand">Báo cáo: Làng gốm Thanh Hà</h1><div class="sub">Hồ sơ của bé ' + esc(S.bd) + '</div></div></div>' +
       '<div class="card"><div class="ct">' + ic('4.2b-01-tien-do') + '<h3>Tiến độ hoàn thành</h3></div><div class="prog"><span>Tiến độ: ' + k.tienDo + '/' + k.tongChang + ' chặng</span><b>' + pct + '%</b></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
       '<div class="card"><div class="ct">' + ic('4.2b-02-thoi-gian-xem-the') + '<h3>Thời gian xem thẻ</h3></div>' + rows + '<div class="tot"><span>Tổng thời gian xem thẻ</span><b>' + mmss(k.tongGiayToanBo) + '</b></div><p class="note">Thời gian được ghi nhận dựa trên thời lượng màn hình hiển thị nội dung thẻ.</p></div>' +
-      '<div class="card"><div class="ct">' + ic('4.2b-03-khoang-cach-quet') + '<h3>Khoảng cách giữa các lần quét</h3></div>' + kc + '<p class="note">Khoảng cách tính giữa các lần quét đầu tiên của từng chặng, theo thứ tự con quét thực tế, cho biết con làm liền mạch hay chia nhiều ngày.</p></div>' +
+      '<div class="card"><div class="ct">' + ic('4.2b-03-khoang-cach-quet') + '<h3>Khoảng cách giữa các lần quét</h3></div>' + kc + '<p class="note">Khoảng cách tính từ lần quét hợp lệ đầu tiên của chặng trước đến chặng sau, cho biết con làm liền mạch hay chia nhiều ngày.</p></div>' +
       '<div class="card"><div class="ct">' + ic('4.2b-04-ho-so-kham-pha') + '<h3>Hồ sơ khám phá</h3></div><div id="hs">' + hoSoHtml() + '</div></div>' + goi +
       '<p class="foot">Bản thử nghiệm: dữ liệu đọc từ sổ sự kiện, chưa có xác thực người dùng. Hãy dùng biệt danh, không dùng tên thật. Biểu tượng: Lucide (ISC).</p>', true);
     document.getElementById('bk').onclick = danhSach;
