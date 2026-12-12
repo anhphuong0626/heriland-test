@@ -2316,7 +2316,7 @@ function renderTotalCard(p){
   $('st-pill').textContent='Tổng hợp';
   renderArt($('st-img'),'total','images/Tong_Anh.png','<span class="lab">Story Card tổng</span>');
   const ax=p.main||'X';
-  $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(S.total.tag)}</span>`+(p.mixed&&p.second?`<span class="chip ax-${p.second}">${esc(DIR[p.second])}</span>`:'')+`<span class="chip stage">Làng gốm Thanh Hà</span>`;
+  $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(S.total.tag)}</span>`+(p.second?`<span class="chip ax-${p.second}">${esc(DIR[p.second])}</span>`:'')+`<span class="chip stage">Làng gốm Thanh Hà</span>`;
   $('st-h').textContent=injectNicknameInTitle(S.total.title,S.nick,true);
   $('st-body').innerHTML=renderParagraphs(S.total.body);
   $('st-extra').innerHTML=`
@@ -2356,7 +2356,7 @@ function showProfile(){
   if(p.empty)return info('Hồ sơ chưa sẵn sàng','Con hãy khám phá ít nhất một chặng để mở hồ sơ nhé!');
   const m=DIR_META[p.main];
   $('prof-art').innerHTML=avatar(S.avatar||0,118);
-  $('prof-tabs').innerHTML=ORDER.map(k=>'<span class="'+(k===p.main||(p.mixed&&k===p.second)?'on':'')+'">'+esc(DIR[k])+'</span>').join('');
+  $('prof-tabs').innerHTML=ORDER.map(k=>'<span class="'+(k===p.main||k===p.second?'on':'')+'">'+esc(DIR[k])+'</span>').join('');
   $('prof-badge').textContent='Danh hiệu của bé';
   const bw=badgeOf(p).split(' '),cut=Math.ceil(bw.length/2);
   $('prof-title').innerHTML=esc(bw.slice(0,cut).join(' '))+(bw.length>1?'<br><span class="t2">'+esc(bw.slice(cut).join(' '))+'</span>':'');
