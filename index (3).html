@@ -725,58 +725,6 @@ body.has-dev{padding-bottom:108px}
 .center-box h2{font-family:'Montserrat',sans-serif;font-size:19px;font-weight:700;color:var(--deep);margin:10px 0 8px}
 .center-box p{font-size:13.5px;font-weight:400;color:var(--muted);line-height:1.55}
 
-/* ====== CV MODULE STYLES (kept compatible with CONFIG.CV) ====== */
-#s-cv .top{margin-bottom:10px}
-.cvtag{align-self:flex-start;background:var(--blue);color:var(--white);border-radius:999px;padding:4px 12px;font:700 10px 'Montserrat',sans-serif;margin-bottom:12px}
-.cvbox{position:relative;width:100%;border-radius:24px;border:2px solid var(--white);overflow:hidden;background:var(--deep);flex:none;box-shadow:var(--shadow-md)}
-.cvbox video,.cvbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
-.cvbox svg{display:block;width:100%;height:100%}
-#cvov{position:absolute;inset:0;pointer-events:none}
-.ovpill{position:absolute;left:50%;transform:translateX(-50%);top:12px;background:#00246B;color:var(--white);border-radius:999px;padding:5px 14px;font:700 10.5px 'Montserrat',sans-serif;white-space:nowrap}
-.ovpill.light{background:var(--lav-soft);color:var(--blue)}
-.ovpill.bot{top:auto;bottom:12px;background:rgba(0,36,107,.88)}
-.br{position:absolute;width:28px;height:28px;border:3px solid var(--white)}
-.br.tl{left:24px;top:36px;border-right:0;border-bottom:0;border-top-left-radius:8px}
-.br.tr{right:24px;top:36px;border-left:0;border-bottom:0;border-top-right-radius:8px}
-.br.bl{left:24px;bottom:42px;border-right:0;border-top:0;border-bottom-left-radius:8px}
-.br.brr{right:24px;bottom:42px;border-left:0;border-top:0;border-bottom-right-radius:8px}
-.br.lt{border-color:var(--sky)}
-.dashframe{position:absolute;inset:48px 44px;border:2.5px dashed var(--white);border-radius:8px}
-.scanline{position:absolute;left:0;right:0;height:3px;background:var(--sky);box-shadow:0 0 10px var(--sky);animation:sweep 2.2s ease-in-out infinite alternate}
-.mk{position:absolute;border:2px dashed var(--sky);border-radius:4px}
-.mkl{position:absolute;background:var(--sky);color:var(--deep);font:700 9.5px 'Montserrat',sans-serif;padding:2px 9px;border-radius:9px;transform:translate(-2px,-120%);white-space:nowrap}
-.cvh2{font-family:'Montserrat',sans-serif;font-size:18.5px;font-weight:700;margin:14px 0 4px;color:var(--deep)}
-.cvp{font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.5}
-.cvc{background:var(--white);border-radius:20px;padding:14px 16px 10px;margin-top:12px;border:1.5px solid var(--lav);box-shadow:var(--shadow-sm)}
-.cvh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.cvh b{font-size:14.5px;font-weight:700;color:var(--deep)}
-.ic{width:30px;height:30px;border-radius:50%;background:var(--lav);display:grid;place-items:center;flex:none}
-.ic::after{content:"";width:11px;height:11px;border-radius:4px;background:var(--deep)}
-.cvtxt{font-size:12px;font-weight:400;color:var(--muted);line-height:1.5;margin:0 0 4px}
-.cvrow{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;padding:9px 0;border-top:1px solid var(--lav-soft)}
-.cvrow.first{border-top:0}
-.cvrow .n{width:22px;height:22px;border-radius:50%;background:var(--lav);display:grid;place-items:center;font:700 10.5px 'Montserrat',sans-serif;flex:none;color:var(--deep)}
-.cvrow .st{margin-left:auto;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.cvrow.hl{background:var(--sky-soft);border:1.5px solid var(--blue);border-radius:14px;padding:9px 12px;margin:4px -6px}
-.cvrow.todo{color:#8E9BBA}
-.warn{width:22px;height:22px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font:700 12px 'Montserrat',sans-serif;flex:none}
-.okc{width:18px;height:18px;border-radius:50%;background:var(--deep);display:grid;place-items:center;flex:none}
-.okc svg{width:10px;height:10px}
-.sc{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center}
-.sc.done{background:var(--deep)}.sc.run{border:3px solid var(--lav);border-top-color:var(--blue);animation:sp 1s linear infinite}.sc.todo{border:2px solid var(--lav)}
-.cvinfo{margin-top:12px;border:1.5px solid var(--sky);background:var(--sky-soft);border-radius:18px;padding:12px 14px;font-size:12px;font-weight:400;line-height:1.5}
-.cvinfo b{display:block;font-size:13px;font-weight:700;margin-bottom:3px;color:var(--deep)}
-.cvinfo .gy{display:inline-block;background:var(--blue);color:var(--white);border-radius:999px;padding:2px 10px;font:700 9.5px 'Montserrat',sans-serif;margin-bottom:6px}
-.cvinfo small{display:block;font-size:10.5px;color:var(--muted);margin-top:6px}
-.cvnote{font-size:11px;font-weight:400;color:var(--muted);margin:10px 4px 0}
-.cvlink{background:none;border:0;color:var(--blue);font:700 12.5px 'Montserrat',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin:10px auto;padding:6px}
-.shutter{display:grid;justify-items:center;gap:6px;margin:12px 0 2px;font-size:12px;font-weight:700}
-.shutter button{width:70px;height:70px;border-radius:50%;border:4px solid var(--deep);background:var(--white);padding:5px;cursor:pointer}
-.shutter button i{display:block;width:100%;height:100%;border-radius:50%;background:var(--deep)}
-.pbar{height:10px;border-radius:5px;background:var(--lav);overflow:hidden;margin:6px 0 4px}.pbar i{display:block;height:100%;background:var(--deep);border-radius:5px}
-.cvcnt{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700}.cvcnt b{color:var(--deep)}
-.cverr{color:#B91C1C;font-size:11.5px;font-weight:700;margin-top:8px;line-height:1.45}
-
-
 /* ====== V2: AVATAR · ÂM THANH · PHÁO HOA · DANH HIỆU ====== */
 @keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}}
 @keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
@@ -919,7 +867,7 @@ body.has-dev{padding-bottom:108px}
 .hub-tip b{display:block;font-size:13px;font-weight:700;color:var(--deep);line-height:1.3}
 .hub-tip .tsub{display:block;font-size:11.5px;font-weight:400;color:var(--muted);line-height:1.4;margin-top:1px}
 .hub-actions{display:flex;flex-direction:column;align-items:center}
-.hub-actions .btn{width:auto;min-width:210px;padding:0 30px}
+.hub-actions .btn,.hub-actions .btn.ghost{width:100%;max-width:300px;height:52px;font-size:15.5px;padding:0 24px;box-sizing:border-box}
 .done-banner{display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;border-radius:22px;padding:16px;color:#fff;background:linear-gradient(135deg,#175CDD 0%,#0039A7 65%,#002C85 100%);margin-bottom:18px;box-shadow:var(--shadow-btn)}
 .done-banner::after{content:"";position:absolute;right:-30px;bottom:-40px;width:130px;height:130px;border-radius:50%;background:rgba(152,224,255,.22)}
 .done-banner>div:first-child{position:relative;z-index:1;flex:1}
@@ -1146,7 +1094,8 @@ body.has-dev{padding-bottom:108px}
         <svg id="home-scan-ic" width="20" height="20" viewBox="0 0 24 24" fill="#fff"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="14" y="14" width="3" height="3"/><rect x="18" y="18" width="3" height="3"/><rect x="18" y="13" width="3" height="3"/></svg>
         <span id="home-scan-t">Quét mã QR</span>
       </button>
-      <div class="sub-actions" id="hub-links"></div>
+      <button type="button" class="btn ghost" id="hub-parent" style="margin-top:12px">Dành cho Ba Mẹ</button>
+      <div class="sub-actions" id="hub-links" style="justify-content:flex-end"></div>
     </div>
     <div class="homebar"></div>
   </section>
@@ -1329,23 +1278,6 @@ body.has-dev{padding-bottom:108px}
     <div class="homebar"></div>
   </section>
 
-  <!-- 8. KIỂM TRA MÔ HÌNH (ĐỊNH HƯỚNG PHÁT TRIỂN - GIỮ NGUYÊN LOGIC) -->
-  <section class="screen" id="s-cv">
-    <div class="top">
-      <button class="back" id="cv-back" aria-label="Bỏ qua kiểm tra, tiếp tục đọc thẻ">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#0039A7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
-      </button>
-      <h1>Kiểm tra mô hình</h1>
-      <span class="pill" id="cv-pill"></span>
-    </div>
-    <span class="cvtag">Định hướng phát triển</span>
-    <div class="cvbox" id="cvbox"><video id="cvvid" playsinline muted></video><img id="cvimg" alt=""><div id="cvov"></div></div>
-    <div id="cv-head"></div><div class="cvc" id="cv-card"></div><div class="cvinfo" id="cv-info"></div><div class="cvnote" id="cv-note"></div>
-    <div class="spacer"></div>
-    <button class="cvlink" id="cv-link"></button>
-    <div class="shutter" id="cv-shutter"><button id="cv-shot" aria-label="Chụp ảnh"><i></i></button><span>Chạm để chụp</span></div>
-    <button class="btn" id="cv-btn"></button><div class="homebar"></div>
-  </section>
 
   <!-- 9. MÀN THÔNG BÁO / LỖI THÂN THIỆN (MV-10b) -->
   <section class="screen" id="s-info">
@@ -1410,16 +1342,6 @@ const CONFIG={
   STORY_TIMEOUT_MS:45000,   // Timeout riêng cho taoThe: server có thể gọi Gemini tối đa SO_LAN_TOI_DA lần (có nghỉ giữa lần)
   MA_BO:"K01",              // maBo gửi cho Api.gs (cùng giá trị với ghiSuKien). Phải khớp cột maBo trong kho nội dung
   ACTION_STORY:"taoThe",    // Tên action của doPost trỏ tới taoThe(yc). XÁC NHẬN lại với Api.gs của Khoa
-  CV:{                      // Kiểm tra mô hình bằng camera (bản rút gọn: mở camera → chụp → xác nhận). Chỉ chặng 2 chạy
-    ENABLED:true,
-    MODELS:{                // ids rỗng = chặng đó tự bỏ qua bước kiểm tra
-      1:{ids:[],baseId:null},
-      2:{ids:[12,27,31],baseId:null},
-      3:{ids:[],baseId:null},
-      4:{ids:[],baseId:null}
-    },
-    MAX_SIDE:1280           // cạnh dài tối đa của ảnh chụp (px)
-  }
 };
 
 const DIR={A:"Con người",B:"Quy trình",C:"Lịch sử",D:"Kiến trúc và Không gian"};
@@ -1806,7 +1728,6 @@ function show(id){
   scrollTo(0,0);
   if(id!=='story'){window.__fw=false;FX.clear()}
   if(id!=='scan')stopCam();
-  if(id!=='cv')stopCvCam();
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeCard();goHome()});
 function info(h,p,after){
@@ -1839,7 +1760,7 @@ function goHome(){
 
   /* 4 chặng: KHÔNG bấm để chọn chơi — bé chỉ quét mã, app tự nhận chặng. Chặng đã xong bấm để xem lại thẻ. */
   $('stops').innerHTML=[1,2,3,4].map(n=>{
-    const ok=S.done>=n;
+    const ok=!!S.stories[n];
     return `<button type="button" class="stage-card ${ok?'ok':'idle'}" data-stage="${n}">
       <div class="stage-art" id="hub-art-${n}"></div>
       <div class="stage-name">${esc(DATA[n].name)}</div>
@@ -1847,10 +1768,10 @@ function goHome(){
       ${ok?'<span class="stage-badge ok">✓ Hoàn thành</span>':'<span class="stage-badge todo">Chưa quét</span>'}
     </button>`;
   }).join('');
-  [1,2,3,4].forEach(n=>renderArt($('hub-art-'+n),n,'images/C'+n+'.png',S.done>=n?TICK:''));
+  [1,2,3,4].forEach(n=>renderArt($('hub-art-'+n),n,'images/C'+n+'.png',S.stories[n]?TICK:''));
   [...$('stops').children].forEach(el=>{
     const n=+el.dataset.stage;
-    el.onclick=()=>{if(n<=S.done)showStory(n,true,false);else nudgeScan()};
+    el.onclick=()=>{if(S.stories[n])showStory(n,true,false);else nudgeScan()};
   });
 
   if(full){
@@ -1865,21 +1786,21 @@ function goHome(){
 
   let tt,ts;
   if(full){}
-  else if(S.done>0){tt='Con đã nhận '+(S.done===1?'Story Card đầu tiên':S.done+' Story Card')+'!';ts='Quét mã QR ở chặng '+DATA[S.done+1].name+' tiếp theo nhé.'}
+  else if(S.done>0){tt='Con đã nhận '+(S.done===1?'Story Card đầu tiên':S.done+' Story Card')+'!';ts='Quét mã QR ở bất kỳ chặng nào con thích nhé.'}
   else{tt='Bắt đầu từ chặng Xưởng gốm nhé!';ts='Quét mã QR trên mô hình để mở chặng.'}
   if(!full){$('hub-tip-t').textContent=tt;$('hub-tip-s').textContent=ts}
 
   if(full){
     $('home-scan-t').textContent='Xem Story Card tổng';$('home-scan-ic').style.display='none';
     $('home-scan').onclick=()=>{track('cta_click',{chang:'home',nut:'xem_story_tong'});showTotal()};
-    $('hub-links').innerHTML='<button type="button" class="text-link" id="go-profile-link">Xem hồ sơ khám phá</button><button type="button" class="text-link" id="go-rescan-link">Quét lại mã QR</button>';
-    $('go-profile-link').onclick=()=>{track('cta_click',{chang:'home',nut:'xem_ho_so'});showProfile()};
+    $('hub-links').innerHTML='<button type="button" class="text-link" id="go-rescan-link">Quét lại mã QR</button>';
     $('go-rescan-link').onclick=()=>startScan();
   }else{
     $('home-scan-t').textContent='Quét mã QR';$('home-scan-ic').style.display='';
     $('home-scan').onclick=()=>{track('cta_click',{chang:'home',nut:'quet_qr'});startScan()};
     $('hub-links').innerHTML='';
   }
+  $('hub-parent').onclick=()=>{track('cta_click',{chang:'home',nut:'danh_cho_ba_me'});window.top.location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&next=index.html'};
   show('home');
 }
 
@@ -2024,8 +1945,7 @@ function parseChang(text){
 /* ============ XỬ LÝ MỘT LẦN QUÉT (MV-10b) ============ */
 function handleScan(n,via){
   track('scan',{chang:n,via});
-  if(n<=S.done)return errReplay(n);                 // trường hợp 3: quét lại chặng đã xong
-  if(n>S.done+1)return errOrder(n);                  // trường hợp 2: quét sai thứ tự
+  if(S.stories[n])return errReplay(n);                 // quét lại chặng đã xong
   startChang(n);
 }
 
@@ -2043,7 +1963,7 @@ function startChang(n){
   renderQ();
 }
 /* Chặng làm dở (trường hợp 5): đã có lựa chọn nhưng chưa nhận thẻ */
-function pendingChang(){const n=S.done+1;return n<=4&&S.choices[n]&&S.choices[n].length>0&&!S.stories[n]?n:0}
+function pendingChang(){for(let n=1;n<=4;n++)if(S.choices[n]&&S.choices[n].length>0&&!S.stories[n])return n;return 0}
 function shuffle(a){
   const r=a.slice();
   for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}
@@ -2251,7 +2171,7 @@ function finishChang(){
           title:injectNicknameInTitle(isGenericTitle(res.title)?fb.title:(res.title||fb.title),S.nick,false),
           body:res.body,challenge:res.challenge,gemini:res.gemini
         };
-        S.done=n;save();
+        S.done=[1,2,3,4].filter(k=>S.stories[k]).length;save();
         track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:!res.gemini,nguon:res.nguon,lan_thu:res.lanThu});
         showStory(n,false);
       },
@@ -2262,13 +2182,13 @@ function finishChang(){
           title:injectNicknameInTitle(fb.title,S.nick,false),
           body:fb.body,challenge:'',gemini:false
         };
-        S.done=n;save();
+        S.done=[1,2,3,4].filter(k=>S.stories[k]).length;save();
         track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:true,nguon:'client_offline'});
         showStory(n,false);
       }
     );
   };
-  cvStart(n,startWaiting);
+  startWaiting();
 }
 
 /* Gọi taoThe(yc) của Gemini.gs qua Apps Script /exec.
@@ -2323,7 +2243,7 @@ function showStory(n,review,viaScan){
   $('st-sec').style.display='none';
 
   if(!review||viaScan)openCard('chang',n);
-  if(!review&&n===4){
+  if(!review&&S.done>=4){
     $('st-next').textContent='Tiếp tục';
     $('st-next').onclick=()=>{closeCard();showComplete()};
   }else{
@@ -2422,91 +2342,8 @@ function showProfile(){
       <div class="bar-track"><div class="bar-fill" style="width:${p.pct[k]}%;background:${dm.color}"></div></div>
     </div>`;
   }).join('');
-  $('prof-parent').onclick=()=>{track('cta_click',{chang:'ho_so',nut:'danh_cho_ba_me'});location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&next=index.html'};
+  $('prof-parent').onclick=()=>{track('cta_click',{chang:'ho_so',nut:'danh_cho_ba_me'});window.top.location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&next=index.html'};
   show('profile');
-}
-
-/* ============ KIỂM TRA MÔ HÌNH BẰNG CAMERA — BẢN RÚT GỌN ============
-   Luồng: giới thiệu → mở camera → chụp → xác nhận ảnh → đọc thẻ.
-   Chỉ chặng có MODELS[n].ids khác rỗng (hiện là chặng 2) mới chạy; các chặng còn lại tự bỏ qua. */
-const CVC=CONFIG.CV;
-let cv=null,cvStream=null,cvUid=0;
-const SIMPOS=[[82,184],[175,148],[264,196]],SIMBASE=[48,236];
-function cvIds(n){const m=CVC.MODELS[n];return m&&m.ids&&m.ids.length?m.ids:null}
-function mkr(id,x,y,s){let g='<rect x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'" fill="#0B0B0B"/>';const c=s/5;
-  for(let i=0;i<3;i++)for(let j=0;j<3;j++)if((id*31+i*7+j*13)%5<2)g+='<rect x="'+(x-s/2+c*(j+1))+'" y="'+(y-s/2+c*(i+1))+'" width="'+c+'" height="'+c+'" fill="#fff"/>';return g}
-function modelSVG(H,ids,o){o=o||{};const s=H/340,tx=(342-342*s)/2,ty=(H-340*s)/2,gid='g'+(++cvUid);
-  return '<svg viewBox="0 0 342 '+H+'" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10285F"/><stop offset="1" stop-color="#1D3F94"/></linearGradient></defs><rect width="342" height="'+H+'" fill="url(#'+gid+')"/>'
-   +'<g transform="translate('+tx+' '+ty+') scale('+s+')"><ellipse cx="171" cy="262" rx="150" ry="14" fill="#0A1A45" opacity=".6"/><rect x="13" y="217" width="313" height="39" rx="8" fill="#F4F6FF"/>'
-   +'<rect x="47" y="151" width="71" height="66" rx="8" fill="#C9B8FF"/><rect x="136" y="106" width="79" height="111" rx="8" fill="#98E0FF"/><rect x="133" y="90" width="85" height="16" rx="6" fill="#E8F6FF"/><rect x="230" y="173" width="68" height="44" rx="8" fill="#7FA0F5"/>'
-   +mkr(ids[0],SIMPOS[0][0],SIMPOS[0][1],34)+mkr(ids[1],SIMPOS[1][0],SIMPOS[1][1],40)+mkr(ids[2]||0,SIMPOS[2][0],SIMPOS[2][1],30)+mkr(1,SIMBASE[0],SIMBASE[1],24)
-   +(o.arrow?'<path d="M296 98c26 10 34 40 24 72" fill="none" stroke="#98E0FF" stroke-width="3" stroke-linecap="round"/><path d="M312 160l8 12 9-12" fill="none" stroke="#98E0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</g></svg>'}
-const OKSVG='<svg viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-const $cv=id=>$(id);
-function cvReset(h){const b=$cv('cvbox');b.style.height=h+'px';b.style.aspectRatio='auto';$cv('cvvid').style.display='none';$cv('cvimg').style.display='none';$cv('cvov').innerHTML='';
-  ['cv-head','cv-card','cv-info','cv-note'].forEach(i=>$cv(i).style.display='none');['cv-link','cv-shutter','cv-btn'].forEach(i=>$cv(i).style.display='none');$cv('cv-btn').disabled=false}
-function setBox(html){$cv('cvov').innerHTML=html}
-function art(svg){setBox('<div style="position:absolute;inset:0;pointer-events:none">'+svg+'</div>')}
-function sec(id,html){const e=$cv(id);e.innerHTML=html;e.style.display='';}
-function btn(txt,fn,dis){const b=$cv('cv-btn');b.textContent=txt;b.onclick=fn;b.disabled=!!dis;b.style.display=''}
-function lnk(txt,fn){const l=$cv('cv-link');l.textContent=txt;l.onclick=fn;l.style.display=''}
-const brackets=c=>'<i class="br tl '+c+'"></i><i class="br tr '+c+'"></i><i class="br bl '+c+'"></i><i class="br brr '+c+'"></i>';
-function cvStart(n,done){
-  const ids=cvIds(n);if(!CVC.ENABLED||!ids)return done();
-  cv={n,ids,done,shot:null};track('cv_start',{chang:n});$cv('cv-pill').textContent='Chặng '+n;
-  $cv('cv-back').onclick=()=>cvFinish('back');cvIntro();
-}
-function cvFinish(how){
-  if(!cv)return;const c=cv;cv=null;stopCvCam();
-  if(how!=='xong'){track('cv_skip',{chang:c.n,o:how})}
-  c.done();
-}
-function cvBox(){const b=$cv('cvbox');b.style.aspectRatio='1/1';b.style.height='auto';b.style.display=''}
-function cvIntro(){
-  cvReset(164);art(modelSVG(164,cv.ids));$cv('cvbox').style.display='';
-  sec('cv-head','<div class="cvh2">Chụp mô hình vừa lắp</div><div class="cvp">Chụp một tấm ảnh mô hình chặng '+cv.n+' để lưu lại thành quả của con.</div>');
-  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Cách thực hiện</b></div><div class="cvrow first"><i class="n">1</i><span>Mở camera</span></div><div class="cvrow"><i class="n">2</i><span>Đặt cả mô hình vào khung rồi chụp</span></div><div class="cvrow"><i class="n">3</i><span>Xem ảnh và xác nhận</span></div>');
-  sec('cv-info','<b>Bước này là tùy chọn, có thể bỏ qua.</b>Kết quả không ảnh hưởng việc mở thẻ đọc.');
-  lnk('Bỏ qua, tiếp tục đọc thẻ',()=>cvFinish('intro'));btn('Mở camera',()=>cvCamera());show('cv');
-}
-async function startCvCam(){
-  if(cvStream)return true;
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw{name:'NoMedia'};
-  cvStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
-  const v=$cv('cvvid');v.srcObject=cvStream;await v.play();return true;
-}
-function stopCvCam(){if(cvStream){cvStream.getTracks().forEach(t=>t.stop());cvStream=null}const v=$cv('cvvid');if(v)v.srcObject=null}
-async function cvCamera(){
-  cvReset(340);cvBox();
-  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Chụp mô hình</b></div><div class="cvtxt">Đặt cả mô hình vào trong khung rồi chạm nút tròn để chụp.</div>');
-  setBox('<div class="ovpill">Chụp chính diện</div>'+brackets('')+'<div class="ovpill bot">Đặt cả mô hình vào trong khung</div>');
-  $cv('cv-shutter').style.display='';lnk('Bỏ qua bước này',()=>cvFinish('camera'));show('cv');
-  try{await startCvCam();$cv('cvvid').style.display='block'}
-  catch(e){
-    $cv('cv-card').innerHTML='<div class="cvh"><i class="ic"></i><b>Cho phép dùng camera</b></div><div class="cvtxt">Con cần bấm “Cho phép” để dùng camera.</div><div class="cverr">'+((e&&e.name==='NotAllowedError')?'Chưa có quyền dùng camera. Bấm “Thử lại” và chọn Cho phép nhé.':'Chưa bật được camera trên thiết bị này.')+'</div>';
-    $cv('cv-shutter').style.display='none';btn('Thử lại',()=>cvCamera());
-  }
-}
-$('cv-shot').onclick=()=>{
-  if(!cv)return;const v=$cv('cvvid');if(!v.videoWidth)return;
-  const sc=Math.min(1,CVC.MAX_SIDE/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');
-  c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);
-  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-  cv.shot=c.toDataURL('image/jpeg',.7);stopCvCam();SFX.play('pick');vib(12);cvConfirm();
-};
-function cvConfirm(){
-  cvReset(340);cvBox();
-  const im=$cv('cvimg');im.src=cv.shot;im.style.display='block';
-  setBox('<div class="ovpill light">Ảnh vừa chụp</div>'+brackets('lt'));
-  sec('cv-card','<div class="cvh"><i class="ic"></i><b>Con xem lại ảnh nhé</b></div><div class="cvtxt">Thấy rõ cả mô hình chưa? Nếu ảnh bị mờ hoặc thiếu mảnh, hãy chụp lại.</div>');
-  lnk('Chụp lại',()=>cvCamera());btn('Xác nhận ảnh',()=>cvDone());show('cv');
-}
-function cvDone(){
-  if(!cv)return;
-  S.cv=S.cv||{};S.cv[cv.n]={xong:true,t:Date.now()};save();
-  track('cv_photo',{chang:cv.n,xac_nhan:true});
-  SFX.play('send');cvFinish('xong');
 }
 
 /* ============ KHỞI ĐỘNG & DEV TOOLS (?dev=1) ============ */
@@ -2519,7 +2356,7 @@ $('nick-go').onclick=()=>{
   /* Bước kích hoạt: mở màn 4.4 (đồng ý dữ liệu) trên Dashboard, xong quay lại index.html. Chỉ chuyển 1 lần mỗi máy. */
   let seen=false;try{seen=localStorage.getItem('hl_dongy_seen')==='1'}catch(e){}
   if(!seen){try{localStorage.setItem('hl_dongy_seen','1')}catch(e){}
-    location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&view=dongy&next=index.html';return}
+    window.top.location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&view=dongy&next=index.html';return}
   boot();
 };
 $('nick').addEventListener('keydown',e=>{if(e.key==='Enter')$('nick-go').click()});
