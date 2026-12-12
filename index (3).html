@@ -2348,15 +2348,33 @@ function showProfile(){
 
 /* ============ KHỞI ĐỘNG & DEV TOOLS (?dev=1) ============ */
 buildNick();refreshSnd();
-$('nick-go').onclick=()=>{
+$('nick-go').onclick=async()=>{
+  const btn=$('nick-go');if(btn.dataset.busy)return;
   if(!hasAv()){shake($('avgrid'));$('av-hint').className='av-hint err';SFX.play('oops');return}
   const v=$('nick').value.trim();
   if(!v){const i=$('nick');i.focus();shake(i);SFX.play('oops');return}
+  /* Chặn biệt danh trùng: MVP chưa có tài khoản nên sổ gom dữ liệu theo biệt danh. Chỉ ĐỌC sổ (layDuLieuDashboard), không ghi dòng nào. */
+  const say=m=>{let e=$('nick-err');if(!e){e=document.createElement('div');e.id='nick-err';e.className='av-hint err';$('nick').insertAdjacentElement('afterend',e)}e.textContent=m};
+  const old=btn.textContent;btn.dataset.busy='1';btn.textContent='Đang kiểm tra…';
+  const xong=()=>{delete btn.dataset.busy;btn.textContent=old};
+  if(CONFIG.EXEC_URL&&!isOffline()){
+    try{
+      const r=await fetch(CONFIG.EXEC_URL+'?action=layDuLieuDashboard&bietDanh='+encodeURIComponent(v)).then(x=>x.json());
+      if(!r||!r.ok){
+        if(r&&r.loi==='BIET_DANH_KHONG_HOP_LE'){say('Biệt danh chỉ dùng chữ và số nhé, con đặt lại tên khác nha!');shake($('nick'));SFX.play('oops');xong();return}
+        throw new Error('doc');
+      }
+      const daCo=(r.suKien&&r.suKien.length)||r.hoSo||(r.dongY&&r.dongY.thoiDiemDoi);
+      if(daCo){say('Biệt danh này đã có bạn dùng rồi. Con thêm số hoặc chọn tên khác nhé!');shake($('nick'));SFX.play('oops');xong();return}
+    }catch(e){say('Chưa kiểm tra được kết nối, con thử lại nhé!');xong();return}
+  }
+  say('');xong();
   /* Bước kích hoạt: mở màn 4.4 (đồng ý dữ liệu) trên Dashboard, xong quay lại index.html. Chỉ chuyển 1 lần mỗi máy. */
   S.pendNick=v;save();   /* chưa gán S.nick: chỉ gán sau khi Ba Mẹ qua cổng và đồng ý ở 4.4 */
   window.top.location.href='dashboard.html?bd='+encodeURIComponent(v)+'&view=dongy&next=index.html';return;
 };
 $('nick').addEventListener('keydown',e=>{if(e.key==='Enter')$('nick-go').click()});
+$('nick').addEventListener('input',()=>{const e=$('nick-err');if(e)e.textContent=''});
 
 function updateDevLedger(){
   const box=$('dev-ledger');if(!box)return;
