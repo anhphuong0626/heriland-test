@@ -1,0 +1,9 @@
+<!-- HeriLand MV-09c | Lucide "file-search" (ISC) | badge 32px: nền tròn + glyph 16px, nét 2/24 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="4.3a-02-xem-du-lieu-dang-luu">
+  <circle cx="16" cy="16" r="16" fill="#dcd3ff"/>
+  <svg x="8" y="8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0039a7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+    <path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3" />
+    <path d="m9 18-1.5-1.5" />
+    <circle cx="5" cy="14" r="3" />
+  </svg></svg>

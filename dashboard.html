@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F3FF">
+<title>HeriLand – Không gian Phụ huynh (bản thử nghiệm)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Potta+One&display=swap" rel="stylesheet">
+<style>
+/* Token và khung trang đồng bộ với index (3).html của Tuyền: cùng bộ chữ, cùng #app 430px, cùng viền bo 36px trên màn rộng */
+:root{--navy:#0039A7;--blue:#175CDD;--sky:#98E0FF;--lav:#DCD3FF;--page:#F5F3FF;--title:#0A2A7A;--body:#3A4260;--muted:#7A819C;--sky-soft:#E8F6FF;--err:#D92D20;
+--shadow:0 6px 20px rgba(23,92,222,.14);--f-brand:'Potta One',cursive;--f:'Montserrat',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+button,input{font-family:inherit}
+body{font-family:var(--f);color:var(--body);background:radial-gradient(620px 460px at 12% 8%,rgba(152,224,255,.55) 0%,transparent 70%),radial-gradient(560px 440px at 90% 88%,rgba(220,211,255,.65) 0%,transparent 70%),#EDF3FF;display:flex;justify-content:center;align-items:flex-start}
+@media(min-width:480px){body{padding:20px 16px}}
+#app{width:100%;max-width:430px;min-height:100dvh;position:relative;overflow:hidden;background:var(--page)}
+@media(min-width:480px){#app{min-height:calc(100dvh - 40px);border-radius:36px;border:3px solid #fff;box-shadow:0 24px 60px rgba(0,57,167,.14)}}
+.decor{position:absolute;top:0;left:50%;margin-left:-195px;width:390px;pointer-events:none}
+.decor svg{display:block;width:100%;height:auto;overflow:visible}
+.wave{position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none}
+.wave svg{display:block;width:100%;height:100%}
+.scr{position:relative;padding:calc(env(safe-area-inset-top,0px) + 20px) 24px 96px}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.back{width:40px;height:40px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 2px 8px rgba(23,92,222,.10)}
+.hd h2{font-size:18px;font-weight:700;color:var(--title)}
+h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:24px;line-height:30px}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.card{background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px;position:relative}
+.ct{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ct img{width:32px;height:32px;flex:none}
+.ct h3{font-size:16px;font-weight:700;color:var(--navy)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;height:40px;border-bottom:1px solid var(--lav);font-size:15px}
+.row:last-of-type{border-bottom:0}
+.row b{font-weight:700;color:var(--navy);white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--lav);border-radius:16px;padding:14px 16px;margin-top:8px;font-weight:700;color:var(--navy);font-size:15px}
+.tot b{font-size:16px}
+.note{font-size:12px;line-height:18px;color:var(--muted);margin-top:12px;font-weight:400}
+.prog{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.prog b{font-size:17px;color:var(--navy)}
+.bar{height:10px;border-radius:5px;background:var(--lav);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--navy)}
+.sel{font-size:12px;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;gap:8px;margin-bottom:12px}
+.chip{flex:1;border:1.5px solid var(--lav);background:#fff;color:var(--navy);border-radius:999px;font:700 12px var(--f);padding:7px 0;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip:disabled{opacity:.45;cursor:default}
+.pill{display:inline-block;background:var(--lav);color:var(--navy);font-weight:700;font-size:12px;border-radius:999px;padding:4px 12px}
+.hs-b{margin:14px 0 0}
+.hs-r{display:flex;justify-content:space-between;font-size:15px;font-weight:500;margin-bottom:6px}
+.hs-r.m{color:var(--navy);font-weight:700}.hs-r b{color:var(--navy)}
+.hs-b .bar{margin:0 0 14px}.hs-b .bar i.p{background:var(--blue)}.hs-b .bar i.s{background:var(--sky)}
+.say{font-size:14px;font-weight:700;color:var(--navy);line-height:20px;margin-top:6px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;background:var(--navy);color:#fff;font:700 15px var(--f);padding:17px 12px;box-shadow:var(--shadow);cursor:pointer}
+.cta:disabled{opacity:.7}
+.goi{background:var(--sky-soft);border:2px solid var(--sky);box-shadow:none}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:5px 12px}
+.goi h3{font-size:17px;font-weight:700;color:var(--navy);line-height:24px;margin:12px 0 8px}
+.goi p{font-size:15px;line-height:24px;margin-bottom:16px}
+.gate-ic{width:116px;height:116px;margin:8px auto 16px}.gate-ic svg{width:100%;height:100%}
+.gate h1{text-align:center}.gate .lead{text-align:center;font-size:14px;line-height:21px;margin:16px 0}
+.q{background:var(--page);border-radius:18px;padding:16px;text-align:center;font:400 44px var(--f-brand);color:var(--navy);margin-bottom:14px}
+.inp{width:100%;border:2px solid var(--sky);border-radius:16px;padding:16px 18px;font:500 15px var(--f);text-align:center;color:var(--navy);background:#fff;outline:0}
+.inp::placeholder{color:var(--muted)}
+.inp.bad{border-color:var(--err)}
+.err{color:var(--err);font-size:14px;text-align:center;margin-top:14px;min-height:21px}
+.lnk{display:block;margin:16px auto 0;background:none;border:0;font:700 14px var(--f);color:var(--navy);text-decoration:underline;cursor:pointer}
+.adult{display:flex;align-items:center;gap:8px;width:max-content;margin:16px auto 0;background:#fff;border:1.5px solid var(--sky);border-radius:999px;padding:8px 16px;font:500 12px var(--f);color:var(--body)}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:16px}.who .av{width:40px;height:40px;flex:none}.who .av svg{width:100%;height:100%}
+.who small{display:block;font-size:12px;color:var(--muted)}.who b{font-size:16px;color:var(--navy)}
+.tabs{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(23,92,222,.08);margin-bottom:16px}
+.tabs button{flex:1;border:0;background:none;border-radius:999px;padding:11px 0;font:700 14px var(--f);color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+.stat{display:flex;background:var(--navy);border-radius:24px;padding:20px 8px;margin-bottom:20px;color:#fff;text-align:center}
+.stat>div{flex:1;padding:0 8px;font-size:12px;line-height:18px}.stat>div+div{border-left:1px solid rgba(255,255,255,.35)}
+.stat b{display:block;font:400 40px/1.1 var(--f-brand);margin-bottom:6px}
+.sec{font-size:17px;font-weight:700;color:var(--navy);margin:0 0 12px}
+.it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:0;border-radius:24px;padding:14px;box-shadow:var(--shadow);margin-bottom:20px;cursor:pointer;font-family:var(--f)}
+.it img{width:64px;height:64px;border-radius:16px;flex:none;object-fit:cover}
+.it h4{font-size:16px;font-weight:700;color:var(--navy);line-height:21px}
+.it .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:var(--sky-soft);border-radius:999px;padding:3px 10px;margin:6px 0}
+.it .tg.l{background:var(--lav)}.it small{display:block;font-size:12px;color:var(--muted)}
+.it>span{margin-left:auto;font-size:22px;font-weight:700;color:var(--navy)}
+.out{display:block;width:100%;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:15px;font:700 16px var(--f);color:var(--navy);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--title);color:#fff;font-size:13px;padding:10px 16px;border-radius:14px;max-width:340px;z-index:9}
+.foot{font-size:11.5px;color:var(--muted);line-height:17px;margin-top:4px;text-align:center}
+
+.sw{position:relative;width:52px;height:30px;border-radius:999px;border:0;background:#B9C0E0;flex:none;cursor:pointer;transition:background .2s}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:left .2s}
+.sw[aria-checked=true]{background:var(--navy)}.sw[aria-checked=true] i{left:25px}
+.st .ct{margin-bottom:12px}.st .ct h3{line-height:22px}.st p.t{font-size:14px;line-height:21px;color:var(--body)}
+.st h5{font-size:14px;font-weight:700;color:var(--navy);margin:12px 0 4px}.st h5:first-of-type{margin-top:0}
+.tgl{display:flex;gap:14px;align-items:center}
+.btn2{flex:1;background:#fff;border:2px solid var(--navy);border-radius:999px;padding:13px 8px;font:700 14px var(--f);color:var(--navy);cursor:pointer}
+.btn2.full{display:block;width:100%;margin-top:14px}
+.danger{background:#FFF1F1;border:2px solid #FFC9C9;box-shadow:none}.danger h3{color:var(--err)}
+.danger .btn2{border-color:var(--err);color:var(--err);width:100%;margin-top:14px;display:block}
+.ov{position:fixed;inset:0;background:rgba(10,42,122,.55);backdrop-filter:blur(3px);z-index:8;display:flex;align-items:center;justify-content:center;padding:20px}
+.md{background:#fff;border-radius:32px;padding:24px;width:100%;max-width:360px;max-height:88dvh;display:flex;flex-direction:column;text-align:center}
+.md h2{font:400 24px/30px var(--f-brand);color:var(--navy);margin:4px 0 8px}.md p{font-size:14px;line-height:21px;color:var(--body)}
+.lg{overflow:auto;margin:14px 0;text-align:left;flex:1}
+.lg div{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--lav);font-size:14px}
+.lg div:last-child{border:0}.lg b{display:block;color:var(--navy);font-size:15px}.lg small{color:var(--muted);font-size:12px}
+.lg>div>span{color:var(--body);font-size:15px}
+.mb{display:flex;gap:12px;margin-top:18px}.mb button{flex:1;border-radius:999px;padding:15px 8px;font:700 15px var(--f);cursor:pointer;border:2px solid var(--navy);background:#fff;color:var(--navy)}
+.mb button.r{background:var(--err);border-color:var(--err);color:#fff}.mb button:disabled{background:#B9C0E0;border-color:#B9C0E0;color:#fff;cursor:default}
+.wi{width:64px;height:64px;border-radius:50%;background:#FFF1F1;border:2px solid #FFC9C9;margin:0 auto 8px;display:grid;place-items:center;color:var(--err);font:700 28px var(--f)}
+.info{background:var(--sky-soft);border:2px solid var(--sky);border-radius:24px;padding:20px;margin-bottom:20px;font-size:14px;line-height:21px}.info p+p{margin-top:12px}
+.stp{display:flex;gap:14px;margin-bottom:18px}.stp:last-child{margin:0}.stp>span{width:36px;height:36px;border-radius:50%;background:var(--lav);color:var(--navy);font-weight:700;display:grid;place-items:center;flex:none}
+.stp b{display:block;color:var(--navy);font-size:15px;line-height:21px;margin-bottom:2px}.stp p{font-size:14px;line-height:21px}
+.ck{display:flex;align-items:center;gap:14px;background:#fff;border-radius:24px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow);font:700 15px/21px var(--f);color:var(--navy);cursor:pointer}
+.ck input{appearance:none;width:26px;height:26px;border:2px solid var(--sky);border-radius:8px;flex:none;background:#fff;display:grid;place-items:center}
+.ck input:checked{background:var(--navy);border-color:var(--navy)}.ck input:checked::after{content:"✓";color:#fff;font-size:15px}
+@media print{.tabs,.hd,.cta,.btn2,.sw{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="heriland-dashboard-calc.js"></script>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbym7vBE_OYxa2KNWcq5BMXsNYRK--nL-IefqBQenAlWBykd9huUWxb_lEG7_qX4YBTE/exec';
+  var MA_BO = 'K01', SAPO_URL = 'https://due-project-106.mysapo.net/';            // Dán link bộ kit trên Sapo vào SAPO_URL
+  var ASSET = '', H = window.HLDashboard, app = document.getElementById('app');
+  var FR = {"shield": "<svg viewBox=\"137 112 116 116\" xmlns=\"http://www.w3.org/2000/svg\" ><defs><clipPath id=\"clip2_371_259\">\n<rect width=\"116\" height=\"116\" fill=\"white\" transform=\"translate(137 112)\"/>\n</clipPath>\n<mask id=\"mask0_371_259\" style=\"mask-type:luminance\" maskUnits=\"userSpaceOnUse\" x=\"171\" y=\"146\" width=\"47\" height=\"61\">\n<path d=\"M187.56 146.445C187.56 156.261 171.434 160.467 171.434 180.099C171.434 199.029 182.652 206.04 194.571 206.04C206.49 206.04 217.708 199.029 217.708 180.099C217.708 160.467 201.582 156.261 201.582 146.445H187.56Z\" fill=\"white\"/>\n</mask>\n</defs><g clip-path=\"url(#clip2_371_259)\">\n<circle cx=\"195\" cy=\"170\" r=\"58\" fill=\"#98E0FF\"/>\n<circle cx=\"195\" cy=\"170\" r=\"46\" fill=\"white\"/>\n<path opacity=\"0.12\" d=\"M194.571 212C204.639 212 212.8 210.587 212.8 208.845C212.8 207.103 204.639 205.69 194.571 205.69C184.503 205.69 176.342 207.103 176.342 208.845C176.342 210.587 184.503 212 194.571 212Z\" fill=\"#0039A7\"/>\n<path d=\"M172.836 168.881C163.721 168.881 163.721 184.306 172.836 185.708\" stroke-width=\"4.20674\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#DCD3FF\"/>\n<path d=\"M216.306 168.881C225.42 168.881 225.42 184.306 216.306 185.708\" stroke-width=\"4.20674\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#DCD3FF\"/>\n<path d=\"M187.56 146.445C187.56 156.261 171.434 160.467 171.434 180.099C171.434 199.029 182.652 206.04 194.571 206.04C206.49 206.04 217.708 199.029 217.708 180.099C217.708 160.467 201.582 156.261 201.582 146.445H187.56Z\" fill=\"#98E0FF\"/>\n<mask id=\"mask0_371_259\" style=\"mask-type:luminance\" maskUnits=\"userSpaceOnUse\" x=\"171\" y=\"146\" width=\"47\" height=\"61\">\n<path d=\"M187.56 146.445C187.56 156.261 171.434 160.467 171.434 180.099C171.434 199.029 182.652 206.04 194.571 206.04C206.49 206.04 217.708 199.029 217.708 180.099C217.708 160.467 201.582 156.261 201.582 146.445H187.56Z\" fill=\"white\"/>\n</mask>\n<g mask=\"url(#mask0_371_259)\">\n<path d=\"M222.616 185.708H166.526V194.121H222.616V185.708Z\" fill=\"#DCD3FF\"/>\n<path opacity=\"0.75\" d=\"M172.135 191.738C173.142 191.738 173.958 190.921 173.958 189.915C173.958 188.908 173.142 188.092 172.135 188.092C171.128 188.092 170.312 188.908 170.312 189.915C170.312 190.921 171.128 191.738 172.135 191.738Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.75\" d=\"M181.951 191.738C182.957 191.738 183.774 190.921 183.774 189.915C183.774 188.908 182.957 188.092 181.951 188.092C180.944 188.092 180.128 188.908 180.128 189.915C180.128 190.921 180.944 191.738 181.951 191.738Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.75\" d=\"M191.767 191.738C192.773 191.738 193.589 190.921 193.589 189.915C193.589 188.908 192.773 188.092 191.767 188.092C190.76 188.092 189.944 188.908 189.944 189.915C189.944 190.921 190.76 191.738 191.767 191.738Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.75\" d=\"M201.582 191.738C202.589 191.738 203.405 190.921 203.405 189.915C203.405 188.908 202.589 188.092 201.582 188.092C200.575 188.092 199.759 188.908 199.759 189.915C199.759 190.921 200.575 191.738 201.582 191.738Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.75\" d=\"M211.398 191.738C212.405 191.738 213.221 190.921 213.221 189.915C213.221 188.908 212.405 188.092 211.398 188.092C210.391 188.092 209.575 188.908 209.575 189.915C209.575 190.921 210.391 191.738 211.398 191.738Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.7\" d=\"M222.616 196.225H166.526V199.029H222.616V196.225Z\" fill=\"#6FC9F2\"/>\n</g>\n<path opacity=\"0.7\" d=\"M177.744 170.283C176.341 175.892 176.341 180.099 178.445 184.305\" stroke-width=\"2.24359\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/>\n<path d=\"M194.571 150.301C200.766 150.301 205.789 148.261 205.789 145.744C205.789 143.227 200.766 141.187 194.571 141.187C188.375 141.187 183.353 143.227 183.353 145.744C183.353 148.261 188.375 150.301 194.571 150.301Z\" fill=\"#0039A7\"/>\n<path d=\"M194.571 148.128C198.637 148.128 201.932 147.06 201.932 145.744C201.932 144.427 198.637 143.36 194.571 143.36C190.505 143.36 187.209 144.427 187.209 145.744C187.209 147.06 190.505 148.128 194.571 148.128Z\" fill=\"#0A2A7E\"/>\n<path d=\"M189.249 140.444C192.103 138.445 193.661 135.744 192.728 134.412C191.796 133.08 188.725 133.621 185.871 135.619C183.016 137.618 181.458 140.319 182.391 141.651C183.323 142.983 186.394 142.443 189.249 140.444Z\" fill=\"#16A34A\"/>\n<path d=\"M199.893 140.444C202.748 142.443 205.818 142.983 206.751 141.651C207.684 140.319 206.126 137.618 203.271 135.619C200.416 133.62 197.346 133.08 196.413 134.412C195.48 135.744 197.038 138.445 199.893 140.444Z\" fill=\"#4ADE80\"/>\n<path d=\"M194.571 145.043V139.434\" stroke-width=\"1.6827\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#16A34A\"/>\n<path d=\"M186.858 177.014C188.252 177.014 189.383 175.57 189.383 173.789C189.383 172.008 188.252 170.564 186.858 170.564C185.464 170.564 184.334 172.008 184.334 173.789C184.334 175.57 185.464 177.014 186.858 177.014Z\" fill=\"#0039A7\"/>\n<path d=\"M202.283 177.014C203.677 177.014 204.807 175.57 204.807 173.789C204.807 172.008 203.677 170.564 202.283 170.564C200.889 170.564 199.759 172.008 199.759 173.789C199.759 175.57 200.889 177.014 202.283 177.014Z\" fill=\"#0039A7\"/>\n<path d=\"M187.7 173.368C188.164 173.368 188.541 172.992 188.541 172.527C188.541 172.062 188.164 171.686 187.7 171.686C187.235 171.686 186.858 172.062 186.858 172.527C186.858 172.992 187.235 173.368 187.7 173.368Z\" fill=\"white\"/>\n<path d=\"M203.124 173.368C203.589 173.368 203.966 172.992 203.966 172.527C203.966 172.062 203.589 171.686 203.124 171.686C202.66 171.686 202.283 172.062 202.283 172.527C202.283 172.992 202.66 173.368 203.124 173.368Z\" fill=\"white\"/>\n<path opacity=\"0.9\" d=\"M181.249 182.202C183.185 182.202 184.755 181.261 184.755 180.099C184.755 178.937 183.185 177.996 181.249 177.996C179.313 177.996 177.744 178.937 177.744 180.099C177.744 181.261 179.313 182.202 181.249 182.202Z\" fill=\"#FFB4C8\"/>\n<path opacity=\"0.9\" d=\"M207.892 182.202C209.828 182.202 211.398 181.261 211.398 180.099C211.398 178.937 209.828 177.996 207.892 177.996C205.956 177.996 204.386 178.937 204.386 180.099C204.386 181.261 205.956 182.202 207.892 182.202Z\" fill=\"#FFB4C8\"/>\n<path d=\"M190.013 180.099C193.052 183.838 196.09 183.838 199.128 180.099\" stroke-width=\"1.82292\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#0039A7\"/>\n</g>\n</svg>", "bunny": "<svg viewBox=\"24 116 40 40\" xmlns=\"http://www.w3.org/2000/svg\" ><defs><clipPath id=\"clip3_363_243\">\n<rect width=\"40\" height=\"40\" fill=\"white\" transform=\"translate(24 116)\"/>\n</clipPath>\n<mask id=\"mask0_363_243\" style=\"mask-type:luminance\" maskUnits=\"userSpaceOnUse\" x=\"24\" y=\"116\" width=\"40\" height=\"40\">\n<path d=\"M44 156C55.0457 156 64 147.046 64 136C64 124.954 55.0457 116 44 116C32.9543 116 24 124.954 24 136C24 147.046 32.9543 156 44 156Z\" fill=\"white\"/>\n</mask>\n</defs><g clip-path=\"url(#clip3_363_243)\">\n<path d=\"M44 156C55.0457 156 64 147.046 64 136C64 124.954 55.0457 116 44 116C32.9543 116 24 124.954 24 136C24 147.046 32.9543 156 44 156Z\" fill=\"#98E0FF\"/>\n<mask id=\"mask0_363_243\" style=\"mask-type:luminance\" maskUnits=\"userSpaceOnUse\" x=\"24\" y=\"116\" width=\"40\" height=\"40\">\n<path d=\"M44 156C55.0457 156 64 147.046 64 136C64 124.954 55.0457 116 44 116C32.9543 116 24 124.954 24 136C24 147.046 32.9543 156 44 156Z\" fill=\"white\"/>\n</mask>\n<g mask=\"url(#mask0_363_243)\">\n<path d=\"M39.2 130.8C40.7464 130.8 42 127.577 42 123.6C42 119.624 40.7464 116.4 39.2 116.4C37.6536 116.4 36.4 119.624 36.4 123.6C36.4 127.577 37.6536 130.8 39.2 130.8Z\" fill=\"white\"/>\n<path d=\"M39.2 129C39.9732 129 40.6 126.761 40.6 124C40.6 121.239 39.9732 119 39.2 119C38.4269 119 37.8 121.239 37.8 124C37.8 126.761 38.4269 129 39.2 129Z\" fill=\"#FFB4C8\"/>\n<path d=\"M48.8001 130.8C50.3465 130.8 51.6001 127.577 51.6001 123.6C51.6001 119.624 50.3465 116.4 48.8001 116.4C47.2537 116.4 46.0001 119.624 46.0001 123.6C46.0001 127.577 47.2537 130.8 48.8001 130.8Z\" fill=\"white\"/>\n<path d=\"M48.8 129C49.5732 129 50.2 126.761 50.2 124C50.2 121.239 49.5732 119 48.8 119C48.0268 119 47.4 121.239 47.4 124C47.4 126.761 48.0268 129 48.8 129Z\" fill=\"#FFB4C8\"/>\n<path d=\"M44 149.6C50.4065 149.6 55.6 144.407 55.6 138C55.6 131.594 50.4065 126.4 44 126.4C37.5935 126.4 32.4 131.594 32.4 138C32.4 144.407 37.5935 149.6 44 149.6Z\" fill=\"white\"/>\n<path d=\"M39.6 138.9C40.318 138.9 40.9 138.139 40.9 137.2C40.9 136.261 40.318 135.5 39.6 135.5C38.8821 135.5 38.3 136.261 38.3 137.2C38.3 138.139 38.8821 138.9 39.6 138.9Z\" fill=\"#0039A7\"/>\n<path d=\"M40.0001 137.04C40.2431 137.04 40.4401 136.843 40.4401 136.6C40.4401 136.357 40.2431 136.16 40.0001 136.16C39.7571 136.16 39.5601 136.357 39.5601 136.6C39.5601 136.843 39.7571 137.04 40.0001 137.04Z\" fill=\"white\"/>\n<path d=\"M48.4 138.9C49.118 138.9 49.7 138.139 49.7 137.2C49.7 136.261 49.118 135.5 48.4 135.5C47.6821 135.5 47.1 136.261 47.1 137.2C47.1 138.139 47.6821 138.9 48.4 138.9Z\" fill=\"#0039A7\"/>\n<path d=\"M48.0001 137.04C48.2431 137.04 48.4401 136.843 48.4401 136.6C48.4401 136.357 48.2431 136.16 48.0001 136.16C47.7571 136.16 47.5601 136.357 47.5601 136.6C47.5601 136.843 47.7571 137.04 48.0001 137.04Z\" fill=\"white\"/>\n<path opacity=\"0.9\" d=\"M36.8 142.3C37.7941 142.3 38.6 141.808 38.6 141.2C38.6 140.593 37.7941 140.1 36.8 140.1C35.8059 140.1 35 140.593 35 141.2C35 141.808 35.8059 142.3 36.8 142.3Z\" fill=\"#FFB4C8\"/>\n<path opacity=\"0.9\" d=\"M51.2 142.3C52.1941 142.3 53 141.808 53 141.2C53 140.593 52.1941 140.1 51.2 140.1C50.2059 140.1 49.4 140.593 49.4 141.2C49.4 141.808 50.2059 142.3 51.2 142.3Z\" fill=\"#FFB4C8\"/>\n<path d=\"M41.8 141C43.2667 142.467 44.7334 142.467 46.2 141\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#0039A7\"/>\n</g>\n</g>\n</svg>", "mas": "<svg viewBox=\"24 114 52 72\" xmlns=\"http://www.w3.org/2000/svg\" ><defs><clipPath id=\"clip3_373_291\">\n<rect width=\"52\" height=\"72\" fill=\"white\" transform=\"translate(24 114)\"/>\n</clipPath>\n<mask id=\"mask0_373_291\" style=\"mask-type:luminance\" maskUnits=\"userSpaceOnUse\" x=\"29\" y=\"127\" width=\"42\" height=\"53\">\n<path d=\"M43.8646 127.639C43.8646 136.228 29.7545 139.909 29.7545 157.086C29.7545 173.65 39.5702 179.785 49.9995 179.785C60.4287 179.785 70.2444 173.65 70.2444 157.086C70.2444 139.909 56.1343 136.228 56.1343 127.639H43.8646Z\" fill=\"white\"/>\n</mask>\n</defs><g clip-path=\"url(#clip3_373_291)\">\n<path opacity=\"0.12\" d=\"M49.9994 185C58.8086 185 65.9499 183.764 65.9499 182.239C65.9499 180.715 58.8086 179.479 49.9994 179.479C41.1901 179.479 34.0488 180.715 34.0488 182.239C34.0488 183.764 41.1901 185 49.9994 185Z\" fill=\"#0039A7\"/>\n<path d=\"M30.9815 147.271C23.0062 147.271 23.0062 160.767 30.9815 161.994\" stroke-width=\"3.6809\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#DCD3FF\"/>\n<path d=\"M69.0173 147.271C76.9926 147.271 76.9926 160.767 69.0173 161.994\" stroke-width=\"3.6809\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#DCD3FF\"/>\n<path d=\"M43.8646 127.639C43.8646 136.228 29.7545 139.909 29.7545 157.087C29.7545 173.651 39.5702 179.785 49.9995 179.785C60.4287 179.785 70.2444 173.651 70.2444 157.087C70.2444 139.909 56.1343 136.228 56.1343 127.639H43.8646Z\" fill=\"#98E0FF\"/>\n<mask id=\"mask0_373_291\" style=\"mask-type:luminance\" maskUnits=\"userSpaceOnUse\" x=\"29\" y=\"127\" width=\"42\" height=\"53\">\n<path d=\"M43.8646 127.639C43.8646 136.228 29.7545 139.909 29.7545 157.086C29.7545 173.65 39.5702 179.785 49.9995 179.785C60.4287 179.785 70.2444 173.65 70.2444 157.086C70.2444 139.909 56.1343 136.228 56.1343 127.639H43.8646Z\" fill=\"white\"/>\n</mask>\n<g mask=\"url(#mask0_373_291)\">\n<path d=\"M74.5387 161.994H25.4601V169.356H74.5387V161.994Z\" fill=\"#DCD3FF\"/>\n<path opacity=\"0.75\" d=\"M30.368 167.27C31.2489 167.27 31.9631 166.556 31.9631 165.675C31.9631 164.794 31.2489 164.08 30.368 164.08C29.4871 164.08 28.7729 164.794 28.7729 165.675C28.7729 166.556 29.4871 167.27 30.368 167.27Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.75\" d=\"M38.9568 167.27C39.8377 167.27 40.5518 166.556 40.5518 165.675C40.5518 164.794 39.8377 164.08 38.9568 164.08C38.0758 164.08 37.3617 164.794 37.3617 165.675C37.3617 166.556 38.0758 167.27 38.9568 167.27Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.75\" d=\"M47.5455 167.27C48.4264 167.27 49.1405 166.556 49.1405 165.675C49.1405 164.794 48.4264 164.08 47.5455 164.08C46.6646 164.08 45.9504 164.794 45.9504 165.675C45.9504 166.556 46.6646 167.27 47.5455 167.27Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.75\" d=\"M56.1342 167.27C57.0152 167.27 57.7293 166.556 57.7293 165.675C57.7293 164.794 57.0152 164.08 56.1342 164.08C55.2533 164.08 54.5392 164.794 54.5392 165.675C54.5392 166.556 55.2533 167.27 56.1342 167.27Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.75\" d=\"M64.723 167.27C65.6039 167.27 66.318 166.556 66.318 165.675C66.318 164.794 65.6039 164.08 64.723 164.08C63.8421 164.08 63.1279 164.794 63.1279 165.675C63.1279 166.556 63.8421 167.27 64.723 167.27Z\" fill=\"#0039A7\"/>\n<path opacity=\"0.7\" d=\"M74.5387 171.197H25.4601V173.65H74.5387V171.197Z\" fill=\"#6FC9F2\"/>\n</g>\n<path opacity=\"0.7\" d=\"M35.2759 148.498C34.0489 153.406 34.0489 157.087 35.8894 160.767\" stroke-width=\"1.96315\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/>\n<path d=\"M49.9994 131.014C55.4205 131.014 59.8152 129.228 59.8152 127.026C59.8152 124.824 55.4205 123.038 49.9994 123.038C44.5784 123.038 40.1837 124.824 40.1837 127.026C40.1837 129.228 44.5784 131.014 49.9994 131.014Z\" fill=\"#0039A7\"/>\n<path d=\"M49.9994 129.112C53.557 129.112 56.441 128.178 56.441 127.026C56.441 125.874 53.557 124.94 49.9994 124.94C46.4419 124.94 43.5579 125.874 43.5579 127.026C43.5579 128.178 46.4419 129.112 49.9994 129.112Z\" fill=\"#0A2A7E\"/>\n<path d=\"M45.3425 122.388C47.8404 120.639 49.2036 118.276 48.3874 117.111C47.5712 115.945 44.8846 116.418 42.3867 118.167C39.8888 119.916 38.5256 122.279 39.3418 123.444C40.158 124.61 42.8446 124.137 45.3425 122.388Z\" fill=\"#16A34A\"/>\n<path d=\"M54.6564 122.388C57.1543 124.137 59.8409 124.61 60.6571 123.444C61.4733 122.279 60.1101 119.916 57.6122 118.167C55.1143 116.418 52.4277 115.945 51.6115 117.111C50.7952 118.276 52.1585 120.639 54.6564 122.388Z\" fill=\"#4ADE80\"/>\n<path d=\"M49.9994 126.412V121.504\" stroke-width=\"1.47236\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#16A34A\"/>\n<path d=\"M43.2511 154.387C44.4709 154.387 45.4597 153.124 45.4597 151.565C45.4597 150.007 44.4709 148.743 43.2511 148.743C42.0314 148.743 41.0426 150.007 41.0426 151.565C41.0426 153.124 42.0314 154.387 43.2511 154.387Z\" fill=\"#0039A7\"/>\n<path d=\"M56.7477 154.387C57.9675 154.387 58.9563 153.124 58.9563 151.565C58.9563 150.007 57.9675 148.743 56.7477 148.743C55.528 148.743 54.5392 150.007 54.5392 151.565C54.5392 153.124 55.528 154.387 56.7477 154.387Z\" fill=\"#0039A7\"/>\n<path d=\"M43.9873 151.197C44.3939 151.197 44.7235 150.867 44.7235 150.461C44.7235 150.054 44.3939 149.725 43.9873 149.725C43.5807 149.725 43.2511 150.054 43.2511 150.461C43.2511 150.867 43.5807 151.197 43.9873 151.197Z\" fill=\"white\"/>\n<path d=\"M57.4839 151.197C57.8904 151.197 58.22 150.867 58.22 150.461C58.22 150.054 57.8904 149.725 57.4839 149.725C57.0773 149.725 56.7477 150.054 56.7477 150.461C56.7477 150.867 57.0773 151.197 57.4839 151.197Z\" fill=\"white\"/>\n<path opacity=\"0.9\" d=\"M38.3433 158.927C40.0374 158.927 41.4107 158.103 41.4107 157.087C41.4107 156.07 40.0374 155.246 38.3433 155.246C36.6492 155.246 35.2759 156.07 35.2759 157.087C35.2759 158.103 36.6492 158.927 38.3433 158.927Z\" fill=\"#FFB4C8\"/>\n<path opacity=\"0.9\" d=\"M61.6555 158.927C63.3496 158.927 64.723 158.103 64.723 157.087C64.723 156.07 63.3496 155.246 61.6555 155.246C59.9615 155.246 58.5881 156.07 58.5881 157.087C58.5881 158.103 59.9615 158.927 61.6555 158.927Z\" fill=\"#FFB4C8\"/>\n<path d=\"M46.0118 157.086C48.6703 160.358 51.3287 160.358 53.9871 157.086\" stroke-width=\"1.59506\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"#0039A7\"/>\n</g>\n</svg>", "wave": "<svg viewBox=\"0 770 390 70\" xmlns=\"http://www.w3.org/2000/svg\" ><defs></defs><path d=\"M0 785.847C60 769.847 130 763.847 200 777.847C270 791.847 330 797.847 390 779.847V837.847H0V785.847Z\" fill=\"#DCD3FF\"/>\n<path d=\"M0 813.854C70 829.854 140 835.854 220 821.854C290 807.854 340 799.854 390 811.854V837.854H0V813.854Z\" fill=\"#98E0FF\"/>\n</svg>", "d41": "<svg viewBox=\"0 0 390 844\" xmlns=\"http://www.w3.org/2000/svg\" ><defs><radialGradient id=\"paint0_radial_371_259\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(280 40) scale(170)\">\n<stop stop-color=\"#98E0FF\" stop-opacity=\"0.75\"/>\n<stop offset=\"1\" stop-color=\"#98E0FF\" stop-opacity=\"0\"/>\n</radialGradient>\n<radialGradient id=\"paint1_radial_371_259\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(30 160) scale(140)\">\n<stop stop-color=\"#DCD3FF\" stop-opacity=\"0.95\"/>\n<stop offset=\"1\" stop-color=\"#DCD3FF\" stop-opacity=\"0\"/>\n</radialGradient>\n</defs><circle cx=\"280\" cy=\"40\" r=\"170\" fill=\"url(#paint0_radial_371_259)\"/>\n<circle cx=\"30\" cy=\"160\" r=\"140\" fill=\"url(#paint1_radial_371_259)\"/>\n<circle cx=\"31.5\" cy=\"303.5\" r=\"3.5\" fill=\"#98E0FF\"/>\n<circle cx=\"355\" cy=\"363\" r=\"3\" fill=\"#DCD3FF\"/>\n<circle cx=\"74\" cy=\"644\" r=\"4\" fill=\"#DCD3FF\"/>\n</svg>", "d2a": "<svg viewBox=\"0 0 390 844\" xmlns=\"http://www.w3.org/2000/svg\" ><defs><radialGradient id=\"paint0_radial_363_243\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(280 40) scale(170)\">\n<stop stop-color=\"#98E0FF\" stop-opacity=\"0.75\"/>\n<stop offset=\"1\" stop-color=\"#98E0FF\" stop-opacity=\"0\"/>\n</radialGradient>\n<radialGradient id=\"paint1_radial_363_243\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(30 160) scale(140)\">\n<stop stop-color=\"#DCD3FF\" stop-opacity=\"0.95\"/>\n<stop offset=\"1\" stop-color=\"#DCD3FF\" stop-opacity=\"0\"/>\n</radialGradient>\n</defs><circle cx=\"280\" cy=\"40\" r=\"170\" fill=\"url(#paint0_radial_363_243)\"/>\n<circle cx=\"30\" cy=\"160\" r=\"140\" fill=\"url(#paint1_radial_363_243)\"/>\n</svg>", "d2b": "<svg viewBox=\"0 0 390 1872\" xmlns=\"http://www.w3.org/2000/svg\" ><defs><radialGradient id=\"paint0_radial_373_291\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(280 40) scale(170)\">\n<stop stop-color=\"#98E0FF\" stop-opacity=\"0.75\"/>\n<stop offset=\"1\" stop-color=\"#98E0FF\" stop-opacity=\"0\"/>\n</radialGradient>\n<radialGradient id=\"paint1_radial_373_291\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(30 160) scale(140)\">\n<stop stop-color=\"#DCD3FF\" stop-opacity=\"0.95\"/>\n<stop offset=\"1\" stop-color=\"#DCD3FF\" stop-opacity=\"0\"/>\n</radialGradient>\n<radialGradient id=\"paint2_radial_373_291\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(30 790) scale(150)\">\n<stop stop-color=\"#DCD3FF\" stop-opacity=\"0.8\"/>\n<stop offset=\"1\" stop-color=\"#DCD3FF\" stop-opacity=\"0\"/>\n</radialGradient>\n<radialGradient id=\"paint3_radial_373_291\" cx=\"0\" cy=\"0\" r=\"1\" gradientUnits=\"userSpaceOnUse\" gradientTransform=\"translate(350 1140) scale(160)\">\n<stop stop-color=\"#98E0FF\" stop-opacity=\"0.55\"/>\n<stop offset=\"1\" stop-color=\"#98E0FF\" stop-opacity=\"0\"/>\n</radialGradient>\n</defs><circle cx=\"280\" cy=\"40\" r=\"170\" fill=\"url(#paint0_radial_373_291)\"/>\n<circle cx=\"30\" cy=\"160\" r=\"140\" fill=\"url(#paint1_radial_373_291)\"/>\n<circle cx=\"30\" cy=\"790\" r=\"150\" fill=\"url(#paint2_radial_373_291)\"/>\n<circle cx=\"350\" cy=\"1140\" r=\"160\" fill=\"url(#paint3_radial_373_291)\"/>\n</svg>"};
+  var TEN = { CN: 'Con người', QT: 'Quy trình', LS: 'Lịch sử', KT: 'Kiến trúc và Không gian' }, THU_TU = ['CN', 'QT', 'LS', 'KT'];
+  var NHAN = { dang_hinh_thanh: 'Đang hình thành', on_dinh: 'Ổn định', hon_hop: 'Hỗn hợp' };
+  var QS = new URLSearchParams(location.search), NEXT = /^[\w.-]+\.html$/.test(QS.get('next') || '') ? QS.get('next') : 'index.html';
+  var S = { bd: '', rows: [], phien: '', kq: null, dy: null, hs: null, chonChang: 0, last: 0 };
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function vn(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
+  function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function khoang(s) { if (s < 60) return Math.round(s) + ' giây'; if (s < 3600) return Math.round(s / 60) + ' phút'; if (s < 86400) return Math.round(s / 3600) + ' giờ'; return Math.round(s / 86400) + ' ngày'; }
+  function toast(t) { var e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 2600); }
+  function frame(decor, noiDung, song) {
+    app.innerHTML = '<div class="decor">' + decor + '</div><div class="scr">' + noiDung + '</div>' + (song ? '<div class="wave">' + FR.wave + '</div>' : '');
+    window.scrollTo(0, 0);
+  }
+  var CHEV = '<svg width="40" height="40" viewBox="0 0 40 40"><path d="M23.5 13 16.5 20l7 7" fill="none" stroke="#0039A7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function head(tt, id) { return '<div class="hd"><button class="back" id="' + id + '" aria-label="Quay lại">' + CHEV + '</button><h2>' + tt + '</h2></div>'; }
+
+  // ===== 4.1 Cổng Ba Mẹ (chỉ để trẻ nhỏ không vào nhầm, không phải xác thực) =====
+  var A, B;
+  function gate(sai) {
+    if (!sai) { A = 12 + Math.floor(Math.random() * 88); B = 3 + Math.floor(Math.random() * 7); }
+    var bd = S.bd || new URLSearchParams(location.search).get('bd') || '';
+    frame(FR.d41, '<div class="gate">' + head('Cổng Ba Mẹ', 'bk') +
+      '<div class="gate-ic">' + FR.shield + '</div><h1 class="brand">Khu vực dành cho Ba Mẹ</h1>' +
+      '<p class="lead">Vui lòng giải phép tính sau để tiếp tục vào khu vực dành cho Ba Mẹ.</p>' +
+      '<div class="card"><div class="q">' + A + ' × ' + B + ' = ?</div>' +
+      '<input class="inp' + (sai ? ' bad' : '') + '" id="kq" inputmode="numeric" placeholder="Nhập kết quả" autocomplete="off">' +
+      (sai ? '<p class="err" role="alert">Kết quả chưa đúng, vui lòng thử lại.</p>' : '') +
+      (bd ? '' : '<input class="inp" id="bd" maxlength="20" placeholder="Biệt danh của bé" autocomplete="off" style="margin-top:12px">') + '</div>' +
+      '<button class="cta" id="ok">Xác nhận</button><button class="lnk" id="ql">Quay lại</button>' +
+      '<div class="adult"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0039A7" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Khu vực này chỉ dành cho người lớn</div></div>', true);
+    var go = function () { location.href = 'index.html'; };
+    document.getElementById('bk').onclick = go; document.getElementById('ql').onclick = go;
+    var kq = document.getElementById('kq'); kq.focus();
+    var xong = function () {
+      var ten = bd || (document.getElementById('bd') || {}).value; ten = (ten || '').trim();
+      if (!ten) return toast('Nhập biệt danh của bé.');
+      if (Number(kq.value) !== A * B) return gate(true);
+      S.bd = ten; tai();
+    };
+    document.getElementById('ok').onclick = xong; kq.onkeydown = function (e) { if (e.key === 'Enter') xong(); };
+  }
+
+  // ===== Tải dữ liệu =====
+  function get(q) { return fetch(API + '?' + q).then(function (r) { return r.json(); }); }
+  function tai() {
+    frame(FR.d41, '<p class="sub" style="text-align:center;margin-top:120px">Đang tải dữ liệu…</p>', true);
+    get('action=layDuLieuDashboard&bietDanh=' + encodeURIComponent(S.bd)).then(function (r) {
+      if (!r || !r.ok) throw new Error(r && r.loi);
+      S.rows = r.suKien || []; S.dy = r.dongY || {};
+      S.phien = H.chonPhienMoiNhat(S.rows, S.bd) || '';
+      S.kq = S.phien ? H.tinhDashboard(S.rows, S.phien) : null;
+      var ms = S.rows.filter(function (x) { return x.maPhien === S.phien; }).map(function (x) { return new Date(String(x.thoiDiem).replace(' ', 'T')).getTime(); });
+      S.last = ms.length ? Math.max.apply(null, ms) : 0;
+      S.hs = null;
+      if (QS.get('view') === 'dongy') { if (S.dy.thoiDiemDoi) location.href = NEXT; else dongYKichHoat(); } else danhSach();
+      get('action=layHoSoKhamPha&bietDanh=' + encodeURIComponent(S.bd)).then(function (h) { if (h && h.ok) S.hs = h.hoSoKhamPha; }).catch(function () {});
+    }).catch(function (e) {
+      frame(FR.d41, '<div class="card" style="margin-top:80px"><h3 style="color:var(--navy)">Chưa tải được dữ liệu</h3><p class="note">' + (e && e.message === 'BIET_DANH_KHONG_HOP_LE' ? 'Biệt danh chưa hợp lệ. Dùng chữ và số, không dùng tên thật.' : 'Kiểm tra kết nối mạng rồi thử lại.') + '</p></div><button class="cta" id="lai">Thử lại</button>', true);
+      document.getElementById('lai').onclick = function () { gate(); };
+    });
+  }
+
+  // ===== 4.2a Danh sách bộ =====
+  function ngay(ms) { var d = new Date(ms); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }
+  function danhSach() {
+    var n = S.kq ? S.kq.tienDo : 0, xong = n === 4, bat = S.dy.quyenGoiY === 'Bat';
+    var bo = S.kq ? '<button class="it" id="mo"><img src="' + ASSET + 'bo-lang-gom-thanh-ha-128.png" alt=""><div><h4>Làng gốm Thanh Hà</h4><span class="tg">' + (xong ? '✓ 4/4 chặng · Hoàn thành' : n + '/4 chặng · Đang khám phá') + '</span><small>' + (xong ? 'Hoàn thành' : 'Chơi') + ' gần nhất: ' + ngay(S.last) + '</small></div><span>›</span></button>'
+      : '<p class="note" style="margin:0 0 20px">Bé chưa quét chặng nào. Khi bé quét mã đầu tiên, bộ sẽ hiện ở đây.</p>';
+    frame(FR.d2a, head('Không gian Phụ huynh', 'bk') +
+      '<div class="who"><div class="av">' + FR.bunny + '</div><div><small>Hồ sơ của bé</small><b>' + esc(S.bd) + '</b></div></div>' +
+      '<div class="tabs"><button class="on">Hành trình khám phá</button><button id="tcd">Cài đặt dữ liệu</button></div>' +
+      '<div class="stat"><div><b>' + (S.kq ? 1 : 0) + '</b>Tổng số bộ đã tham gia</div><div><b>' + n + '/4</b>Tổng số chặng đã hoàn thành</div></div>' +
+      '<h3 class="sec">Các bộ đã tham gia</h3>' + bo +
+      (bat ? '<h3 class="sec">Gợi ý cho Ba Mẹ</h3><div class="it" style="cursor:default"><img src="' + ASSET + 'bo-thap-cham-128.png" alt=""><div><h4>Bí ẩn gạch nung - Tháp Chàm Mỹ Sơn</h4><span class="tg l">Gợi ý</span><small>Có trên gian hàng HeriLand</small></div><span style="color:var(--muted)">›</span></div>' : '') +
+      '<button class="out" id="kh">+ Kích hoạt bộ mới</button>', true);
+    document.getElementById('bk').onclick = function () { location.href = 'index.html'; };
+    document.getElementById('tcd').onclick = caiDat; document.getElementById('kh').onclick = kichHoat;
+    if (S.kq) document.getElementById('mo').onclick = function () { S.chonChang = 0; chiTiet(); };
+  }
+
+
+  // ===== 4.3a Cài đặt dữ liệu & Quyền riêng tư =====
+  function post(o) { return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  function luuQuyen(k, v, nut) {
+    var dy = { action: 'luuDongY', bietDanh: S.bd, maPhien: S.phien || 'dongy', quyenAI: S.dy.quyenAI || 'Tat', quyenGoiY: S.dy.quyenGoiY || 'Tat' };
+    dy[k] = v;
+    nut.disabled = true;
+    post(dy).then(function (r) {
+      if (!r || !r.ok) throw 0;
+      S.dy[k] = v; nut.setAttribute('aria-checked', v === 'Bat');
+    }).catch(function () { toast('Chưa lưu được, thử lại sau.'); }).then(function () { nut.disabled = false; });
+  }
+  function sw(id, on) { return '<button class="sw" role="switch" id="' + id + '" aria-checked="' + (on === 'Bat') + '"><i></i></button>'; }
+  function caiDat() {
+    var P = function (n, t) { return '<div class="ct">' + ic(n) + '<h3>' + t + '</h3></div>'; };
+    frame(FR.d2a, head('Không gian Phụ huynh', 'bk') +
+      '<div class="who"><div class="av">' + FR.bunny + '</div><div><small>Hồ sơ của bé</small><b>' + esc(S.bd) + '</b></div></div>' +
+      '<div class="tabs"><button id="th">Hành trình khám phá</button><button class="on">Cài đặt dữ liệu</button></div>' +
+      '<h1 class="brand" style="margin-bottom:16px">Dữ liệu &amp; Quyền riêng tư</h1>' +
+      '<div class="card st">' + P('4.3a-01-du-lieu-thu-thap', 'Dữ liệu HeriLand lưu về bé') +
+      '<h5>Dữ liệu thu thập</h5><p class="t">Lựa chọn A/B/C/D, thời điểm quét, thời gian mở và đóng thẻ, thay đổi đồng ý.</p>' +
+      '<h5>Mục đích</h5><p class="t">Tạo Story Card và hiển thị Dashboard.</p>' +
+      '<h5>Thời hạn lưu</h5><p class="t">Mặc định lưu ngắn hạn, tạm 30 ngày kể từ khi hoàn thành bộ. Chỉ lưu dài hơn khi phụ huynh đồng ý.</p></div>' +
+      '<div class="card st">' + P('4.3a-02-xem-du-lieu-dang-luu', 'Xem dữ liệu đang lưu') + '<p class="t">Xem các mốc thời gian và lựa chọn tương tác (A/B/C/D) của bé trong từng chặng.</p><button class="btn2 full" id="nk">Xem chi tiết nhật ký dữ liệu</button></div>' +
+      '<div class="card st">' + P('4.3a-03-ai-ca-nhan-hoa', 'AI cá nhân hóa Story Card') + '<div class="tgl"><p class="t">Nếu tắt, bé vẫn trải nghiệm bình thường nhưng Story Card dùng nội dung chuẩn. Hồ sơ khám phá vẫn hiển thị.</p>' + sw('sa', S.dy.quyenAI) + '</div></div>' +
+      '<div class="card st">' + P('4.3a-04-goi-y-chu-de', 'Gợi ý chủ đề theo hướng khám phá') + '<div class="tgl"><p class="t">Nếu tắt, bé vẫn trải nghiệm bình thường nhưng HeriLand không đề xuất bộ tiếp theo.</p>' + sw('sg', S.dy.quyenGoiY) + '</div></div>' +
+      '<div class="card st">' + P('4.3a-05-tai-ve-ban-sao', 'Tải về bản sao dữ liệu') + '<p class="t">Lưu một bản sao hồ sơ của bé để phụ huynh giữ nội bộ.</p><div style="display:flex;gap:12px;margin-top:14px"><button class="btn2" id="dj">Tải xuống .JSON</button><button class="btn2" id="dp">Tải xuống .PDF</button></div></div>' +
+      '<div class="card st danger">' + P('4.3a-06-khu-vuc-nguy-hiem', 'Khu vực nguy hiểm') + '<p class="t">Xóa hồ sơ sẽ gỡ toàn bộ nhật ký, Hồ sơ khám phá và cài đặt đồng ý của bé. Hành động này không thể hoàn tác.</p><button class="btn2" id="xo">Xóa toàn bộ hồ sơ và dữ liệu của bé</button></div>', true);
+    var $ = function (i) { return document.getElementById(i); };
+    $('bk').onclick = $('th').onclick = danhSach;
+    $('sa').onclick = function () { luuQuyen('quyenAI', S.dy.quyenAI === 'Bat' ? 'Tat' : 'Bat', this); };
+    $('sg').onclick = function () { luuQuyen('quyenGoiY', S.dy.quyenGoiY === 'Bat' ? 'Tat' : 'Bat', this); };
+    $('nk').onclick = nhatKy; $('xo').onclick = xoa1;
+    $('dj').onclick = function () {
+      var b = new Blob([JSON.stringify({ bietDanh: S.bd, dongY: S.dy, hoSo: S.hs, suKien: S.rows }, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'heriland-' + S.bd + '.json'; a.click();
+    };
+    $('dp').onclick = function () { window.print(); };
+  }
+  function overlay(html) { var o = document.createElement('div'); o.className = 'ov'; o.innerHTML = '<div class="md">' + html + '</div>'; document.body.appendChild(o); return o; }
+  function gio(t) { var d = new Date(String(t).replace(' ', 'T')); var p = function (n) { return ('0' + n).slice(-2); }; return p(d.getDate()) + '/' + p(d.getMonth() + 1) + ' · ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+
+  // ===== 4.3b Nhật ký dữ liệu =====
+  function nhatKy() {
+    var T = { scan: 'Quét QR', card_open: 'Mở thẻ', card_close: 'Đóng thẻ', choice: 'Lựa chọn', consent_change: 'Thay đổi đồng ý' };
+    var ds = S.rows.filter(function (r) { return T[r.loaiSuKien]; }).slice(-40);
+    var h = ds.map(function (r) {
+      var v = r.loaiSuKien === 'choice' ? esc(r.luaChon) : r.loaiSuKien === 'consent_change' ? 'Quyền 1: ' + (H.parseChiTiet(r.chiTiet).quyenAI === 'Bat' ? 'Bật' : 'Tắt') : (r.loaiThe === 'tong' ? 'Thẻ tổng' : 'Chặng ' + esc(r.chang));
+      return '<div><span><b>' + T[r.loaiSuKien] + '</b><small>' + gio(r.thoiDiem) + '</small></span><span>' + v + '</span></div>';
+    }).join('') || '<p class="note" style="text-align:center">Chưa có nhật ký.</p>';
+    var o = overlay('<h2>Nhật ký dữ liệu</h2><p>Mọi số trên Dashboard được tính từ nhật ký này.</p><div class="lg">' + h + '</div><button class="cta" id="dg">Đóng</button>');
+    o.querySelector('#dg').onclick = function () { o.remove(); };
+  }
+
+  // ===== 4.3c Xác nhận xóa hồ sơ (2 bước) =====
+  function xoa1() {
+    var o = overlay('<div class="wi">!</div><h2>Xóa hồ sơ của bé?</h2><p>Thao tác này sẽ xóa nhật ký dữ liệu, Hồ sơ khám phá và cài đặt đồng ý của bé. Không thể hoàn tác.</p><div class="mb"><button id="hu">Hủy</button><button class="r" id="tt">Tiếp tục</button></div>');
+    o.querySelector('#hu').onclick = function () { o.remove(); };
+    o.querySelector('#tt').onclick = function () { o.remove(); xoa2(); };
+  }
+  function xoa2() {
+    var o = overlay('<div class="wi">!</div><h2>Gõ XÓA để xác nhận</h2><p>Nút Xóa vĩnh viễn chỉ sáng lên khi Ba Mẹ gõ đúng từ XÓA vào ô bên dưới.</p><input class="inp" id="gx" placeholder="Gõ XÓA để xác nhận" autocomplete="off" style="margin-top:16px;text-align:left"><div class="mb"><button id="hu">Hủy</button><button class="r" id="xv" disabled>Xóa vĩnh viễn</button></div>');
+    var gx = o.querySelector('#gx'), xv = o.querySelector('#xv');
+    gx.oninput = function () { xv.disabled = gx.value.trim().toUpperCase() !== 'XÓA'; };
+    o.querySelector('#hu').onclick = function () { o.remove(); };
+    xv.onclick = function () {
+      xv.disabled = true;
+      post({ action: 'xoaHoSo', bietDanh: S.bd }).then(function (r) {
+        if (!r || !r.ok) throw 0;
+        o.remove(); S.rows = []; S.kq = null; S.phien = ''; S.hs = null; S.dy = { quyenAI: 'Tat', quyenGoiY: 'Tat' };
+        toast('Đã xóa toàn bộ dữ liệu của hồ sơ.'); danhSach();
+      }).catch(function () { toast('Chưa xóa được, thử lại sau.'); xv.disabled = false; });
+    };
+  }
+
+  // ===== 4.4 Đồng ý khi kích hoạt bộ (đặt quyền AI lần đầu) =====
+  function dongYKichHoat() {
+    frame(FR.d41, head('Kích hoạt bộ', 'bk') + '<h1 class="brand" style="margin-bottom:16px">Trước khi bắt đầu</h1>' +
+      '<div class="card st"><div class="ct">' + ic('4.3a-01-du-lieu-thu-thap') + '<h3>Dữ liệu HeriLand lưu về bé</h3></div><h5>Dữ liệu thu thập</h5><p class="t">Lựa chọn A/B/C/D, thời điểm quét, thời gian mở và đóng thẻ, thay đổi đồng ý.</p><h5>Mục đích</h5><p class="t">Tạo Story Card và hiển thị Dashboard.</p><h5>Thời hạn lưu</h5><p class="t">Mặc định lưu ngắn hạn, tạm 30 ngày kể từ khi hoàn thành bộ. Chỉ lưu dài hơn khi phụ huynh đồng ý.</p></div>' +
+      '<div class="info"><p>AI chỉ viết lại nội dung đã kiểm chứng và không nhận thông tin định danh của bé.</p><p>Quyền này chỉ áp dụng cho việc AI viết Story Card; Hồ sơ khám phá vẫn hiển thị vì được tính bằng quy tắc cố định, không dùng AI.</p></div>' +
+      '<label class="ck"><input type="checkbox" id="ai"><span>Đồng ý cho AI cá nhân hóa Story Card</span></label><button class="cta" id="tc">Tiếp tục</button>', true);
+    document.getElementById('bk').onclick = function () { location.href = NEXT; };
+    document.getElementById('tc').onclick = function () {
+      var b = this; b.disabled = true;
+      post({ action: 'luuDongY', bietDanh: S.bd, maPhien: S.phien || 'dongy', quyenAI: document.getElementById('ai').checked ? 'Bat' : 'Tat', quyenGoiY: S.dy.quyenGoiY || 'Tat' })
+        .then(function (r) { if (!r || !r.ok) throw 0; S.dy.quyenAI = document.getElementById('ai').checked ? 'Bat' : 'Tat'; location.href = NEXT; })
+        .catch(function () { toast('Chưa lưu được, thử lại sau.'); b.disabled = false; });
+    };
+  }
+
+  // ===== 4.5 Kích hoạt bộ mới =====
+  function kichHoat() {
+    var st = function (n, t, d) { return '<div class="stp"><span>' + n + '</span><div><b>' + t + '</b><p>' + d + '</p></div></div>'; };
+    frame(FR.d41, head('Kích hoạt bộ mới', 'bk') + '<h1 class="brand" style="margin-bottom:8px">3 bước kích hoạt bộ mới</h1><p class="sub" style="font-size:14px;line-height:21px;margin-bottom:16px">Bộ mới được kích hoạt bằng thông tin in trên hộp. Ba Mẹ làm lần lượt theo các bước sau.</p>' +
+      '<div class="card">' + st(1, 'Tìm thông tin in trên hộp', 'Thông tin kích hoạt của bộ mới được in ngay trên hộp.') + st(2, 'Làm theo hướng dẫn trong Web-app', 'Web-app sẽ hướng dẫn Ba Mẹ từng bước kích hoạt bộ.') + st(3, 'Đồng ý quyền dữ liệu, cho bé bắt đầu', 'Ba Mẹ chọn quyền dữ liệu, sau đó cho bé bắt đầu Chặng 1.') + '</div><button class="out" id="ql">Quay lại</button>', true);
+    document.getElementById('bk').onclick = document.getElementById('ql').onclick = danhSach;
+  }
+
+  // ===== 4.2b Chi tiết bộ =====
+  function ic(n) { return '<img src="' + ASSET + n + '.svg" alt="">'; }
+  function hoSoHtml() {
+    var ds = S.hs && S.hs.theoChang || [], n = S.kq ? S.kq.tienDo : 0;
+    if (!ds.length) return '<p class="note" style="margin:0">Hồ sơ sẽ hiện sau khi con hoàn thành chặng đầu tiên.</p>';
+    var ch = Math.min(S.chonChang || ds.length, ds.length), s = ds[ch - 1], chips = '';
+    for (var i = 1; i <= 4; i++) chips += '<button class="chip" data-c="' + i + '" aria-pressed="' + (i === ch) + '"' + (ds[i - 1] ? '' : ' disabled') + '>Chặng ' + i + '</button>';
+    var bars = THU_TU.slice().sort(function (a, b) { return s.phanTram[b] - s.phanTram[a]; }).map(function (h) {
+      var p = s.phanTram[h], m = h === s.nhanChinh, cls = m ? '' : (p >= 25 ? 'p' : 's');
+      return '<div class="hs-r' + (m ? ' m' : '') + '"><span>' + TEN[h] + '</span><b>' + vn(p) + '%</b></div><div class="bar"><i class="' + cls + '" style="width:' + p + '%"></i></div>';
+    }).join('');
+    return '<div class="sel">Xem hồ sơ sau chặng</div><div class="chips">' + chips + '</div>' +
+      '<span class="pill">' + (NHAN[s.trangThai] || '') + (s.kieu ? ' · ' + (NHAN[s.kieu] || esc(s.kieu)) : '') + '</span> <span class="sub" style="margin-left:6px">' + s.soLuot + ' lượt chọn</span>' +
+      '<div class="hs-b">' + bars + '</div><p class="say">' + esc(s.loiNhan || '') + '</p><p class="note" style="margin-top:10px">Đây là lựa chọn trong một bộ, không phải kết luận về sở thích của con.</p>';
+  }
+  function chiTiet() {
+    var k = S.kq, g = k.giayTheoThe, pct = Math.round(k.tienDo / k.tongChang * 100), rows = '', kc = '';
+    for (var i = 1; i <= 4; i++) rows += '<div class="row"><span>Chặng ' + i + '</span><b>' + (g['chang' + i] ? mmss(g['chang' + i]) : '—') + '</b></div>';
+    rows += '<div class="row"><span>Story Card tổng</span><b>' + (g.tong ? mmss(g.tong) : '—') + '</b></div>';
+    var gap = {}; k.khoangCach.forEach(function (x) { gap[x.chang] = x.giay; });
+    for (var j = 2; j <= 4; j++) kc += '<div class="row"><span>Chặng ' + (j - 1) + ' đến ' + j + '</span><b>' + (gap[j] != null ? khoang(gap[j]) : 'Chưa quét') + '</b></div>';
+    var bat = S.dy.quyenGoiY === 'Bat', top = S.hs && S.hs.theoChang && S.hs.theoChang.length ? S.hs.theoChang[Math.min(S.chonChang || 99, S.hs.theoChang.length) - 1] : null;
+    var goi = bat
+      ? '<div class="card goi"><span class="tag">Định hướng phát triển</span><h3>Bí ẩn gạch nung - Tháp Chàm Mỹ Sơn</h3><p>' + (top && top.nhanChinh ? 'Con đang chú ý nhiều tới ' + TEN[top.nhanChinh] + '. Bộ này có nhiều nội dung về hướng đó.' : 'Dựa trên các lựa chọn của con trong bộ này, HeriLand gợi ý bộ tiếp theo.') + '</p><button class="cta" id="cta">Xem thông tin bộ kit trên Gian hàng <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>'
+      : '<div class="card goi"><h3 style="margin-top:0">Gợi ý chủ đề đang tắt</h3><p>Bật quyền gợi ý chủ đề ở Cài đặt dữ liệu để xem bộ gợi ý tiếp theo.</p><button class="cta" id="cd">Mở Cài đặt dữ liệu <span style="font-size:18px">›</span></button></div>';
+    frame(FR.d2b, head('Trở lại danh sách', 'bk') +
+      '<div style="display:flex;gap:12px;align-items:center;margin:-4px 0 16px"><div style="width:52px;height:72px;flex:none">' + FR.mas + '</div><div><h1 class="brand">Báo cáo: Làng gốm Thanh Hà</h1><div class="sub">Hồ sơ của bé ' + esc(S.bd) + '</div></div></div>' +
+      '<div class="card"><div class="ct">' + ic('4.2b-01-tien-do') + '<h3>Tiến độ hoàn thành</h3></div><div class="prog"><span>Tiến độ: ' + k.tienDo + '/' + k.tongChang + ' chặng</span><b>' + pct + '%</b></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
+      '<div class="card"><div class="ct">' + ic('4.2b-02-thoi-gian-xem-the') + '<h3>Thời gian xem thẻ</h3></div>' + rows + '<div class="tot"><span>Tổng thời gian xem thẻ</span><b>' + mmss(k.tongGiayToanBo) + '</b></div><p class="note">Thời gian được ghi nhận dựa trên thời lượng màn hình hiển thị nội dung thẻ.</p></div>' +
+      '<div class="card"><div class="ct">' + ic('4.2b-03-khoang-cach-quet') + '<h3>Khoảng cách giữa các lần quét</h3></div>' + kc + '<p class="note">Khoảng cách tính từ lần quét hợp lệ đầu tiên của chặng trước đến chặng sau, cho biết con làm liền mạch hay chia nhiều ngày.</p></div>' +
+      '<div class="card"><div class="ct">' + ic('4.2b-04-ho-so-kham-pha') + '<h3>Hồ sơ khám phá</h3></div><div id="hs">' + hoSoHtml() + '</div></div>' + goi +
+      '<p class="foot">Bản thử nghiệm: dữ liệu đọc từ sổ sự kiện, chưa có xác thực người dùng. Hãy dùng biệt danh, không dùng tên thật. Biểu tượng: Lucide (ISC).</p>', true);
+    document.getElementById('bk').onclick = danhSach;
+    var gan = function () { Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) { b.onclick = function () { S.chonChang = +b.getAttribute('data-c'); document.getElementById('hs').innerHTML = hoSoHtml(); gan(); }; }); };
+    gan();
+    var cta = document.getElementById('cta');
+    if (cta) cta.onclick = function () {
+      cta.disabled = true;
+      fetch(API, { method: 'POST', body: JSON.stringify({ action: 'ghiSuKien', maPhien: S.phien || 'dashboard', bietDanh: S.bd, maBo: MA_BO, loaiSuKien: 'cta_click', chiTiet: 'nut=bo2' }) }).catch(function () {}).then(function () { cta.disabled = false; });
+      if (SAPO_URL) window.open(SAPO_URL, '_blank', 'noopener');
+    };
+    var cd = document.getElementById('cd'); if (cd) cd.onclick = caiDat;
+  }
+  window.__hl = { caiDat: caiDat, nhatKy: nhatKy, xoa1: xoa1, xoa2: xoa2, dongY: dongYKichHoat, kichHoat: kichHoat, gate: gate, S: S, danhSach: danhSach, chiTiet: chiTiet };
+  gate();
+})();
+</script>
+</body>
+</html>
