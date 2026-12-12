@@ -337,7 +337,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
     for (var i = 1; i <= 4; i++) rows += '<div class="row"><span>Chặng ' + i + '</span><b>' + (g['chang' + i] ? mmss(g['chang' + i]) : '—') + '</b></div>';
     rows += '<div class="row"><span>Story Card tổng</span><b>' + (g.tong ? mmss(g.tong) : '—') + '</b></div>';
     var gap = {}; k.khoangCach.forEach(function (x) { gap[x.chang] = x.giay; });
-    for (var j = 2; j <= 4; j++) kc += '<div class="row"><span>Chặng ' + (j - 1) + ' đến ' + j + '</span><b>' + (gap[j] != null ? khoang(gap[j]) : 'Chưa quét') + '</b></div>';
+    for (var j = 2; j <= 4; j++) kc += '<div class="row"><span>Lần quét ' + (j - 1) + ' đến ' + j + '</span><b>' + (gap[j] != null ? khoang(gap[j]) : 'Chưa quét') + '</b></div>';
     var bat = S.dy.quyenGoiY === 'Bat', top = S.hs && S.hs.theoChang && S.hs.theoChang.length ? S.hs.theoChang[Math.min(S.chonChang || 99, S.hs.theoChang.length) - 1] : null;
     var goi = bat
       ? '<div class="card goi"><span class="tag">Định hướng phát triển</span><h3>Bí ẩn gạch nung - Tháp Chàm Mỹ Sơn</h3><p>' + (top && top.nhanChinh ? 'Con đang chú ý nhiều tới ' + TEN[top.nhanChinh] + '. Bộ này có nhiều nội dung về hướng đó.' : 'Dựa trên các lựa chọn của con trong bộ này, HeriLand gợi ý bộ tiếp theo.') + '</p><button class="cta" id="cta">Xem thông tin bộ kit trên Gian hàng <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></button></div>'

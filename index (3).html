@@ -1650,12 +1650,12 @@ function injectNicknameInTitle(rawTitle,nick,isTotal){
 /* ============ SỰ KIỆN -> SỔ (MV-12) ============ */
 let queue=store.get('queue',[]);
 let ledgerLog=store.get('ledger_log',[]);
-async function post(payload,timeoutMs){
+async function post(payload,timeoutMs,keep){   // keep=true: yêu cầu vẫn được gửi nốt khi trang đang chuyển đi
   if(!CONFIG.EXEC_URL)return false;
   const ctl=new AbortController();
   const t=setTimeout(()=>ctl.abort(),timeoutMs||CONFIG.GEMINI_TIMEOUT_MS);
   try{
-    const r=await fetch(CONFIG.EXEC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal});
+    const r=await fetch(CONFIG.EXEC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal,keepalive:!!keep});
     return await r.json();
   }catch(e){console.warn('[post] lỗi mạng, timeout hoặc phản hồi không phải JSON:',e&&e.name,e&&e.message,payload&&payload.action);return null}
   finally{clearTimeout(t)}
@@ -1688,12 +1688,27 @@ async function flush(){
   while(queue.length&&CONFIG.EXEC_URL&&!isOffline()){
     const payload=toServerEvent(queue[0]);
     if(!payload){queue.shift();store.set('queue',queue);continue}   // loại sự kiện sổ không nhận: giữ ở nhật ký cục bộ
-    const r=await post(payload);
+    const r=await post(payload,undefined,true);   // ghi sổ: cho phép gửi nốt khi chuyển trang
     if(!r)break;                                                      // mất mạng hoặc quá giờ: giữ lại thử sau
     if(!r.ok)console.warn('[ghiSuKien] server từ chối',r.loi,payload); // lỗi dữ liệu: bỏ dòng này để không chặn hàng đợi
     queue.shift();store.set('queue',queue);
   }
   }finally{flushing=false}
+}
+/* Chuyển sang Dashboard nhưng chờ hàng đợi sự kiện gửi xong (tối đa 6 giây), nếu không các dòng cuối (đóng thẻ tổng, v.v.) bị mất */
+function sangDashboard(url,btnId){
+  const go=()=>{window.top.location.href=url};   // lệnh chuyển trang thật
+  const b=btnId?$(btnId):null;   // nút vừa bấm
+  if(b&&b.dataset.busy)return;   // bấm đúp thì bỏ qua
+  if(!queue.length||!CONFIG.EXEC_URL||isOffline())return go();   // không có gì cần gửi hoặc đang mất mạng thì đi luôn
+  if(b){b.dataset.busy='1';b.textContent='Đang lưu…'}   // báo cho người dùng biết app đang lưu
+  const t0=Date.now();   // mốc bắt đầu chờ
+  const tick=()=>{   // kiểm tra định kỳ
+    if(!queue.length||Date.now()-t0>6000)return go();   // gửi hết hoặc quá 6 giây thì chuyển trang
+    flush();   // đảm bảo vòng gửi đang chạy
+    setTimeout(tick,150);   // kiểm tra lại sau 150 mili giây
+  };
+  tick();   // bắt đầu chờ
 }
 /* event: scan | card_open | card_close | choice | story_gen | total_open | total_gen | cta_click */
 function track(event,extra){
@@ -1787,7 +1802,7 @@ function goHome(){
   let tt,ts;
   if(full){}
   else if(S.done>0){tt='Con đã nhận '+(S.done===1?'Story Card đầu tiên':S.done+' Story Card')+'!';ts='Quét mã QR ở bất kỳ chặng nào con thích nhé.'}
-  else{tt='Con thích chặng nào thì chơi chặng đó nhé!';ts='Quét mã QR ở chặng nào, con sẽ vào chơi chặng đó. Không cần đi theo thứ tự.'}
+  else{tt='Bắt đầu từ chặng Xưởng gốm nhé!';ts='Quét mã QR trên mô hình để mở chặng.'}
   if(!full){$('hub-tip-t').textContent=tt;$('hub-tip-s').textContent=ts}
 
   if(full){
@@ -1800,7 +1815,7 @@ function goHome(){
     $('home-scan').onclick=()=>{track('cta_click',{chang:'home',nut:'quet_qr'});startScan()};
     $('hub-links').innerHTML='';
   }
-  $('hub-parent').onclick=()=>{track('cta_click',{chang:'home',nut:'danh_cho_ba_me'});window.top.location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&next=index.html'};
+  $('hub-parent').onclick=()=>{track('cta_click',{chang:'home',nut:'danh_cho_ba_me'});sangDashboard('dashboard.html?bd='+encodeURIComponent(S.nick)+'&next=index.html','hub-parent')};
   show('home');
 }
 
@@ -2263,8 +2278,7 @@ function showStory(n,review,viaScan){
   $('st-head').textContent='Story Card';
   $('st-pill').textContent='Chặng '+n+'/4';
   renderArt($('st-img'),n,'images/C'+n+'_Anh.png','<span class="lab">Story Card '+n+'</span>');
-  const hn=S.emph&&S.emph[n]&&S.emph[n].hint;   // hướng phụ của chặng (câu chuyện cũng nhắc hướng này)
-  $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(c.tag)}</span>`+(hn&&hn!==ax&&DIR[hn]?`<span class="chip ax-${hn}">${esc(DIR[hn])}</span>`:'')+`<span class="chip stage">${esc(DATA[n].name)}</span>`;
+  $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(c.tag)}</span><span class="chip stage">${esc(DATA[n].name)}</span>`;
   $('st-h').textContent=injectNicknameInTitle(c.title,S.nick,false);
   $('st-body').innerHTML=renderParagraphs(c.body);
   $('st-extra').innerHTML=challengeHTML(c.challenge);
@@ -2317,7 +2331,7 @@ function renderTotalCard(p){
   $('st-pill').textContent='Tổng hợp';
   renderArt($('st-img'),'total','images/Tong_Anh.png','<span class="lab">Story Card tổng</span>');
   const ax=p.main||'X';
-  $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(S.total.tag)}</span>`+(p.second?`<span class="chip ax-${p.second}">${esc(DIR[p.second])}</span>`:'')+`<span class="chip stage">Làng gốm Thanh Hà</span>`;
+  $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(S.total.tag)}</span>`+(p.mixed&&p.second?`<span class="chip ax-${p.second}">${esc(DIR[p.second])}</span>`:'')+`<span class="chip stage">Làng gốm Thanh Hà</span>`;
   $('st-h').textContent=injectNicknameInTitle(S.total.title,S.nick,true);
   $('st-body').innerHTML=renderParagraphs(S.total.body);
   $('st-extra').innerHTML=`
@@ -2357,13 +2371,13 @@ function showProfile(){
   if(p.empty)return info('Hồ sơ chưa sẵn sàng','Con hãy khám phá ít nhất một chặng để mở hồ sơ nhé!');
   const m=DIR_META[p.main];
   $('prof-art').innerHTML=avatar(S.avatar||0,118);
-  $('prof-tabs').innerHTML=ORDER.map(k=>'<span class="'+(k===p.main||k===p.second?'on':'')+'">'+esc(DIR[k])+'</span>').join('');
+  $('prof-tabs').innerHTML=ORDER.map(k=>'<span class="'+(k===p.main||(p.mixed&&k===p.second)?'on':'')+'">'+esc(DIR[k])+'</span>').join('');
   $('prof-badge').textContent='Danh hiệu của bé';
   const bw=badgeOf(p).split(' '),cut=Math.ceil(bw.length/2);
   $('prof-title').innerHTML=esc(bw.slice(0,cut).join(' '))+(bw.length>1?'<br><span class="t2">'+esc(bw.slice(cut).join(' '))+'</span>':'');
   $('prof-desc').textContent=p.mixed
     ?S.nick+' tò mò đều cả “'+DIR[p.main]+'” và “'+DIR[p.second]+'” trong hành trình Làng gốm Thanh Hà!'
-    :m.desc+(p.second?' Con còn để ý cả “'+DIR[p.second]+'” nữa đó!':'');
+    :m.desc;
   $('prof-bars').innerHTML=p.rank.map(k=>{
     const dm=DIR_META[k];
     return `<div class="bar-row">
@@ -2371,7 +2385,7 @@ function showProfile(){
       <div class="bar-track"><div class="bar-fill" style="width:${p.pct[k]}%;background:${dm.color}"></div></div>
     </div>`;
   }).join('');
-  $('prof-parent').onclick=()=>{track('cta_click',{chang:'ho_so',nut:'danh_cho_ba_me'});window.top.location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&next=index.html'};
+  $('prof-parent').onclick=()=>{track('cta_click',{chang:'ho_so',nut:'danh_cho_ba_me'});sangDashboard('dashboard.html?bd='+encodeURIComponent(S.nick)+'&next=index.html','prof-parent')};
   show('profile');
 }
 
