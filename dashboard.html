@@ -287,8 +287,8 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
     frame(FR.d41, head('Kích hoạt bộ', 'bk') + '<h1 class="brand" style="margin-bottom:16px">Trước khi bắt đầu</h1>' +
       '<div class="card st"><div class="ct">' + ic('4.3a-01-du-lieu-thu-thap') + '<h3>Dữ liệu HeriLand lưu về bé</h3></div><h5>Dữ liệu thu thập</h5><p class="t">Lựa chọn A/B/C/D, thời điểm quét, thời gian mở và đóng thẻ, thay đổi đồng ý.</p><h5>Mục đích</h5><p class="t">Tạo Story Card và hiển thị Dashboard.</p><h5>Thời hạn lưu</h5><p class="t">Mặc định lưu ngắn hạn, tạm 30 ngày kể từ khi hoàn thành bộ. Chỉ lưu dài hơn khi phụ huynh đồng ý.</p></div>' +
       '<div class="info"><p>AI chỉ viết lại nội dung đã kiểm chứng và không nhận thông tin định danh của bé.</p><p>Quyền này chỉ áp dụng cho việc AI viết Story Card; Hồ sơ khám phá vẫn hiển thị vì được tính bằng quy tắc cố định, không dùng AI.</p></div>' +
-      '<label class="ck"><input type="checkbox" id="ai"><span>Đồng ý cho AI cá nhân hóa Story Card</span></label>' +
-      '<label class="ck"><input type="checkbox" id="gy"' + (GOI_Y_BAT_SAN ? ' checked' : '') + '><span>Đồng ý nhận gợi ý bộ tiếp theo theo hướng con chọn nhiều<br><small style="font-weight:500;color:var(--muted)">Có thể tắt bất cứ lúc nào ở Cài đặt dữ liệu.</small></span></label><button class="cta" id="tc">Tiếp tục</button>', true);
+      '<label class="ck"><input type="checkbox" id="ai"><span>Đồng ý cho AI cá nhân hóa Story Card<br><small style="font-weight:500;color:var(--muted)">Có thể tắt bất cứ lúc nào ở Cài đặt dữ liệu.</small></span></label>' +
+      '<label class="ck"><input type="checkbox" id="gy"' + (GOI_Y_BAT_SAN ? ' checked' : '') + '><span>Đồng ý nhận gợi ý bộ tiếp theo dựa trên hướng con chọn nhiều<br><small style="font-weight:500;color:var(--muted)">Có thể tắt bất cứ lúc nào ở Cài đặt dữ liệu.</small></span></label><button class="cta" id="tc">Tiếp tục</button>', true);
     document.getElementById('bk').onclick = function () { location.href = NEXT; };
     document.getElementById('tc').onclick = function () {
       var b = this; b.disabled = true;
