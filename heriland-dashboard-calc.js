@@ -47,16 +47,22 @@
     var thuTuQuet = Object.keys(quetDau).map(function (c) { return { chang: Number(c), ms: quetDau[c] }; })
       .sort(function (a, b) { return a.ms - b.ms; });   // các chặng xếp theo thứ tự bé quét thật
 
-    // 2) Thời gian xem thẻ: ghép mỗi card_open/total_open với card_close kế tiếp cùng thẻ
-    var cho = {}, giay = { chang1: 0, chang2: 0, chang3: 0, chang4: 0, tong: 0 }, luot = {}, thieuClose = 0, boDong = 0;
+    // 2) Thời gian xem thẻ: ghép mỗi card_open/total_open với card_close kế tiếp cùng thẻ.
+    //    Mỗi chặng có 2 cặp mở/đóng: cặp 1 là lúc bé trả lời câu hỏi (giữa cặp có sự kiện 'choice'),
+    //    cặp 2 là lúc xem thẻ nội dung. Chỉ cặp xem thẻ nội dung được cộng vào giayTheoThe;
+    //    cặp trả lời câu hỏi cộng riêng vào giayTraLoi để không làm cao thời gian xem thẻ.
+    var cho = {}, coChoice = {}, giay = { chang1: 0, chang2: 0, chang3: 0, chang4: 0, tong: 0 }, giayTraLoi = {}, luot = {}, thieuClose = 0, boDong = 0;
     ev.forEach(function (e) {
-      if (e.loai === 'card_open' || e.loai === 'total_open') {
+      if (e.loai === 'choice' && e.chang) {
+        var kc = 'chang' + e.chang;
+        if (cho[kc] != null) coChoice[kc] = true;           // đang trong cặp trả lời câu hỏi của chặng này
+      } else if (e.loai === 'card_open' || e.loai === 'total_open') {
         var k = e.the || (e.chang ? 'chang' + e.chang : 'tong');
         if (cho[k] != null) {
           if (e.ms - cho[k] <= 3000) return;  // app và track.js cùng ghi một lần mở: bỏ dòng trùng
           thieuClose++;                       // mở mà chưa thấy đóng
         }
-        cho[k] = e.ms;
+        cho[k] = e.ms; coChoice[k] = false;
       } else if (e.loai === 'card_close') {
         var k2 = e.the || (e.chang ? 'chang' + e.chang : 'tong');
         if (cho[k2] == null) { boDong++; return; }          // đóng không có mở: dòng trùng
@@ -64,9 +70,13 @@
         var s = parseFloat(e.ct.giayXem != null ? e.ct.giayXem : e.ct.giay);   // hỗ trợ cả 2 định dạng sổ
         if (isNaN(s)) s = troiQua;
         if (s > troiQua + DUNG_SAI_GIAY) { boDong++; return; } // giây vượt giờ thực: dòng đóng bị ghi trùng
-        giay[k2] = (giay[k2] || 0) + Math.min(s, TRAN_GIAY);
-        luot[k2] = (luot[k2] || 0) + 1;
-        delete cho[k2];
+        if (coChoice[k2]) {
+          giayTraLoi[k2] = (giayTraLoi[k2] || 0) + Math.min(s, TRAN_GIAY);   // cặp trả lời câu hỏi: không tính vào thời gian xem thẻ
+        } else {
+          giay[k2] = (giay[k2] || 0) + Math.min(s, TRAN_GIAY);
+          luot[k2] = (luot[k2] || 0) + 1;
+        }
+        delete cho[k2]; delete coChoice[k2];
       }
     });
     Object.keys(cho).forEach(function () { thieuClose++; });
@@ -79,7 +89,7 @@
     // 4) Lượt bấm CTA gợi ý chủ đề (chỉ nút của Dashboard, bỏ các nút của luồng bé)
     var luotCTA = ev.filter(function (e) { return e.loai === 'cta_click' && (e.ct.nut === nutCTA || e.ct.chuDe === nutCTA); }).length;   // track.js ghi chuDe=bo2, app ghi nut=...
 
-    return { maPhien: maPhien, tienDo: tienDo, changDaQuet: thuTuQuet.map(function (x) { return x.chang; }), tongChang: 4, giayTheoThe: giay, tongGiayChang: tongChang,
+    return { maPhien: maPhien, tienDo: tienDo, changDaQuet: thuTuQuet.map(function (x) { return x.chang; }), tongChang: 4, giayTheoThe: giay, giayTraLoi: giayTraLoi, tongGiayChang: tongChang,
              tongGiayToanBo: tongChang + giay.tong, khoangCach: khoangCach,
              luotCTA: luotCTA, ghiChu: { thieuClose: thieuClose, dongTrungBoQua: boDong } };
   }
