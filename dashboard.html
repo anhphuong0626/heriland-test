@@ -130,6 +130,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
   var GOI_Y_BAT_SAN = false;   // false: ô gợi ý bộ không tick sẵn (đúng DB-01). Đổi true nếu nhóm chốt bật sẵn
   var QS = new URLSearchParams(location.search), NEXT = /^[\w.-]+\.html$/.test(QS.get('next') || '') ? QS.get('next') : 'index.html';
   function dongYXong() { try { localStorage.setItem('hl_dongy_ok', S.bd); } catch (e) {} location.href = NEXT; }   // báo cho app (cùng tên miền) là đã đồng ý; index.html bọc iframe nên không chuyển được tham số trên URL
+  function luuCoAI() { try { localStorage.setItem('hl_ai_consent', JSON.stringify({ bd: S.bd, ai: S.dy && S.dy.quyenAI === 'Bat' ? 'Bat' : 'Tat' })); } catch (e) {} }   // MV-15: app đọc cờ này để biết có được gọi AI không
   var NEXT_OK = NEXT;   // quay lại app SAU khi đã đồng ý; Quay lại bình thường dùng NEXT (không có dongy=ok)
   var S = { bd: '', rows: [], phien: '', kq: null, dy: null, hs: null, chonChang: 0, last: 0 };
 
@@ -177,7 +178,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
     frame(FR.d41, '<p class="sub" style="text-align:center;margin-top:120px">Đang tải dữ liệu…</p>', true);
     get('action=layDuLieuDashboard&bietDanh=' + encodeURIComponent(S.bd)).then(function (r) {
       if (!r || !r.ok) throw new Error(r && r.loi);
-      S.rows = r.suKien || []; S.dy = r.dongY || {};
+      S.rows = r.suKien || []; S.dy = r.dongY || {}; luuCoAI();
       S.phien = H.chonPhienMoiNhat(S.rows, S.bd) || '';
       S.kq = S.phien ? H.tinhDashboard(S.rows, S.phien) : null;
       var ms = S.rows.filter(function (x) { return x.maPhien === S.phien; }).map(function (x) { return new Date(String(x.thoiDiem).replace(' ', 'T')).getTime(); });
@@ -218,7 +219,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
     nut.disabled = true;
     post(dy).then(function (r) {
       if (!r || !r.ok) throw 0;
-      S.dy[k] = v; nut.setAttribute('aria-checked', v === 'Bat');
+      S.dy[k] = v; luuCoAI(); nut.setAttribute('aria-checked', v === 'Bat');
     }).catch(function () { toast('Chưa lưu được, thử lại sau.'); }).then(function () { nut.disabled = false; });
   }
   function sw(id, on) { return '<button class="sw" role="switch" id="' + id + '" aria-checked="' + (on === 'Bat') + '"><i></i></button>'; }
@@ -229,9 +230,9 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
       '<div class="tabs"><button id="th">Hành trình khám phá</button><button class="on">Cài đặt dữ liệu</button></div>' +
       '<h1 class="brand" style="margin-bottom:16px">Dữ liệu &amp; Quyền riêng tư</h1>' +
       '<div class="card st">' + P('4.3a-01-du-lieu-thu-thap', 'Dữ liệu HeriLand lưu về bé') +
-      '<h5>Dữ liệu thu thập</h5><p class="t">Lựa chọn A/B/C/D, thời điểm quét, thời gian mở và đóng thẻ, thay đổi đồng ý.</p>' +
+      '<h5>Dữ liệu thu thập</h5><p class="t">Biệt danh, lựa chọn A/B/C/D, thời điểm quét, thời gian mở và đóng thẻ, lượt bấm gợi ý chủ đề, thay đổi đồng ý. Không thu họ tên, không lưu ảnh.</p>' +
       '<h5>Mục đích</h5><p class="t">Tạo Story Card và hiển thị Dashboard.</p>' +
-      '<h5>Thời hạn lưu</h5><p class="t">Mặc định lưu ngắn hạn, tạm 30 ngày kể từ khi hoàn thành bộ. Chỉ lưu dài hơn khi phụ huynh đồng ý.</p></div>' +
+      '<h5>Thời hạn lưu</h5><p class="t">Bản thử nghiệm: dữ liệu giữ đến khi Ba Mẹ bấm xóa. Sổ giới hạn 500 dòng sự kiện và 50 hồ sơ; nhóm dọn định kỳ và xóa toàn bộ sau vòng Dự án.</p><h5>Lưu ý</h5><p class="t">Bản thử nghiệm chưa có xác thực người dùng. Chỉ dùng biệt danh, không dùng tên thật.</p></div>' +
       '<div class="card st">' + P('4.3a-02-xem-du-lieu-dang-luu', 'Xem dữ liệu đang lưu') + '<p class="t">Xem các mốc thời gian và lựa chọn tương tác (A/B/C/D) của bé trong từng chặng.</p><button class="btn2 full" id="nk">Xem chi tiết nhật ký dữ liệu</button></div>' +
       '<div class="card st">' + P('4.3a-03-ai-ca-nhan-hoa', 'AI cá nhân hóa Story Card') + '<div class="tgl"><p class="t">Nếu tắt, bé vẫn trải nghiệm bình thường nhưng Story Card dùng nội dung chuẩn. Hồ sơ khám phá vẫn hiển thị.</p>' + sw('sa', S.dy.quyenAI) + '</div></div>' +
       '<div class="card st">' + P('4.3a-04-goi-y-chu-de', 'Gợi ý chủ đề theo hướng khám phá') + '<div class="tgl"><p class="t">Nếu tắt, bé vẫn trải nghiệm bình thường nhưng HeriLand không đề xuất bộ tiếp theo.</p>' + sw('sg', S.dy.quyenGoiY) + '</div></div>' +
@@ -256,7 +257,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
     var T = { scan: 'Quét QR', card_open: 'Mở thẻ', card_close: 'Đóng thẻ', choice: 'Lựa chọn', consent_change: 'Thay đổi đồng ý' };
     var ds = S.rows.filter(function (r) { return T[r.loaiSuKien]; }).slice(-40);
     var h = ds.map(function (r) {
-      var v = r.loaiSuKien === 'choice' ? esc(r.luaChon) : r.loaiSuKien === 'consent_change' ? 'Quyền 1: ' + (H.parseChiTiet(r.chiTiet).quyenAI === 'Bat' ? 'Bật' : 'Tắt') : (r.loaiThe === 'tong' ? 'Thẻ tổng' : 'Chặng ' + esc(r.chang));
+      var v = r.loaiSuKien === 'choice' ? esc(r.luaChon) : r.loaiSuKien === 'consent_change' ? (function (p) { return 'AI: ' + (p.quyenAI === 'Bat' ? 'Bật' : 'Tắt') + ' · Gợi ý: ' + (p.quyenGoiY === 'Bat' ? 'Bật' : 'Tắt'); })(H.parseChiTiet(r.chiTiet)) : (r.loaiThe === 'tong' ? 'Thẻ tổng' : 'Chặng ' + esc(r.chang));
       return '<div><span><b>' + T[r.loaiSuKien] + '</b><small>' + gio(r.thoiDiem) + '</small></span><span>' + v + '</span></div>';
     }).join('') || '<p class="note" style="text-align:center">Chưa có nhật ký.</p>';
     var o = overlay('<h2>Nhật ký dữ liệu</h2><p>Mọi số trên Dashboard được tính từ nhật ký này.</p><div class="lg">' + h + '</div><button class="cta" id="dg">Đóng</button>');
@@ -278,6 +279,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
       xv.disabled = true;
       post({ action: 'xoaHoSo', bietDanh: S.bd }).then(function (r) {
         if (!r || !r.ok) throw 0;
+        try { Object.keys(localStorage).filter(function (k) { return k.indexOf('hl_') === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
         o.remove(); S.rows = []; S.kq = null; S.phien = ''; S.hs = null; S.dy = { quyenAI: 'Tat', quyenGoiY: 'Tat' };
         toast('Đã xóa toàn bộ dữ liệu của hồ sơ.'); danhSach();
       }).catch(function () { toast('Chưa xóa được, thử lại sau.'); xv.disabled = false; });
@@ -287,7 +289,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
   // ===== 4.4 Đồng ý khi kích hoạt bộ (đặt quyền AI lần đầu) =====
   function dongYKichHoat() {
     frame(FR.d41, head('Kích hoạt bộ', 'bk') + '<h1 class="brand" style="margin-bottom:16px">Trước khi bắt đầu</h1>' +
-      '<div class="card st"><div class="ct">' + ic('4.3a-01-du-lieu-thu-thap') + '<h3>Dữ liệu HeriLand lưu về bé</h3></div><h5>Dữ liệu thu thập</h5><p class="t">Lựa chọn A/B/C/D, thời điểm quét, thời gian mở và đóng thẻ, thay đổi đồng ý.</p><h5>Mục đích</h5><p class="t">Tạo Story Card và hiển thị Dashboard.</p><h5>Thời hạn lưu</h5><p class="t">Mặc định lưu ngắn hạn, tạm 30 ngày kể từ khi hoàn thành bộ. Chỉ lưu dài hơn khi phụ huynh đồng ý.</p></div>' +
+      '<div class="card st"><div class="ct">' + ic('4.3a-01-du-lieu-thu-thap') + '<h3>Dữ liệu HeriLand lưu về bé</h3></div><h5>Dữ liệu thu thập</h5><p class="t">Biệt danh, lựa chọn A/B/C/D, thời điểm quét, thời gian mở và đóng thẻ, lượt bấm gợi ý chủ đề, thay đổi đồng ý. Không thu họ tên, không lưu ảnh.</p><h5>Mục đích</h5><p class="t">Tạo Story Card và hiển thị Dashboard.</p><h5>Thời hạn lưu</h5><p class="t">Bản thử nghiệm: dữ liệu giữ đến khi Ba Mẹ bấm xóa. Sổ giới hạn 500 dòng sự kiện và 50 hồ sơ; nhóm dọn định kỳ và xóa toàn bộ sau vòng Dự án.</p><h5>Lưu ý</h5><p class="t">Bản thử nghiệm chưa có xác thực người dùng. Chỉ dùng biệt danh, không dùng tên thật.</p></div>' +
       '<div class="info"><p>AI chỉ viết lại nội dung đã kiểm chứng và không nhận thông tin định danh của bé.</p><p>Quyền này chỉ áp dụng cho việc AI viết Story Card; Hồ sơ khám phá vẫn hiển thị vì được tính bằng quy tắc cố định, không dùng AI.</p></div>' +
       '<label class="ck"><input type="checkbox" id="ai"><span>Đồng ý cho AI cá nhân hóa Story Card<br><small style="font-weight:500;color:var(--muted)">Có thể tắt bất cứ lúc nào ở Cài đặt dữ liệu.</small></span></label>' +
       '<label class="ck"><input type="checkbox" id="gy"' + (GOI_Y_BAT_SAN ? ' checked' : '') + '><span>Đồng ý nhận gợi ý bộ tiếp theo dựa trên hướng con chọn nhiều<br><small style="font-weight:500;color:var(--muted)">Có thể tắt bất cứ lúc nào ở Cài đặt dữ liệu.</small></span></label><button class="cta" id="tc">Tiếp tục</button>', true);
@@ -295,7 +297,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
     document.getElementById('tc').onclick = function () {
       var b = this; b.disabled = true;
       post({ action: 'luuDongY', bietDanh: S.bd, maPhien: S.phien || 'dongy', quyenAI: document.getElementById('ai').checked ? 'Bat' : 'Tat', quyenGoiY: document.getElementById('gy').checked ? 'Bat' : 'Tat' })
-        .then(function (r) { if (!r || !r.ok) throw 0; S.dy.quyenAI = document.getElementById('ai').checked ? 'Bat' : 'Tat'; dongYXong(); })
+        .then(function (r) { if (!r || !r.ok) throw 0; S.dy.quyenAI = document.getElementById('ai').checked ? 'Bat' : 'Tat'; luuCoAI(); dongYXong(); })
         .catch(function () { toast('Chưa lưu được, thử lại sau.'); b.disabled = false; });
     };
   }

@@ -2138,6 +2138,8 @@ async function runProcessingAnimation(titleText,fetcher,onSuccess,onFallback,att
   const [res]=await Promise.all([fetcher(),wait(CONFIG.MIN_WAIT_MS)]);
   clearTimeout(t1);
 
+  if(res&&res.khongAI){await wait(240);return onFallback({khongAI:true})}   // MV-15: chưa đồng ý AI, không phải lỗi nên không hiện màn thử lại
+
   if(res&&res.body){
     drawWaitSteps(['done','done','done']);
     await wait(260);
@@ -2155,6 +2157,8 @@ function finishChang(){
   const {n,picks}=cur,emp=emphasis(n,picks);
   closeCard();
   S.emph=S.emph||{};S.emph[n]={main:emp.main,hint:emp.hint,muc:emp.muc};save();
+
+  if(aiFlagSync()==='Tat'){dungChuanChang(n,emp,'khong_dong_y_ai');return}   // MV-15
 
   const req={type:'chang',chang:n,emphasis:emp.main,hint:emp.hint,muc:emp.muc};
   let pendingPromise=getStory(req);
@@ -2175,17 +2179,7 @@ function finishChang(){
         track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:!res.gemini,nguon:res.nguon,lan_thu:res.lanThu});
         showStory(n,false);
       },
-      ()=>{
-        const fb=DATA[n].story[emp.main]||DATA[n].story.X;
-        S.stories[n]={
-          ax:emp.main,tag:fb.tag,
-          title:injectNicknameInTitle(fb.title,S.nick,false),
-          body:fb.body,challenge:'',gemini:false
-        };
-        S.done=[1,2,3,4].filter(k=>S.stories[k]).length;save();
-        track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:true,nguon:'client_offline'});
-        showStory(n,false);
-      }
+      (r)=>dungChuanChang(n,emp,r&&r.khongAI?'khong_dong_y_ai':'client_offline')
     );
   };
   startWaiting();
@@ -2196,9 +2190,45 @@ function finishChang(){
    Mã hướng: app dùng A/B/C/D, backend dùng CN/QT/LS/KT.
    Trả về {title, body, challenge, nguon, lanThu, gemini} hoặc null nếu lỗi mạng/timeout/server từ chối.
    gemini=false khi nguon==='du_phong' (nội dung dự phòng do nhóm viết, server đã ghi nhật ký). */
+/* ============ MV-15: QUYỀN AI (Ba Mẹ đặt ở Dashboard) ============
+   Quyền AI Tắt (mặc định) -> Story Card dùng nội dung chuẩn của nhóm, KHÔNG gọi Gemini. Câu hỏi, điểm hướng và Hồ sơ khám phá vẫn chạy như thường.
+   Dashboard ghi cờ vào localStorage (cùng tên miền) mỗi lần tải hoặc đổi quyền; chưa có cờ thì hỏi sổ DongY một lần; không biết thì coi là Tắt.
+   Giới hạn đã biết: chặn ở phía app; ai gọi thẳng /exec vẫn gọi được taoThe. */
+const AI_FLAG_KEY='hl_ai_consent';
+function aiFlagSync(){
+  try{const v=JSON.parse(localStorage.getItem(AI_FLAG_KEY)||'null');if(v&&v.bd===S.nick&&(v.ai==='Bat'||v.ai==='Tat'))return v.ai}catch(e){}
+  return null;
+}
+async function aiAllowed(){
+  const f=aiFlagSync();if(f)return f==='Bat';
+  if(!CONFIG.EXEC_URL||isOffline())return false;
+  try{
+    const r=await fetch(CONFIG.EXEC_URL+'?action=layDuLieuDashboard&bietDanh='+encodeURIComponent(S.nick)).then(x=>x.json());
+    const ai=(r&&r.ok&&r.dongY&&r.dongY.quyenAI==='Bat')?'Bat':'Tat';
+    try{localStorage.setItem(AI_FLAG_KEY,JSON.stringify({bd:S.nick,ai}))}catch(e){}
+    return ai==='Bat';
+  }catch(e){return false}
+}
+function dungChuanChang(n,emp,nguon){
+  const fb=DATA[n].story[emp.main]||DATA[n].story.X;
+  S.stories[n]={
+    ax:emp.main,tag:fb.tag,
+    title:injectNicknameInTitle(fb.title,S.nick,false),
+    body:fb.body,challenge:'',gemini:false
+  };
+  S.done=[1,2,3,4].filter(k=>S.stories[k]).length;save();
+  track('story_gen',{chang:n,huong_nhan:DIR[emp.main],huong_nhac:emp.hint?DIR[emp.hint]:'',muc:emp.muc.join(','),du_phong:true,nguon:nguon});
+  showStory(n,false);
+}
+function dungChuanTong(p,nguon){
+  S.total={tag:DIR[p.main],title:injectNicknameInTitle('',S.nick,true),body:TOTAL_FALLBACK(),challenge:'',muc:tongMuc(),gemini:false,nguon:nguon};
+  save();renderTotalCard(p);
+}
+
 const HUONG_SV={A:'CN',B:'QT',C:'LS',D:'KT'};
 async function getStory(req){
   if(!CONFIG.EXEC_URL||DEV.fail||isOffline())return null;
+  if(!(await aiAllowed()))return {khongAI:true};   // MV-15
   const tong=req.type==='tong';
   const yc={action:CONFIG.ACTION_STORY,maBo:CONFIG.MA_BO,maPhien:S.session,loai:tong?'tong':'ngan',huongNhan:HUONG_SV[req.emphasis]};
   if(!tong)yc.chang=req.chang;
@@ -2308,6 +2338,7 @@ function renderTotalCard(p){
 function showTotal(){
   const p=profile();
   if(S.total)return renderTotalCard(p);
+  if(aiFlagSync()==='Tat')return dungChuanTong(p,'khong_dong_y_ai');   // MV-15
   $('wait-pill').textContent='Tổng kết';
   runProcessingAnimation(
     'Đang viết Story Card tổng cho con…',
@@ -2316,10 +2347,7 @@ function showTotal(){
       S.total={tag:DIR[p.main],title:injectNicknameInTitle(res.title,S.nick,true),body:res.body,challenge:res.challenge,muc:tongMuc(),gemini:res.gemini,nguon:res.nguon};
       save();renderTotalCard(p);
     },
-    ()=>{
-      S.total={tag:DIR[p.main],title:injectNicknameInTitle('',S.nick,true),body:TOTAL_FALLBACK(),challenge:'',muc:tongMuc(),gemini:false,nguon:'client_offline'};
-      save();renderTotalCard(p);
-    }
+    (r)=>dungChuanTong(p,r&&r.khongAI?'khong_dong_y_ai':'client_offline')
   );
 }
 
