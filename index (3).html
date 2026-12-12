@@ -2422,7 +2422,7 @@ function showProfile(){
       <div class="bar-track"><div class="bar-fill" style="width:${p.pct[k]}%;background:${dm.color}"></div></div>
     </div>`;
   }).join('');
-  $('prof-parent').onclick=()=>{track('cta_click',{chang:'ho_so',nut:'danh_cho_ba_me'});info('Khu vực dành cho Ba Mẹ','Ba Mẹ sẽ xem được hành trình khám phá của bé tại đây. Phần này sẽ mở ở phiên bản tiếp theo.',showProfile)};
+  $('prof-parent').onclick=()=>{track('cta_click',{chang:'ho_so',nut:'danh_cho_ba_me'});location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&next=index.html'};
   show('profile');
 }
 
@@ -2515,7 +2515,12 @@ $('nick-go').onclick=()=>{
   if(!hasAv()){shake($('avgrid'));$('av-hint').className='av-hint err';SFX.play('oops');return}
   const v=$('nick').value.trim();
   if(!v){const i=$('nick');i.focus();shake(i);SFX.play('oops');return}
-  S.nick=v;save();boot();
+  S.nick=v;save();
+  /* Bước kích hoạt: mở màn 4.4 (đồng ý dữ liệu) trên Dashboard, xong quay lại index.html. Chỉ chuyển 1 lần mỗi máy. */
+  let seen=false;try{seen=localStorage.getItem('hl_dongy_seen')==='1'}catch(e){}
+  if(!seen){try{localStorage.setItem('hl_dongy_seen','1')}catch(e){}
+    location.href='dashboard.html?bd='+encodeURIComponent(S.nick)+'&view=dongy&next=index.html';return}
+  boot();
 };
 $('nick').addEventListener('keydown',e=>{if(e.key==='Enter')$('nick-go').click()});
 
