@@ -129,7 +129,8 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
   var NHAN = { dang_hinh_thanh: 'Đang hình thành', on_dinh: 'Ổn định', hon_hop: 'Hỗn hợp' };
   var GOI_Y_BAT_SAN = false;   // false: ô gợi ý bộ không tick sẵn (đúng DB-01). Đổi true nếu nhóm chốt bật sẵn
   var QS = new URLSearchParams(location.search), NEXT = /^[\w.-]+\.html$/.test(QS.get('next') || '') ? QS.get('next') : 'index.html';
-  var NEXT_OK = NEXT + '?dongy=ok';   // quay lại app SAU khi đã đồng ý; Quay lại bình thường dùng NEXT (không có dongy=ok)
+  function dongYXong() { try { localStorage.setItem('hl_dongy_ok', S.bd); } catch (e) {} location.href = NEXT; }   // báo cho app (cùng tên miền) là đã đồng ý; index.html bọc iframe nên không chuyển được tham số trên URL
+  var NEXT_OK = NEXT;   // quay lại app SAU khi đã đồng ý; Quay lại bình thường dùng NEXT (không có dongy=ok)
   var S = { bd: '', rows: [], phien: '', kq: null, dy: null, hs: null, chonChang: 0, last: 0 };
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -182,7 +183,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
       var ms = S.rows.filter(function (x) { return x.maPhien === S.phien; }).map(function (x) { return new Date(String(x.thoiDiem).replace(' ', 'T')).getTime(); });
       S.last = ms.length ? Math.max.apply(null, ms) : 0;
       S.hs = null;
-      if (QS.get('view') === 'dongy') { if (S.dy.thoiDiemDoi) location.href = NEXT_OK; else dongYKichHoat(); } else danhSach();
+      if (QS.get('view') === 'dongy') { if (S.dy.thoiDiemDoi) dongYXong(); else dongYKichHoat(); } else danhSach();
       get('action=layHoSoKhamPha&bietDanh=' + encodeURIComponent(S.bd)).then(function (h) { if (h && h.ok) S.hs = h.hoSoKhamPha; }).catch(function () {});
     }).catch(function (e) {
       frame(FR.d41, '<div class="card" style="margin-top:80px"><h3 style="color:var(--navy)">Chưa tải được dữ liệu</h3><p class="note">' + (e && e.message === 'BIET_DANH_KHONG_HOP_LE' ? 'Biệt danh chưa hợp lệ. Dùng chữ và số, không dùng tên thật.' : 'Kiểm tra kết nối mạng rồi thử lại.') + '</p></div><button class="cta" id="lai">Thử lại</button>', true);
@@ -294,7 +295,7 @@ h1.brand{font-family:var(--f-brand);font-weight:400;color:var(--navy);font-size:
     document.getElementById('tc').onclick = function () {
       var b = this; b.disabled = true;
       post({ action: 'luuDongY', bietDanh: S.bd, maPhien: S.phien || 'dongy', quyenAI: document.getElementById('ai').checked ? 'Bat' : 'Tat', quyenGoiY: document.getElementById('gy').checked ? 'Bat' : 'Tat' })
-        .then(function (r) { if (!r || !r.ok) throw 0; S.dy.quyenAI = document.getElementById('ai').checked ? 'Bat' : 'Tat'; location.href = NEXT_OK; })
+        .then(function (r) { if (!r || !r.ok) throw 0; S.dy.quyenAI = document.getElementById('ai').checked ? 'Bat' : 'Tat'; dongYXong(); })
         .catch(function () { toast('Chưa lưu được, thử lại sau.'); b.disabled = false; });
     };
   }
