@@ -1787,7 +1787,7 @@ function goHome(){
   let tt,ts;
   if(full){}
   else if(S.done>0){tt='Con đã nhận '+(S.done===1?'Story Card đầu tiên':S.done+' Story Card')+'!';ts='Quét mã QR ở bất kỳ chặng nào con thích nhé.'}
-  else{tt='Bắt đầu từ chặng Xưởng gốm nhé!';ts='Quét mã QR trên mô hình để mở chặng.'}
+  else{tt='Con thích chặng nào thì chơi chặng đó nhé!';ts='Quét mã QR ở chặng nào, con sẽ vào chơi chặng đó. Không cần đi theo thứ tự.'}
   if(!full){$('hub-tip-t').textContent=tt;$('hub-tip-s').textContent=ts}
 
   if(full){
@@ -2263,7 +2263,8 @@ function showStory(n,review,viaScan){
   $('st-head').textContent='Story Card';
   $('st-pill').textContent='Chặng '+n+'/4';
   renderArt($('st-img'),n,'images/C'+n+'_Anh.png','<span class="lab">Story Card '+n+'</span>');
-  $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(c.tag)}</span><span class="chip stage">${esc(DATA[n].name)}</span>`;
+  const hn=S.emph&&S.emph[n]&&S.emph[n].hint;   // hướng phụ của chặng (câu chuyện cũng nhắc hướng này)
+  $('st-chips').innerHTML=`<span class="chip ax-${ax}">${esc(c.tag)}</span>`+(hn&&hn!==ax&&DIR[hn]?`<span class="chip ax-${hn}">${esc(DIR[hn])}</span>`:'')+`<span class="chip stage">${esc(DATA[n].name)}</span>`;
   $('st-h').textContent=injectNicknameInTitle(c.title,S.nick,false);
   $('st-body').innerHTML=renderParagraphs(c.body);
   $('st-extra').innerHTML=challengeHTML(c.challenge);
@@ -2362,7 +2363,7 @@ function showProfile(){
   $('prof-title').innerHTML=esc(bw.slice(0,cut).join(' '))+(bw.length>1?'<br><span class="t2">'+esc(bw.slice(cut).join(' '))+'</span>':'');
   $('prof-desc').textContent=p.mixed
     ?S.nick+' tò mò đều cả “'+DIR[p.main]+'” và “'+DIR[p.second]+'” trong hành trình Làng gốm Thanh Hà!'
-    :m.desc;
+    :m.desc+(p.second?' Con còn để ý cả “'+DIR[p.second]+'” nữa đó!':'');
   $('prof-bars').innerHTML=p.rank.map(k=>{
     const dm=DIR_META[k];
     return `<div class="bar-row">
